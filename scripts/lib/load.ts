@@ -47,3 +47,15 @@ export function loadCases(): CaseT[] {
     .sort()
     .map((n) => parse(Case, readYaml(join(CASES_DIR, n)), `cases/${n}`));
 }
+
+const MatcherCase = z.object({
+  q: z.string(),
+  expect: z.array(z.string()),
+  sex: z.enum(["m", "w"]).optional(),
+  age: z.number().int().optional(),
+}).strict();
+export type MatcherCaseT = z.infer<typeof MatcherCase>;
+
+export function loadMatcherCorpus(): MatcherCaseT[] {
+  return parse(z.array(MatcherCase), readYaml(join(ROOT, "content/anamnese-matcher-tests.yaml")), "content/anamnese-matcher-tests.yaml");
+}

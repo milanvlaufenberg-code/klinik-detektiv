@@ -1,11 +1,18 @@
 /** npm run lint:cases: Fehler → Exit 1; Report (SPEC §8) zum Gegenlesen. */
 import { ContentError, loadCases, loadCatalogs } from "./lib/load";
 import { lintCase } from "./lib/lint";
+import { matcherSelfTest } from "../src/engine/matcher";
 
 try {
   const cat = loadCatalogs();
   const cases = loadCases();
   let failed = 0;
+  const selfErrors = matcherSelfTest(cat.anamnesis);
+  if (selfErrors.length) {
+    console.log("\n── Anamnese-Matcher Selbsttest ✗");
+    for (const e of selfErrors) console.log(`  FEHLER ${e}`);
+    failed += selfErrors.length;
+  } else console.log(`✓ Anamnese-Matcher Selbsttest (${cat.anamnesis.length} Items)`);
   for (const c of cases) {
     const { errors, report } = lintCase(c, cat);
     console.log(`\n── ${c.id} [${c.status}] ${errors.length ? "✗" : "✓"}`);

@@ -7,7 +7,7 @@ Die Zahlenwerte unten sind **Startwerte**. Sie liegen zentral in `src/engine/con
 
 1. **Fallstart:** Name, Alter, Geschlecht, `chiefComplaint`, `intro`, Vitalwerte, Setting. Spieluhr = 0.
 2. **Freie Exploration** in drei Reitern: Anamnese · Untersuchung · Diagnostik. Zurückspringen ist jederzeit möglich.
-   - **Anamnese:** Katalog nach Kategorie gruppiert. Klick → Antwort (Fall-Override oder `defaultAnswer`). **+1 min.**
+   - **Anamnese:** **Freitext-Gespräch** (§9). Spieler tippt Fragen, der Patient antwortet (Fall-Override oder `defaultAnswer`). **+1 min je erkannter Frage.** Optional „Fragenliste“-Modus (Einstellung, Standard aus).
    - **Untersuchung:** Region → Maßnahme. Klick → Befund. **+`durationMin`.**
    - **Diagnostik:** nach Kategorie gruppiert, mit Kosten, Dauer und Strahlung sichtbar. Klick → Ergebnis wird sofort angezeigt, mit dem Vermerk „Ergebnis nach X min“. **+`consultMin`.**
    - Einträge mit `appliesTo`, die nicht zum Patienten passen, werden **ausgeblendet**.
@@ -121,3 +121,35 @@ Gibt pro Fall aus (für die ärztliche Prüfung, kein Fehler):
 - welche **Anamnese-Defaults der Kategorie `leitsymptom`** greifen (meist ein Versäumnis des Autors)
 - welche Diagnostik nur `defaultResult` hat, obwohl sie typischerweise auffällig wäre (Liste zum Gegenlesen)
 - `meta.review.openQuestions`
+
+## 9. Freitext-Anamnese (Stichworterkennung)
+
+Regelbasiert, deterministisch, offline. Kein LLM. Modul: `src/engine/matcher.ts` (pure, ohne DOM). Ergebnis ist eine Liste von Anamnese-IDs → je ID eine normale `ask`-Aktion. **Bewertung und Engine bleiben unverändert.**
+
+### 9.1 Musterformat (`match` in `content/catalog/anamnese.yaml`)
+- Ein Item hat 1+ Muster. Ein Muster = Gruppen, getrennt durch ` + ` (alle müssen zutreffen).
+- Gruppe = Alternativen, getrennt durch `|` (eine reicht). Gruppe mit führendem `!` = **Ausschluss** (Muster greift nicht, wenn eine Alternative vorkommt).
+- Alternative = ein Wort oder eine Phrase (mehrere Wörter, müssen **direkt aufeinander** folgen).
+- Wortvergleich: **Präfix** (`strahl` trifft „strahlt“). `=wort` = exakter Token.
+- `generic: true` (allgemeine Leitsymptom-Fragen) treten zurück, sobald ein nicht-generisches Item trifft („Seit wann haben Sie Fieber?“ → nur `a_fieber`).
+
+### 9.2 Algorithmus (Referenz, gegen den Testkorpus validiert)
+1. **Normalisieren** (Eingabe und Muster gleich): Kleinbuchstaben · ä→ae, ö→oe, ü→ue, ß→ss · alles außer `[a-z0-9]` → Leerzeichen · an Leerzeichen splitten.
+2. **Token-Treffer:** exakt (`=`) → `tok == alt`; sonst `tok.startsWith(alt)`; sonst **Tippfehler-Toleranz** nur wenn `alt.length ≥ 7` **und** die ersten 2 Buchstaben gleich sind **und** `levenshtein(tok.slice(0, alt.length), alt) ≤ 1`.
+3. **Musterscore** = Summe der Zeichenlänge der jeweils längsten getroffenen Alternative je positiver Gruppe. Nicht getroffen oder Ausschluss getroffen → kein Treffer. Itemscore = Maximum über seine Muster.
+4. Nur Items, die für den Patienten sichtbar sind (`appliesTo`).
+5. Gibt es Treffer mit `generic: false`, alle generischen verwerfen.
+6. **> 3 Treffer** → keine Antwort, Patient: „Eins nach dem anderen, bitte.“ (0 min).
+7. **0 Treffer** → Patient: „Wie meinen Sie das?“ + bis zu 3 **Vorschläge** (Fuse.js-Suche der Eingabe gegen `text` aller sichtbaren, noch nicht gefragten Items). Klick auf Vorschlag = diese Frage stellen. 0 min für den Fehlversuch.
+8. Treffer, aber nur unsichtbare Items (z. B. Mann fragt nach Schwangerschaft) → „Das betrifft mich nicht.“ (0 min).
+9. Bereits gefragtes Item → Antwort erneut zeigen, Vermerk „(schon gefragt)“, 0 min.
+10. Jeder neue Treffer → `ask`-Aktion (+1 min), Antworten in Trefferreihenfolge (Score absteigend).
+
+### 9.3 UI
+Chat-Verlauf (Arzt-/Patienten-Blasen) mit Eingabefeld unten (mobile Tastatur, Enter = senden). Erkannte Frage als kleiner grauer Hinweis über der Antwort („verstanden als: Seit wann haben Sie die Beschwerden?“), damit Fehlerkennungen sichtbar sind. Hilfe-Text: „Fragen Sie wie im echten Gespräch, am besten eine Frage pro Nachricht.“ Die Akte zeigt die erkannten Fragen.
+
+### 9.4 Nicht verstandene Fragen
+Unerkannte Eingaben in `localStorage` sammeln (kein Netzwerk). In der Auswertung: „Der Patient hat N Fragen nicht verstanden“ + Button „Liste kopieren“ (für Milan, um Muster zu verbessern).
+
+### 9.5 Tests
+`content/anamnese-matcher-tests.yaml` (q, expect, optional sex/age): Vitest-Test über alle Einträge, **100 % müssen bestehen**. Zusätzlich: jedes Katalog-Item hat ≥ 1 Muster (Schema), und der **Fragetext jedes Items** (`text`) muss sich selbst erkennen (Selbsttest), sonst Lint-Fehler.

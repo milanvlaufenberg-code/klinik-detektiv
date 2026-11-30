@@ -3,7 +3,9 @@ import {
   anamnesisItem, answerFor, checkAction, diagnosisItem, diagnosticItem, diagnosticFor, examItem, findingFor,
   isVisible, type Action, type Ctx, type GameState,
 } from "../engine";
+import { Chat } from "./Chat";
 import { SearchPicker } from "./Search";
+import { getListMode, setListMode } from "./storage";
 import { Vitals } from "./Common";
 import { ANAMNESIS_LABELS, DIAG_LABELS, REGION_LABELS, fmtMin } from "./labels";
 
@@ -17,9 +19,10 @@ const groupBy = <T,>(list: T[], key: (t: T) => string) => {
 };
 
 export function Play({
-  ctx, state, dispatch, onFinish,
-}: { ctx: Ctx; state: GameState; dispatch: (a: Action) => string | null; onFinish: () => void }) {
+  ctx, state, dispatch, onFinish, onMiss,
+}: { ctx: Ctx; state: GameState; dispatch: (a: Action) => string | null; onFinish: () => void; onMiss: (q: string) => void }) {
   const [tab, setTab] = useState<Tab>("anamnese");
+  const [listMode, setListModeState] = useState(getListMode);
   const [hypOpen, setHypOpen] = useState(false);
   const [msg, setMsg] = useState<string | null>(null);
   const c = ctx.case;
@@ -61,24 +64,17 @@ export function Play({
           </nav>
 
           {tab === "anamnese" && (
-            <section>
-              {groupBy(ctx.catalogs.anamnesis.filter((i) => isVisible(ctx, i.id)), (i) => i.category).map(([cat, items]) => (
-                <div key={cat} className="group">
-                  <h3>{ANAMNESIS_LABELS[cat] ?? cat}</h3>
-                  <ul className="list">
-                    {items.map((i) => {
-                      const asked = state.asked.includes(i.id);
-                      return (
-                        <li key={i.id}>
-                          <button className={`row ${asked ? "done" : ""}`} disabled={asked} onClick={() => act({ type: "ask", id: i.id })}>{i.text}</button>
-                          {asked && <p className="answer">„{answerFor(ctx, i.id).text}“</p>}
-                        </li>
-                      );
-                    })}
-                  </ul>
-                </div>
-              ))}
-            </section>
+            <>
+              <label className="check small">
+                <input type="checkbox" checked={listMode} onChange={(e) => { setListMode(e.target.checked); setListModeState(e.target.checked); }} />
+                Fragenliste anzeigen
+              </label>
+              {listMode ? (
+                <AnamnesisList ctx={ctx} state={state} act={act} />
+              ) : (
+                <Chat ctx={ctx} state={state} dispatch={dispatch} onMiss={onMiss} />
+              )}
+            </>
           )}
 
           {tab === "untersuchung" && (
@@ -143,6 +139,30 @@ export function Play({
         </>
       )}
     </main>
+  );
+}
+
+function AnamnesisList({ ctx, state, act }: { ctx: Ctx; state: GameState; act: (a: Action) => void }) {
+  return (
+    <section>
+      {groupBy(ctx.catalogs.anamnesis.filter((i) => isVisible(ctx, i.id)), (i) => i.category).map(([cat, items]) => (
+        <div key={cat} className="group">
+          <h3>{ANAMNESIS_LABELS[cat] ?? cat}</h3>
+          <ul className="list">
+            {items.map((i) => {
+              const asked = state.asked.includes(i.id);
+              return (
+                <li key={i.id}>
+                  <button className={`row ${asked ? "done" : ""}`} disabled={asked} onClick={() => act({ type: "ask", id: i.id })}>{i.text}</button>
+                  {asked && <p className="answer">„{answerFor(ctx, i.id).text}“</p>}
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      ))}
+    </section>
+          
   );
 }
 

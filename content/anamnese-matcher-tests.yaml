@@ -1,0 +1,119 @@
+# Testkorpus für die Freitext-Anamnese (docs/SPEC.md §9).
+# q = Spielereingabe · expect = erwartete Item-IDs (Reihenfolge egal) · [] = keine Erkennung erwartet.
+# sex/age optional (Default: w, 30), damit appliesTo greift. Neue Fehlerkennungen aus dem Spiel hier ergänzen.
+
+# --- Leitsymptom ---
+- {q: "Seit wann haben Sie die Schmerzen?", expect: [a_beginn]}
+- {q: "Wie lange geht das schon?", expect: [a_beginn]}
+- {q: "Wann hat das angefangen?", expect: [a_beginn]}
+- {q: "Kam das plötzlich?", expect: [a_verlauf]}
+- {q: "Wo genau tut es weh?", expect: [a_lokalisation]}
+- {q: "Können Sie mir die Stelle zeigen, welche Stelle ist es?", expect: [a_lokalisation]}
+- {q: "Wie fühlt sich der Schmerz an?", expect: [a_charakter]}
+- {q: "Ist es eher stechend oder drückend?", expect: [a_charakter]}
+- {q: "Strahlt der Schmerz aus?", expect: [a_ausstrahlung]}
+- {q: "Zieht es in den Arm?", expect: [a_ausstrahlung]}
+- {q: "Wie stark sind die Schmerzen von 0 bis 10?", expect: [a_intensitaet]}
+- {q: "Gab es einen Unfall?", expect: [a_ausloeser]}
+- {q: "Haben Sie sich verhoben?", expect: [a_ausloeser]}
+- {q: "Was macht es schlimmer?", expect: [a_verstaerkung]}
+- {q: "Hilft irgendwas?", expect: [a_linderung]}
+- {q: "Tut es beim Einatmen weh?", expect: [a_atemabh]}
+- {q: "Ist der Schmerz atemabhängig?", expect: [a_atemabh]}
+- {q: "Wird es schlimmer, wenn Sie sich bewegen?", expect: [a_bewegungsabh]}
+- {q: "Tut es beim Husten weh?", expect: [a_bewegungsabh]}
+- {q: "Haben Sie die Beschwerden auch beim Treppensteigen?", expect: [a_belastung]}
+- {q: "Hatten Sie das schon mal?", expect: [a_frueher]}
+- {q: "Haben Sie schon Schmerzmittel genommen?", expect: [a_selbstbehandlung]}
+
+# --- Begleitsymptome ---
+- {q: "Haben Sie Fieber?", expect: [a_fieber]}
+- {q: "Seit wann haben Sie Fieber?", expect: [a_fieber]}
+- {q: "Bekommen Sie schlecht Luft?", expect: [a_dyspnoe]}
+- {q: "Haben Sie Atemnot?", expect: [a_dyspnoe]}
+- {q: "Husten Sie?", expect: [a_husten]}
+- {q: "Husten Sie etwas ab?", expect: [a_auswurf]}
+- {q: "Haben Sie Blut gehustet?", expect: [a_haemoptyse]}
+- {q: "Haben Sie Herzrasen?", expect: [a_palpitationen]}
+- {q: "Haben Sie geschwitzt?", expect: [a_schwitzen]}
+- {q: "Schwitzen Sie nachts?", expect: [a_nachtschweiss]}
+- {q: "Waren Sie ohnmächtig?", expect: [a_synkope]}
+- {q: "Ist Ihnen schwindelig?", expect: [a_schwindel]}
+- {q: "Ist Ihnen übel?", expect: [a_uebelkeit]}
+- {q: "Mussten Sie erbrechen?", expect: [a_uebelkeit]}
+- {q: "Haben Sie noch Appetit?", expect: [a_appetit]}
+- {q: "Haben Sie Durchfall?", expect: [a_stuhlgang]}
+- {q: "Wie ist der Stuhlgang?", expect: [a_stuhlgang]}
+- {q: "Brennt es beim Wasserlassen?", expect: [a_wasserlassen]}
+- {q: "Haben Sie Schmerzen beim Pinkeln?", expect: [a_wasserlassen]}
+- {q: "Müssen Sie oft auf Toilette?", expect: [a_miktionsfrequenz]}
+- {q: "Haben Sie Blut im Urin bemerkt?", expect: [a_urin_aussehen]}
+- {q: "Haben Sie Schmerzen in der Flanke?", expect: [a_flanke]}
+- {q: "Haben Sie Ausfluss?", expect: [a_ausfluss]}
+- {q: "Sind Ihre Beine geschwollen?", expect: [a_beinschwellung]}
+- {q: "Tut Ihnen die Wade weh?", expect: [a_beinschmerz]}
+- {q: "Zieht der Schmerz ins Bein?", expect: [a_ausstrahlung]}
+- {q: "Haben Sie Taubheitsgefühle?", expect: [a_taubheit]}
+- {q: "Kribbelt es irgendwo?", expect: [a_taubheit]}
+- {q: "Haben Sie Lähmungen?", expect: [a_laehmung]}
+- {q: "Haben Sie weniger Kraft in den Beinen?", expect: [a_laehmung]}
+- {q: "Können Sie Stuhl und Urin halten?", expect: [a_blase_mastdarm]}
+- {q: "Haben Sie Probleme mit der Blase?", expect: [a_blase_mastdarm]}
+- {q: "Ist der Genitalbereich taub?", expect: [a_reithose]}
+- {q: "Haben Sie Kopfschmerzen?", expect: [a_kopfschmerz]}
+- {q: "Haben Sie einen Hautausschlag?", expect: [a_hautausschlag]}
+- {q: "Haben Sie Halsschmerzen?", expect: [a_halsschmerz]}
+
+# --- Vegetativ / Vorerkrankungen / Medikamente ---
+- {q: "Haben Sie abgenommen?", expect: [a_gewicht]}
+- {q: "Wie schlafen Sie?", expect: [a_schlaf]}
+- {q: "Sind Sie in letzter Zeit müde?", expect: [a_leistung]}
+- {q: "Haben Sie viel Durst?", expect: [a_durst]}
+- {q: "Haben Sie Vorerkrankungen?", expect: [a_vorerkrankungen]}
+- {q: "Sind Sie sonst gesund?", expect: [a_vorerkrankungen]}
+- {q: "Wurden Sie schon mal operiert?", expect: [a_operationen]}
+- {q: "Ist Ihr Blinddarm noch drin oder wurde er entfernt?", expect: [a_operationen]}
+- {q: "Haben Sie was am Herzen?", expect: [a_herz_vor]}
+- {q: "Hatten Sie schon mal eine Thrombose?", expect: [a_thrombose_vor]}
+- {q: "Hatten Sie Krebs?", expect: [a_tumor_vor]}
+- {q: "Haben Sie öfter Blasenentzündungen?", expect: [a_hwi_vor]}
+- {q: "Haben Sie Allergien?", expect: [a_allergien]}
+- {q: "Welche Medikamente nehmen Sie?", expect: [a_medikamente]}
+- {q: "Nehmen Sie regelmäßig etwas ein?", expect: [a_medikamente]}
+- {q: "Nehmen Sie Blutverdünner?", expect: [a_antikoag]}
+- {q: "Nehmen Sie die Pille?", expect: [a_hormone]}
+- {q: "Sind Sie geimpft?", expect: [a_impfstatus]}
+
+# --- Risikofaktoren / Familie / Sozial / Gyn ---
+- {q: "Rauchen Sie?", expect: [a_rauchen]}
+- {q: "Wie viel rauchen Sie?", expect: [a_rauchen]}
+- {q: "Trinken Sie Alkohol?", expect: [a_alkohol]}
+- {q: "Nehmen Sie Drogen?", expect: [a_drogen]}
+- {q: "Haben Sie Bluthochdruck?", expect: [a_hypertonie]}
+- {q: "Sind Sie zuckerkrank?", expect: [a_diabetes]}
+- {q: "Wie sind Ihre Cholesterinwerte?", expect: [a_cholesterin]}
+- {q: "Sind Sie kürzlich lange geflogen?", expect: [a_immobilisation]}
+- {q: "Machen Sie Sport?", expect: [a_sport]}
+- {q: "Hatte jemand in der Familie einen Herzinfarkt?", expect: [a_fam_herz]}
+- {q: "Gibt es Thrombosen in der Familie?", expect: [a_fam_thrombose]}
+- {q: "Hat jemand in Ihrer Familie Krebs?", expect: [a_fam_tumor]}
+- {q: "Gibt es Krankheiten in der Familie?", expect: [a_fam_herz, a_fam_thrombose, a_fam_tumor]}
+- {q: "Was arbeiten Sie?", expect: [a_beruf]}
+- {q: "Was machen Sie beruflich?", expect: [a_beruf]}
+- {q: "Leben Sie alleine?", expect: [a_wohnsituation]}
+- {q: "Haben Sie gerade viel Stress?", expect: [a_psyche]}
+- {q: "Waren Sie im Urlaub?", expect: [a_reise]}
+- {q: "Haben Sie einen festen Partner?", expect: [a_sexualanamnese]}
+- {q: "Wann war Ihre letzte Periode?", expect: [a_regel]}
+- {q: "Könnten Sie schwanger sein?", expect: [a_schwanger]}
+
+# --- Mehrfachfragen ---
+- {q: "Haben Sie Fieber oder Husten?", expect: [a_fieber, a_husten]}
+- {q: "Rauchen Sie und trinken Sie Alkohol?", expect: [a_rauchen, a_alkohol]}
+
+# --- Negativ: soll NICHT falsch erkannt werden ---
+- {q: "Guten Tag, ich bin Ihre Ärztin.", expect: []}
+- {q: "Wie geht es Ihnen?", expect: []}
+- {q: "In den letzten Tagen alles gut?", expect: []}
+- {q: "Nehmen Sie regelmäßig Medikamente?", expect: [a_medikamente]}
+- {q: "Könnten Sie schwanger sein?", sex: m, age: 61, expect: []}

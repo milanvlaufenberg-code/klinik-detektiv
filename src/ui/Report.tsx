@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { diagnosisItem, type Ctx, type Report as R } from "../engine";
 import { diagnosticItem, examItem, anamnesisItem, therapyItem } from "../engine";
 import { Markdown } from "./Markdown";
@@ -9,7 +10,14 @@ const DIMS: [keyof R["dims"], string, number][] = [
 ];
 const de = (n: number, d = 1) => n.toFixed(d).replace(".", ",");
 
-export function Report({ ctx, report: r, onAgain, onList }: { ctx: Ctx; report: R; onAgain: () => void; onList: () => void }) {
+export function Report({
+  ctx, report: r, misses = [], onAgain, onList,
+}: { ctx: Ctx; report: R; misses?: string[]; onAgain: () => void; onList: () => void }) {
+  const [copied, setCopied] = useState(false);
+  const copy = async () => {
+    const text = misses.map((q) => `- {q: ${JSON.stringify(q)}, expect: []}  # ${ctx.case.id}`).join("\n");
+    try { await navigator.clipboard.writeText(text); setCopied(true); } catch { window.prompt("Liste kopieren:", text); }
+  };
   const sources = new Map(ctx.case.meta.sources.map((s) => [s.id, s.label]));
   const src = (id?: string) => (id && sources.get(id) ? <span className="meta"> · Quelle: {sources.get(id)}</span> : null);
   const nameOf = (id: string) => diagnosticItem(ctx, id)?.name ?? examItem(ctx, id)?.text ?? anamnesisItem(ctx, id)?.text ?? therapyItem(ctx, id)?.name ?? id;
@@ -96,6 +104,14 @@ export function Report({ ctx, report: r, onAgain, onList }: { ctx: Ctx; report: 
         <h3>Musterweg</h3>
         <ol className="plain">{r.referencePath.map((id) => <li key={id}>{nameOf(id)}</li>)}</ol>
       </section>
+
+      {misses.length > 0 && (
+        <section>
+          <h3>Nicht verstandene Fragen</h3>
+          <p>Der Patient hat <strong>{misses.length}</strong> {misses.length === 1 ? "Frage" : "Fragen"} nicht verstanden.</p>
+          <button className="btn" onClick={copy}>{copied ? "Kopiert ✓" : "Liste kopieren"}</button>
+        </section>
+      )}
 
       <section><h3>Fallbesprechung</h3><Markdown text={r.debrief} /></section>
 

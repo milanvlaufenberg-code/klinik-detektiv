@@ -13,7 +13,7 @@ describe.each(loadCases())("UI-Smoke $id", (c) => {
   const noop = () => null;
 
   it("Play rendert Akte/Reiter; Diagnostik vor Hypothesen gesperrt", () => {
-    const html = renderToString(<Play ctx={ctx} state={initialState()} dispatch={noop} onFinish={() => {}} />);
+    const html = renderToString(<Play ctx={ctx} state={initialState()} dispatch={noop} onFinish={() => {}} onMiss={() => {}} />);
     expect(html).toContain("Verdachtsdiagnosen festlegen");
     expect(html).toContain("Abschluss erst nach Verdachtsdiagnosen");
   });

@@ -14,3 +14,13 @@ export function saveBest(id: string, total: number) {
 export const getSavedGame = (id: string) => read<GameState>(`game:${id}`);
 export const saveGame = (id: string, s: GameState) => write(`game:${id}`, s);
 export const clearGame = (id: string) => { try { localStorage.removeItem(K + `game:${id}`); } catch { /* egal */ } };
+
+export const getListMode = () => read<boolean>("pref:list") === true;
+export const setListMode = (on: boolean) => write("pref:list", on);
+
+/** §9.4: nicht verstandene Eingaben lokal sammeln (kein Netzwerk). */
+export interface Miss { q: string; caseId: string; at: string }
+export const getMisses = () => read<Miss[]>("misses") ?? [];
+export function addMiss(caseId: string, q: string) {
+  write("misses", [...getMisses(), { q, caseId, at: new Date().toISOString().slice(0, 10) }].slice(-500));
+}

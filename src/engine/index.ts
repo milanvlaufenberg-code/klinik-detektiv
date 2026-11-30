@@ -5,3 +5,4 @@ export * from "./resolve";
 export * from "./score";
 export * from "./golden";
 export * from "./time";
+export * from "./matcher";

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { CatalogsT } from "../../schema/index";
 import { CONFIG, applyAction, initialState, score, type Action, type Ctx, type GameState } from "../engine";
 import { CaseList } from "./CaseList";
@@ -8,7 +8,7 @@ import { Play } from "./Play";
 import { Report } from "./Report";
 import { loadCase, loadCatalogs, loadIndex, type CaseIndexEntry } from "./data";
 import { SETTING_LABELS } from "./labels";
-import { clearGame, getSavedGame, saveBest, saveGame } from "./storage";
+import { addMiss, clearGame, getSavedGame, saveBest, saveGame } from "./storage";
 
 type Screen = "list" | "start" | "play" | "finish" | "report";
 
@@ -19,6 +19,9 @@ export function App() {
   const [state, setState] = useState<GameState>(initialState);
   const [screen, setScreen] = useState<Screen>("list");
   const [error, setError] = useState<string | null>(null);
+  const [misses, setMisses] = useState<string[]>([]);
+  // Aktueller Zustand synchron: mehrere Aktionen in einem Tick (Mehrfachfragen im Chat) dürfen sich nicht überschreiben.
+  const stateRef = useRef(state);
 
   useEffect(() => {
     Promise.all([loadIndex(), loadCatalogs()]).then(([i, c]) => { setIndex(i); setCatalogs(c); }).catch((e: Error) => setError(e.message));
@@ -33,7 +36,9 @@ export function App() {
     try {
       const c = await loadCase(id);
       setCtx({ case: c, catalogs: catalogs! });
-      setState(initialState());
+      stateRef.current = initialState();
+      setState(stateRef.current);
+      setMisses([]);
       setScreen("start");
     } catch (e) { setError((e as Error).message); }
   }, [catalogs]);
@@ -41,13 +46,19 @@ export function App() {
   const dispatch = useCallback((a: Action): string | null => {
     if (!ctx) return "Kein Fall geladen.";
     try {
-      const next = applyAction(state, a, ctx);
+      const next = applyAction(stateRef.current, a, ctx);
+      stateRef.current = next;
       setState(next);
       if (next.finished) { clearGame(ctx.case.id); setScreen("report"); }
       else saveGame(ctx.case.id, next);
       return null;
     } catch (e) { return (e as Error).message; }
-  }, [ctx, state]);
+  }, [ctx]);
+
+  const onMiss = useCallback((q: string) => {
+    setMisses((m) => [...m, q]);
+    if (ctx) addMiss(ctx.case.id, q);
+  }, [ctx]);
 
   const report = useMemo(() => (ctx && state.finished ? score(state, ctx) : null), [ctx, state]);
   useEffect(() => { if (ctx && report) saveBest(ctx.case.id, report.total); }, [ctx, report]);
@@ -56,7 +67,8 @@ export function App() {
   if (!index || !catalogs) return <main className="screen"><p className="muted">Lädt …</p></main>;
 
   const saved = ctx ? getSavedGame(ctx.case.id) : null;
-  const restart = () => { if (ctx) { clearGame(ctx.case.id); setState(initialState()); setScreen("start"); } };
+  const reset = () => { stateRef.current = initialState(); setState(stateRef.current); setMisses([]); };
+  const restart = () => { if (ctx) { clearGame(ctx.case.id); reset(); setScreen("start"); } };
 
   return (
     <div className="app">
@@ -76,19 +88,19 @@ export function App() {
           </div>
           <div className="actions">
             {saved && !saved.finished && (
-              <button className="btn" onClick={() => { setState(saved); setScreen("play"); }}>Fortsetzen ({saved.clock} min)</button>
+              <button className="btn" onClick={() => { stateRef.current = saved; setState(saved); setMisses([]); setScreen("play"); }}>Fortsetzen ({saved.clock} min)</button>
             )}
-            <button className="btn primary" onClick={() => { clearGame(ctx.case.id); setState(initialState()); setScreen("play"); }}>
+            <button className="btn primary" onClick={() => { clearGame(ctx.case.id); reset(); setScreen("play"); }}>
               {saved && !saved.finished ? "Neu starten" : "Fall starten"}
             </button>
           </div>
         </main>
       )}
 
-      {screen === "play" && ctx && <Play ctx={ctx} state={state} dispatch={dispatch} onFinish={() => setScreen("finish")} />}
+      {screen === "play" && ctx && <Play ctx={ctx} state={state} dispatch={dispatch} onFinish={() => setScreen("finish")} onMiss={onMiss} />}
       {screen === "finish" && ctx && <Finish ctx={ctx} dispatch={dispatch} onBack={() => setScreen("play")} />}
       {screen === "report" && ctx && report && (
-        <Report ctx={ctx} report={report} onAgain={restart} onList={() => setScreen("list")} />
+        <Report ctx={ctx} report={report} misses={misses} onAgain={restart} onList={() => setScreen("list")} />
       )}
       <Footer />
     </div>

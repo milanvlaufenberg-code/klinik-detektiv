@@ -42,12 +42,23 @@ export const AnamnesisCategory = z.enum([
   "leitsymptom", "begleitsymptome", "vegetativ", "vorerkrankungen",
   "medikamente", "risikofaktoren", "familie", "sozial", "gyn",
 ]);
+/**
+ * Freitext-Erkennung (siehe docs/SPEC.md §9). Ein Muster = AND-Gruppen, getrennt durch " + ".
+ * Gruppe = Alternativen, getrennt durch "|". Alternative = Wort-Präfix oder Phrase (mehrere Wörter, aufeinanderfolgend).
+ * "=wort" = exakter Token. Gruppe mit führendem "!" = Ausschluss (Muster greift nicht, wenn eine Alternative vorkommt).
+ * Beispiel: "husten|hustet + !blut|auswurf"
+ */
+export const MatchPattern = z.string().min(2);
+
 export const AnamnesisCatalogItem = z.object({
   id: AnamnesisId,
   category: AnamnesisCategory,
   text: z.string().min(3),
   defaultAnswer: z.string().min(1),
   appliesTo: AppliesTo.optional(),
+  match: z.array(MatchPattern).min(1),
+  /** Allgemeine Leitsymptom-Fragen ("Seit wann?"): treten zurück, sobald ein spezifisches Item matcht. */
+  generic: z.boolean().default(false),
 }).strict();
 
 export const ExamRegion = z.enum([

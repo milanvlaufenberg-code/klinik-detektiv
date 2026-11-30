@@ -1,96 +1,416 @@
 # Globaler Anamnese-Katalog: für ALLE Fälle identisch (verrät daher keine Lösung).
 # Fälle überschreiben nur relevante Antworten. defaultAnswer = Antwort, wenn der Fall nichts festlegt.
 # Achtung: Defaults müssen "medizinisch harmlos" sein. Lint listet pro Fall, welche Defaults greifen.
+#
+# match = Freitext-Erkennung (Syntax: schema/index.ts, Semantik: docs/SPEC.md §9):
+#   " + " trennt Pflicht-Gruppen (UND) · "|" trennt Alternativen (ODER) · Alternative = Wort-Präfix oder Phrase
+#   "=wort" = exakter Token · Gruppe mit "!" am Anfang = Ausschluss
+#   Umlaute/ß werden bei Muster UND Eingabe gleich normalisiert (ä→ae …), also natürlich schreiben.
+# generic: true = allgemeine Leitsymptom-Frage, tritt zurück, wenn ein spezifisches Item matcht
+#   ("Seit wann haben Sie Fieber?" → nur a_fieber).
+# Testkorpus: content/anamnese-matcher-tests.yaml
 
 # --- Leitsymptom ---
-- {id: a_beginn, category: leitsymptom, text: "Seit wann haben Sie die Beschwerden?", defaultAnswer: "Das weiß ich nicht mehr genau."}
-- {id: a_verlauf, category: leitsymptom, text: "Kam das plötzlich oder allmählich? Wie hat es sich seitdem entwickelt?", defaultAnswer: "Eher allmählich, seitdem ungefähr gleich."}
-- {id: a_lokalisation, category: leitsymptom, text: "Wo genau spüren Sie die Beschwerden?", defaultAnswer: "Schwer zu sagen."}
-- {id: a_charakter, category: leitsymptom, text: "Wie fühlen sich die Beschwerden an?", defaultAnswer: "Schwer zu beschreiben."}
-- {id: a_ausstrahlung, category: leitsymptom, text: "Strahlen die Beschwerden irgendwohin aus?", defaultAnswer: "Nein."}
-- {id: a_intensitaet, category: leitsymptom, text: "Wie stark sind die Beschwerden auf einer Skala von 0 bis 10?", defaultAnswer: "So eine 5."}
-- {id: a_ausloeser, category: leitsymptom, text: "Gab es einen Auslöser, einen Unfall oder Sturz?", defaultAnswer: "Nicht dass ich wüsste."}
-- {id: a_verstaerkung, category: leitsymptom, text: "Was macht die Beschwerden schlimmer?", defaultAnswer: "Nichts Bestimmtes."}
-- {id: a_linderung, category: leitsymptom, text: "Was macht die Beschwerden besser?", defaultAnswer: "Eigentlich nichts."}
-- {id: a_atemabh, category: leitsymptom, text: "Verändern sich die Beschwerden beim Atmen?", defaultAnswer: "Nein."}
-- {id: a_bewegungsabh, category: leitsymptom, text: "Verändern sich die Beschwerden bei Bewegung oder Lagewechsel?", defaultAnswer: "Nein."}
-- {id: a_belastung, category: leitsymptom, text: "Treten die Beschwerden bei körperlicher Anstrengung auf?", defaultAnswer: "Nein."}
-- {id: a_frueher, category: leitsymptom, text: "Hatten Sie solche Beschwerden schon einmal?", defaultAnswer: "Nein, das ist das erste Mal."}
-- {id: a_selbstbehandlung, category: leitsymptom, text: "Haben Sie schon selbst etwas dagegen unternommen?", defaultAnswer: "Nein."}
+- id: a_beginn
+  category: leitsymptom
+  text: "Seit wann haben Sie die Beschwerden?"
+  defaultAnswer: "Das weiß ich nicht mehr genau."
+  generic: true
+  match: ["seit wann|wie lange|beginn|seit wie", "wann + angefangen|begonnen|anfang|aufgetreten|bemerkt|losgegangen|los|zuerst"]
+- id: a_verlauf
+  category: leitsymptom
+  text: "Kam das plötzlich oder allmählich? Wie hat es sich seitdem entwickelt?"
+  defaultAnswer: "Eher allmählich, seitdem ungefähr gleich."
+  generic: true
+  match: ["plötzlich|schlagartig|allmählich|schleichend|verlauf|entwickelt", "schlimmer geworden|besser geworden|stärker geworden|zugenommen|abgenommen + !gewicht|kilo"]
+- id: a_lokalisation
+  category: leitsymptom
+  text: "Wo genau spüren Sie die Beschwerden?"
+  defaultAnswer: "Schwer zu sagen."
+  generic: true
+  match: ["=wo + genau|tut|weh|schmerz|spüren|merken|sitzt|beschwerden|druck", "welche stelle|welcher stelle|lokalisation|zeigen sie"]
+- id: a_charakter
+  category: leitsymptom
+  text: "Wie fühlen sich die Beschwerden an?"
+  defaultAnswer: "Schwer zu beschreiben."
+  generic: true
+  match: ["=wie + fühlt|anfühlt|beschreiben|art", "welche art|was für ein|charakter|qualität", "fühlen|fühlt|anfühlen + beschwerden|schmerz|=es|=das", "stechend|drückend|brennend|ziehend|dumpf|krampfartig|kolikartig|reißend|pochend|stechen|drücken"]
+- id: a_ausstrahlung
+  category: leitsymptom
+  text: "Strahlen die Beschwerden irgendwohin aus?"
+  defaultAnswer: "Nein."
+  match: ["strahlt|strahlen|ausstrahl", "zieht|ziehen + irgendwohin|arm|kiefer|bein|rücken|schulter|hals|hoden|leiste"]
+- id: a_intensitaet
+  category: leitsymptom
+  text: "Wie stark sind die Beschwerden auf einer Skala von 0 bis 10?"
+  defaultAnswer: "So eine 5."
+  generic: true
+  match: ["=wie + stark|schlimm|heftig|doll|intensiv", "skala|stärke|intensität|0 bis 10|1 bis 10|null bis zehn|eins bis zehn"]
+- id: a_ausloeser
+  category: leitsymptom
+  text: "Gab es einen Auslöser, einen Unfall oder Sturz?"
+  defaultAnswer: "Nicht dass ich wüsste."
+  match: ["auslös|ausgelöst|unfall|sturz|gestürzt|gefallen|hingefallen|trauma|verletzt|verletzung|verhoben|anlass", "was + passiert|gemacht + als|vorher", "wie ist das passiert|wie kam es"]
+- id: a_verstaerkung
+  category: leitsymptom
+  text: "Was macht die Beschwerden schlimmer?"
+  defaultAnswer: "Nichts Bestimmtes."
+  generic: true
+  match: ["schlimmer|verstärkt|verschlimmert|verschlechtert|verstärken|verschlimmern"]
+- id: a_linderung
+  category: leitsymptom
+  text: "Was macht die Beschwerden besser?"
+  defaultAnswer: "Eigentlich nichts."
+  generic: true
+  match: ["besser|lindert|lindern|linderung|erleichtert|erleichterung|hilft|hilfreich"]
+- id: a_atemabh
+  category: leitsymptom
+  text: "Verändern sich die Beschwerden beim Atmen?"
+  defaultAnswer: "Nein."
+  match: ["atem|atmen|atmung|einatmen|ausatmen|luft holen|luftholen + abhängig|schlimmer|verändern|verändert|schmerz|weh|tief|sticht|stechen|besser", "atemabhängig"]
+- id: a_bewegungsabh
+  category: leitsymptom
+  text: "Verändern sich die Beschwerden bei Bewegung oder Lagewechsel?"
+  defaultAnswer: "Nein."
+  match: ["bewegung|bewegen|lagewechsel|liegen|hinlegen|drehen|bücken|aufstehen|erschütterung|gehen|husten|hüpfen + schlimmer|abhängig|verändern|verändert|weh|schmerz|besser|tut", "bewegungsabhängig|lageabhängig"]
+- id: a_belastung
+  category: leitsymptom
+  text: "Treten die Beschwerden bei körperlicher Anstrengung auf?"
+  defaultAnswer: "Nein."
+  match: ["belastung|belastet|anstrengung|anstrengen|treppe|bergauf|körperlich + !psych|seel|stress|sorge|beruf|arbeit|familie|aktiv|sport|zuhause|privat|belastungen", "sport|laufen|rennen|joggen + schmerz|beschwerden|weh|druck|luft"]
+- id: a_frueher
+  category: leitsymptom
+  text: "Hatten Sie solche Beschwerden schon einmal?"
+  defaultAnswer: "Nein, das ist das erste Mal."
+  generic: true
+  match: ["schon einmal|schon mal|schonmal|früher schon|erste mal|ersten mal|erstes mal|kennen sie das|so etwas schon|sowas schon|schon öfter"]
+- id: a_selbstbehandlung
+  category: leitsymptom
+  text: "Haben Sie schon selbst etwas dagegen unternommen?"
+  defaultAnswer: "Nein."
+  match: ["selbst + gemacht|unternommen|genommen|behandelt|versucht|eingenommen", "schon + genommen|eingenommen|unternommen|versucht", "schmerzmittel|schmerztablette|ibuprofen|paracetamol + genommen|eingenommen|probiert|versucht", "dagegen + gemacht|unternommen|genommen"]
 
 # --- Begleitsymptome ---
-- {id: a_fieber, category: begleitsymptome, text: "Hatten Sie Fieber oder Schüttelfrost?", defaultAnswer: "Nein."}
-- {id: a_dyspnoe, category: begleitsymptome, text: "Haben Sie Luftnot?", defaultAnswer: "Nein."}
-- {id: a_husten, category: begleitsymptome, text: "Haben Sie Husten?", defaultAnswer: "Nein."}
-- {id: a_auswurf, category: begleitsymptome, text: "Husten Sie etwas ab? Wie sieht es aus?", defaultAnswer: "Nein."}
-- {id: a_haemoptyse, category: begleitsymptome, text: "Haben Sie Blut abgehustet?", defaultAnswer: "Nein."}
-- {id: a_palpitationen, category: begleitsymptome, text: "Haben Sie Herzrasen oder Herzstolpern?", defaultAnswer: "Nein."}
-- {id: a_schwitzen, category: begleitsymptome, text: "Haben Sie dabei stark geschwitzt?", defaultAnswer: "Nein."}
-- {id: a_synkope, category: begleitsymptome, text: "Waren Sie bewusstlos oder kurz davor?", defaultAnswer: "Nein."}
-- {id: a_schwindel, category: begleitsymptome, text: "Ist Ihnen schwindelig?", defaultAnswer: "Nein."}
-- {id: a_uebelkeit, category: begleitsymptome, text: "Ist Ihnen übel? Mussten Sie erbrechen?", defaultAnswer: "Nein."}
-- {id: a_appetit, category: begleitsymptome, text: "Wie ist Ihr Appetit?", defaultAnswer: "Normal."}
-- {id: a_stuhlgang, category: begleitsymptome, text: "Hat sich Ihr Stuhlgang verändert (Durchfall, Verstopfung, Blut)?", defaultAnswer: "Nein, alles normal."}
-- {id: a_wasserlassen, category: begleitsymptome, text: "Haben Sie Schmerzen oder Brennen beim Wasserlassen?", defaultAnswer: "Nein."}
-- {id: a_miktionsfrequenz, category: begleitsymptome, text: "Müssen Sie häufiger als sonst Wasser lassen?", defaultAnswer: "Nein."}
-- {id: a_urin_aussehen, category: begleitsymptome, text: "Hat sich Ihr Urin verändert (Farbe, Geruch, Blut)?", defaultAnswer: "Nein."}
-- {id: a_flanke, category: begleitsymptome, text: "Haben Sie Schmerzen in der Flanke oder seitlich im Rücken?", defaultAnswer: "Nein."}
-- {id: a_ausfluss, category: begleitsymptome, text: "Haben Sie vaginalen Ausfluss oder Juckreiz?", defaultAnswer: "Nein.", appliesTo: {sex: w}}
-- {id: a_beinschwellung, category: begleitsymptome, text: "Ist Ihnen eine Schwellung an den Beinen aufgefallen?", defaultAnswer: "Nein."}
-- {id: a_beinschmerz, category: begleitsymptome, text: "Haben Sie Schmerzen in einer Wade oder einem Bein?", defaultAnswer: "Nein."}
-- {id: a_taubheit, category: begleitsymptome, text: "Haben Sie Taubheitsgefühle oder Kribbeln?", defaultAnswer: "Nein."}
-- {id: a_laehmung, category: begleitsymptome, text: "Haben Sie Schwäche oder Lähmungen in Armen oder Beinen?", defaultAnswer: "Nein."}
-- {id: a_blase_mastdarm, category: begleitsymptome, text: "Können Sie Wasser und Stuhl normal halten und ablassen?", defaultAnswer: "Ja, ganz normal."}
-- {id: a_reithose, category: begleitsymptome, text: "Haben Sie ein Taubheitsgefühl im Genital- oder Gesäßbereich?", defaultAnswer: "Nein."}
-- {id: a_kopfschmerz, category: begleitsymptome, text: "Haben Sie Kopfschmerzen?", defaultAnswer: "Nein."}
-- {id: a_sehstoerung, category: begleitsymptome, text: "Haben Sie Sehstörungen?", defaultAnswer: "Nein."}
-- {id: a_hautausschlag, category: begleitsymptome, text: "Ist Ihnen ein Hautausschlag aufgefallen?", defaultAnswer: "Nein."}
-- {id: a_halsschmerz, category: begleitsymptome, text: "Haben Sie Halsschmerzen oder Schnupfen?", defaultAnswer: "Nein."}
+- id: a_fieber
+  category: begleitsymptome
+  text: "Hatten Sie Fieber oder Schüttelfrost?"
+  defaultAnswer: "Nein."
+  match: ["fieber|fiebrig|temperatur|schüttelfrost|frieren|friert|frösteln", "heiß + gefühlt|fühlen"]
+- id: a_dyspnoe
+  category: begleitsymptome
+  text: "Haben Sie Luftnot?"
+  defaultAnswer: "Nein."
+  match: ["atemnot|luftnot|kurzatmig|dyspnoe|atemlos|kurzluftig", "luft + schlecht|bekommen|kriegen|genug|wenig|weg", "atmen + schwer|schwierig|mühsam"]
+- id: a_husten
+  category: begleitsymptome
+  text: "Haben Sie Husten?"
+  defaultAnswer: "Nein."
+  match: ["husten|hustet|hustenreiz + !weh|schmerz|sticht|stechen|blut|auswurf|schleim|schlimmer|=ab|=hoch"]
+- id: a_auswurf
+  category: begleitsymptome
+  text: "Husten Sie etwas ab? Wie sieht es aus?"
+  defaultAnswer: "Nein."
+  match: ["auswurf|schleim|sputum|abhusten|abgehustet + !blut", "husten|hustet + =ab|=hoch + !blut"]
+- id: a_haemoptyse
+  category: begleitsymptome
+  text: "Haben Sie Blut abgehustet?"
+  defaultAnswer: "Nein."
+  match: ["blut|blutig + husten|hustet|gehustet|abhusten|abgehustet|auswurf|spucken|gespuckt", "hämoptyse|bluthusten"]
+- id: a_palpitationen
+  category: begleitsymptome
+  text: "Haben Sie Herzrasen oder Herzstolpern?"
+  defaultAnswer: "Nein."
+  match: ["herzrasen|herzstolpern|herzklopfen|palpitation|stolpern|aussetzer", "herz + rast|rasen|schlägt|schnell|unregelmäßig|klopft|pocht|stolpert"]
+- id: a_schwitzen
+  category: begleitsymptome
+  text: "Haben Sie dabei stark geschwitzt?"
+  defaultAnswer: "Nein."
+  match: ["schwitzen|geschwitzt|schweiß|schwitzig|kaltschweißig + !nacht|nachts"]
+- id: a_synkope
+  category: begleitsymptome
+  text: "Waren Sie bewusstlos oder kurz davor?"
+  defaultAnswer: "Nein."
+  match: ["bewusstlos|ohnmacht|ohnmächtig|umgekippt|kollabiert|kollaps|synkope|weggetreten|zusammengebrochen|umgefallen|schwarz vor augen|bewusstsein"]
+- id: a_schwindel
+  category: begleitsymptome
+  text: "Ist Ihnen schwindelig?"
+  defaultAnswer: "Nein."
+  match: ["schwindel|schwindelig|schwindlig|schummrig", "dreht sich"]
+- id: a_uebelkeit
+  category: begleitsymptome
+  text: "Ist Ihnen übel? Mussten Sie erbrechen?"
+  defaultAnswer: "Nein."
+  match: ["übel|übelkeit|erbrechen|erbrochen|brechreiz|übergeben|kotzen|gekotzt|=gebrochen|=brechen"]
+- id: a_appetit
+  category: begleitsymptome
+  text: "Wie ist Ihr Appetit?"
+  defaultAnswer: "Normal."
+  match: ["appetit|hunger|appetitlos", "essen + lust|mögen|können|schmeckt|keine|normal"]
+- id: a_stuhlgang
+  category: begleitsymptome
+  text: "Hat sich Ihr Stuhlgang verändert (Durchfall, Verstopfung, Blut)?"
+  defaultAnswer: "Nein, alles normal."
+  match: ["stuhl|durchfall|verstopf|diarrh|obstipation|abführ|teerstuhl|verdauung + !halten|kontroll"]
+- id: a_wasserlassen
+  category: begleitsymptome
+  text: "Haben Sie Schmerzen oder Brennen beim Wasserlassen?"
+  defaultAnswer: "Nein."
+  match: ["brennen|brennt|schmerz|weh|beschwerden|probleme + pinkeln|wasserlassen|wasser lassen|urin|toilette|klo|harn|miktion", "dysurie", "wasserlassen|pinkeln|urinieren|wasser lassen|miktion + !oft|häufig|ständig|dauernd|öfter|farbe|riecht|geruch|blut|aussehen|halten|kontroll|nachts"]
+- id: a_miktionsfrequenz
+  category: begleitsymptome
+  text: "Müssen Sie häufiger als sonst Wasser lassen?"
+  defaultAnswer: "Nein."
+  match: ["oft|häufig|häufiger|ständig|dauernd|öfter + wasserlassen|wasser lassen|pinkeln|toilette|klo|urin|wasser", "harndrang|pollakisurie|drang"]
+- id: a_urin_aussehen
+  category: begleitsymptome
+  text: "Hat sich Ihr Urin verändert (Farbe, Geruch, Blut)?"
+  defaultAnswer: "Nein."
+  match: ["urin|harn|pipi + farbe|aussehen|sieht|riecht|geruch|blut|rot|dunkel|trüb|schaum|verändert", "hämaturie|blut im urin"]
+- id: a_flanke
+  category: begleitsymptome
+  text: "Haben Sie Schmerzen in der Flanke oder seitlich im Rücken?"
+  defaultAnswer: "Nein."
+  match: ["flanke|flanken|nierengegend|nierenschmerz", "niere|nieren + schmerz|weh|tut|klopf", "seitlich + rücken|schmerz|weh"]
+- id: a_ausfluss
+  category: begleitsymptome
+  text: "Haben Sie vaginalen Ausfluss oder Juckreiz?"
+  defaultAnswer: "Nein."
+  appliesTo: {sex: w}
+  match: ["ausfluss|fluor|vaginal|scheide", "juckt|jucken|juckreiz + scheide|intim|genital|unten|vaginal"]
+- id: a_beinschwellung
+  category: begleitsymptome
+  text: "Ist Ihnen eine Schwellung an den Beinen aufgefallen?"
+  defaultAnswer: "Nein."
+  match: ["bein|beine|wade|waden|knöchel|fuß|füße|unterschenkel + schwellung|geschwollen|dick|dicker|wasser|ödem|umfang|anschwellen", "ödem|wassereinlagerung|wasser in den beinen"]
+- id: a_beinschmerz
+  category: begleitsymptome
+  text: "Haben Sie Schmerzen in einer Wade oder einem Bein?"
+  defaultAnswer: "Nein."
+  match: ["bein|beine|wade|waden|oberschenkel|unterschenkel + schmerz|weh|tut|ziehen|druckschmerz + !strahl|ausstrahl|rücken|kreuz|=ins"]
+- id: a_taubheit
+  category: begleitsymptome
+  text: "Haben Sie Taubheitsgefühle oder Kribbeln?"
+  defaultAnswer: "Nein."
+  match: ["taub|kribbeln|kribbelt|ameisenlaufen|gefühlsstörung|pelzig|eingeschlafen|sensibilität + !genital|gesäß|reithose|intim|=po|after|damm"]
+- id: a_laehmung
+  category: begleitsymptome
+  text: "Haben Sie Schwäche oder Lähmungen in Armen oder Beinen?"
+  defaultAnswer: "Nein."
+  match: ["lähmung|gelähmt|lähmungen|parese", "schwäche|schwach|kraft|kraftlos + arm|arme|bein|beine|fuß|hand|gehen|stehen"]
+- id: a_blase_mastdarm
+  category: begleitsymptome
+  text: "Können Sie Wasser und Stuhl normal halten und ablassen?"
+  defaultAnswer: "Ja, ganz normal."
+  match: ["blase + mastdarm|kontroll|halten|entleeren|entleerung|probleme", "inkontinenz|inkontinent|einnässen|eingenässt|harnverhalt", "stuhl|urin|wasser|harn + halten|kontroll|verlieren|verloren"]
+- id: a_reithose
+  category: begleitsymptome
+  text: "Haben Sie ein Taubheitsgefühl im Genital- oder Gesäßbereich?"
+  defaultAnswer: "Nein."
+  match: ["reithose|reithosen", "genital|gesäß|after|intim|damm|=po|schritt + taub|gefühl|kribbeln|spüren"]
+- id: a_kopfschmerz
+  category: begleitsymptome
+  text: "Haben Sie Kopfschmerzen?"
+  defaultAnswer: "Nein."
+  match: ["kopfschmerz|kopfweh|migräne", "kopf + schmerz|weh|tut|druck"]
+- id: a_sehstoerung
+  category: begleitsymptome
+  text: "Haben Sie Sehstörungen?"
+  defaultAnswer: "Nein."
+  match: ["sehstörung|doppelbild|doppelt sehen|verschwommen|flimmern", "sehen|augen + schlecht|störung|probleme|verändert"]
+- id: a_hautausschlag
+  category: begleitsymptome
+  text: "Ist Ihnen ein Hautausschlag aufgefallen?"
+  defaultAnswer: "Nein."
+  match: ["ausschlag|hautausschlag|exanthem|bläschen|pickel|rötung|hautveränderung", "haut + rot|verändert|juckt|jucken|flecken"]
+- id: a_halsschmerz
+  category: begleitsymptome
+  text: "Haben Sie Halsschmerzen oder Schnupfen?"
+  defaultAnswer: "Nein."
+  match: ["halsschmerz|schnupfen|erkältet|erkältung|schluckbeschwerden|halsweh", "hals + schmerz|weh|kratzt", "nase + läuft|zu|verstopft"]
 
 # --- Vegetative Anamnese ---
-- {id: a_gewicht, category: vegetativ, text: "Haben Sie in letzter Zeit ungewollt abgenommen?", defaultAnswer: "Nein."}
-- {id: a_nachtschweiss, category: vegetativ, text: "Haben Sie Nachtschweiß?", defaultAnswer: "Nein."}
-- {id: a_schlaf, category: vegetativ, text: "Wie schlafen Sie? Wecken Sie die Beschwerden nachts?", defaultAnswer: "Ganz gut."}
-- {id: a_leistung, category: vegetativ, text: "Fühlen Sie sich in letzter Zeit weniger belastbar?", defaultAnswer: "Nein, eigentlich nicht."}
-- {id: a_durst, category: vegetativ, text: "Haben Sie vermehrt Durst?", defaultAnswer: "Nein."}
+- id: a_gewicht
+  category: vegetativ
+  text: "Haben Sie in letzter Zeit ungewollt abgenommen?"
+  defaultAnswer: "Nein."
+  match: ["gewicht|abgenommen|zugenommen|kilo|gewichtsverlust|dünner|gewichtsabnahme"]
+- id: a_nachtschweiss
+  category: vegetativ
+  text: "Haben Sie Nachtschweiß?"
+  defaultAnswer: "Nein."
+  match: ["nachtschweiß", "nachts|nacht + schwitzen|schwitzt|schweiß|nass|geschwitzt"]
+- id: a_schlaf
+  category: vegetativ
+  text: "Wie schlafen Sie? Wecken Sie die Beschwerden nachts?"
+  defaultAnswer: "Ganz gut."
+  match: ["schlaf|schlafen|durchschlafen|aufwachen|wecken|weckt", "nachts + schmerz|weh|beschwerden|wach + !schwitz|schweiß"]
+- id: a_leistung
+  category: vegetativ
+  text: "Fühlen Sie sich in letzter Zeit weniger belastbar?"
+  defaultAnswer: "Nein, eigentlich nicht."
+  match: ["leistungsfähig|leistungsfähigkeit|belastbar|müde|müdigkeit|erschöpft|erschöpfung|schlapp|abgeschlagen|leistungsknick"]
+- id: a_durst
+  category: vegetativ
+  text: "Haben Sie vermehrt Durst?"
+  defaultAnswer: "Nein."
+  match: ["durst|durstig|trinkmenge", "trinken + viel|mehr|vermehrt + !alkohol|bier|wein|schnaps"]
 
 # --- Vorerkrankungen ---
-- {id: a_vorerkrankungen, category: vorerkrankungen, text: "Haben Sie Vorerkrankungen?", defaultAnswer: "Nein, ich bin eigentlich gesund."}
-- {id: a_operationen, category: vorerkrankungen, text: "Wurden Sie schon einmal operiert?", defaultAnswer: "Nein."}
-- {id: a_herz_vor, category: vorerkrankungen, text: "Ist bei Ihnen eine Herzerkrankung bekannt?", defaultAnswer: "Nein."}
-- {id: a_thrombose_vor, category: vorerkrankungen, text: "Hatten Sie schon einmal eine Thrombose oder Lungenembolie?", defaultAnswer: "Nein."}
-- {id: a_tumor_vor, category: vorerkrankungen, text: "Ist bei Ihnen eine Krebserkrankung bekannt?", defaultAnswer: "Nein."}
-- {id: a_hwi_vor, category: vorerkrankungen, text: "Hatten Sie schon öfter Blasenentzündungen?", defaultAnswer: "Nein."}
-- {id: a_allergien, category: vorerkrankungen, text: "Haben Sie Allergien oder Medikamentenunverträglichkeiten?", defaultAnswer: "Nicht dass ich wüsste."}
+- id: a_vorerkrankungen
+  category: vorerkrankungen
+  text: "Haben Sie Vorerkrankungen?"
+  defaultAnswer: "Nein, ich bin eigentlich gesund."
+  match: ["vorerkrankung|erkrankungen|krankheiten|chronisch|grunderkrankung|diagnosen|vorgeschichte + !familie|eltern|vater|mutter|geschwister|verwandt", "sonst gesund|ansonsten gesund|eigentlich gesund|sind sie gesund"]
+- id: a_operationen
+  category: vorerkrankungen
+  text: "Wurden Sie schon einmal operiert?"
+  defaultAnswer: "Nein."
+  match: ["operiert|operation|operationen|=op|=ops|eingriff|narkose + !kürzlich|neulich|bettlägerig|flug|unterwegs", "blinddarm + raus|entfernt|operiert"]
+- id: a_herz_vor
+  category: vorerkrankungen
+  text: "Ist bei Ihnen eine Herzerkrankung bekannt?"
+  defaultAnswer: "Nein."
+  match: ["herzerkrankung|herzinfarkt|herzproblem|herzkrank|herzfehler|herzschwäche|stent|bypass|herzrhythmus|herzinsuffizienz + !familie|eltern|vater|mutter|geschwister|verwandt", "herz + krank|problem|erkrankung|bekannt|=was|etwas + !familie|eltern|vater|mutter|geschwister|verwandt|rasen|rast|stolper|klopf|schlägt"]
+- id: a_thrombose_vor
+  category: vorerkrankungen
+  text: "Hatten Sie schon einmal eine Thrombose oder Lungenembolie?"
+  defaultAnswer: "Nein."
+  match: ["thrombose|embolie|lungenembolie|gerinnsel|blutgerinnsel + !familie|eltern|vater|mutter|geschwister|verwandt"]
+- id: a_tumor_vor
+  category: vorerkrankungen
+  text: "Ist bei Ihnen eine Krebserkrankung bekannt?"
+  defaultAnswer: "Nein."
+  match: ["krebs|tumor|karzinom|chemo|bestrahlung|geschwulst|malign + !familie|eltern|vater|mutter|geschwister|verwandt"]
+- id: a_hwi_vor
+  category: vorerkrankungen
+  text: "Hatten Sie schon öfter Blasenentzündungen?"
+  defaultAnswer: "Nein."
+  match: ["blasenentzündung|harnwegsinfekt|harnwegsinfektion|=hwi|zystitis", "blase + entzündet|entzündung|infekt"]
+- id: a_allergien
+  category: vorerkrankungen
+  text: "Haben Sie Allergien oder Medikamentenunverträglichkeiten?"
+  defaultAnswer: "Nicht dass ich wüsste."
+  match: ["allergie|allergien|allergisch|unverträglich|vertragen"]
 
 # --- Medikamente ---
-- {id: a_medikamente, category: medikamente, text: "Welche Medikamente nehmen Sie regelmäßig?", defaultAnswer: "Keine."}
-- {id: a_antikoag, category: medikamente, text: "Nehmen Sie Blutverdünner?", defaultAnswer: "Nein."}
-- {id: a_hormone, category: medikamente, text: "Nehmen Sie die Pille oder andere Hormone?", defaultAnswer: "Nein.", appliesTo: {sex: w}}
-- {id: a_impfstatus, category: medikamente, text: "Wie ist Ihr Impfstatus?", defaultAnswer: "Ich glaube, alles Wichtige ist geimpft."}
+- id: a_medikamente
+  category: medikamente
+  text: "Welche Medikamente nehmen Sie regelmäßig?"
+  defaultAnswer: "Keine."
+  match: ["medikament|medikamente|tabletten|arznei|dauermedikation|medis + !allerg|unverträglich|vertragen", "nehmen + regelmäßig|ein + !pille|verhütung"]
+- id: a_antikoag
+  category: medikamente
+  text: "Nehmen Sie Blutverdünner?"
+  defaultAnswer: "Nein."
+  match: ["blutverdünner|blutverdünnung|gerinnungshemm|marcumar|antikoag|xarelto|eliquis|lixiana|pradaxa|=ass|aspirin", "blut + verdünnt|verdünnen"]
+- id: a_hormone
+  category: medikamente
+  text: "Nehmen Sie die Pille oder andere Hormone?"
+  defaultAnswer: "Nein."
+  appliesTo: {sex: w}
+  match: ["=pille|antibabypille|verhütung|verhüten|hormon|hormone|kontrazept|spirale|nuvaring|östrogen"]
+- id: a_impfstatus
+  category: medikamente
+  text: "Wie ist Ihr Impfstatus?"
+  defaultAnswer: "Ich glaube, alles Wichtige ist geimpft."
+  match: ["impf|geimpft|impfung|impfpass|impfstatus|tetanus"]
 
 # --- Risikofaktoren ---
-- {id: a_rauchen, category: risikofaktoren, text: "Rauchen Sie?", defaultAnswer: "Nein."}
-- {id: a_alkohol, category: risikofaktoren, text: "Wie viel Alkohol trinken Sie?", defaultAnswer: "Nur gelegentlich mal ein Glas."}
-- {id: a_drogen, category: risikofaktoren, text: "Nehmen Sie Drogen, auch gespritzt?", defaultAnswer: "Nein."}
-- {id: a_hypertonie, category: risikofaktoren, text: "Haben Sie Bluthochdruck?", defaultAnswer: "Nicht dass ich wüsste."}
-- {id: a_diabetes, category: risikofaktoren, text: "Haben Sie Diabetes?", defaultAnswer: "Nein."}
-- {id: a_cholesterin, category: risikofaktoren, text: "Sind Ihre Blutfettwerte erhöht?", defaultAnswer: "Weiß ich nicht."}
-- {id: a_immobilisation, category: risikofaktoren, text: "Waren Sie kürzlich bettlägerig, lange unterwegs (Flug, Auto) oder wurden operiert?", defaultAnswer: "Nein."}
-- {id: a_sport, category: risikofaktoren, text: "Wie aktiv sind Sie? Treiben Sie Sport?", defaultAnswer: "Ich gehe ab und zu spazieren."}
+- id: a_rauchen
+  category: risikofaktoren
+  text: "Rauchen Sie?"
+  defaultAnswer: "Nein."
+  match: ["rauchen|raucher|rauchen sie|geraucht|zigarette|nikotin|tabak|pack years|packyears|dampfen|vapen"]
+- id: a_alkohol
+  category: risikofaktoren
+  text: "Wie viel Alkohol trinken Sie?"
+  defaultAnswer: "Nur gelegentlich mal ein Glas."
+  match: ["alkohol|bier|wein|schnaps|promille|saufen", "wie viel + trinken + !wasser|durst|flüssigkeit"]
+- id: a_drogen
+  category: risikofaktoren
+  text: "Nehmen Sie Drogen, auch gespritzt?"
+  defaultAnswer: "Nein."
+  match: ["drogen|cannabis|kiffen|kokain|heroin|gespritzt|rauschgift|amphetamin|ecstasy|crystal|substanzen|=gras"]
+- id: a_hypertonie
+  category: risikofaktoren
+  text: "Haben Sie Bluthochdruck?"
+  defaultAnswer: "Nicht dass ich wüsste."
+  match: ["bluthochdruck|hypertonie|blutdruck|hochdruck"]
+- id: a_diabetes
+  category: risikofaktoren
+  text: "Haben Sie Diabetes?"
+  defaultAnswer: "Nein."
+  match: ["diabetes|zuckerkrank|blutzucker|diabetiker", "zucker + krank|krankheit|erhöht|hoch|haben"]
+- id: a_cholesterin
+  category: risikofaktoren
+  text: "Sind Ihre Blutfettwerte erhöht?"
+  defaultAnswer: "Weiß ich nicht."
+  match: ["cholesterin|blutfett|fettwerte|=ldl|lipide|fettstoffwechsel"]
+- id: a_immobilisation
+  category: risikofaktoren
+  text: "Waren Sie kürzlich bettlägerig, lange unterwegs (Flug, Auto) oder wurden operiert?"
+  defaultAnswer: "Nein."
+  match: ["bettlägerig|immobil|flug|geflogen|fliegen|langstrecke|gips|ruhiggestellt|autofahrt|busfahrt", "lange + sitzen|gesessen|gefahren|gelegen|unterwegs|reise", "operation|operiert|=op + kürzlich|letzte|letzten|neulich"]
+- id: a_sport
+  category: risikofaktoren
+  text: "Wie aktiv sind Sie? Treiben Sie Sport?"
+  defaultAnswer: "Ich gehe ab und zu spazieren."
+  match: ["sport|sportlich|trainieren|training|fitness|joggen|fußball|spazieren + !schmerz|beschwerden|weh|druck|luft", "aktiv + sind|sie", "bewegung + viel|genug|regelmäßig"]
 
 # --- Familie ---
-- {id: a_fam_herz, category: familie, text: "Gab es in Ihrer Familie Herzinfarkte oder Schlaganfälle in jungem Alter?", defaultAnswer: "Nein."}
-- {id: a_fam_thrombose, category: familie, text: "Gab es in Ihrer Familie Thrombosen?", defaultAnswer: "Nein."}
-- {id: a_fam_tumor, category: familie, text: "Gab es in Ihrer Familie Krebserkrankungen?", defaultAnswer: "Nein."}
+- id: a_fam_herz
+  category: familie
+  text: "Gab es in Ihrer Familie Herzinfarkte oder Schlaganfälle in jungem Alter?"
+  defaultAnswer: "Nein."
+  match: ["familie|eltern|vater|mutter|geschwister|verwandt|bruder|schwester|familiär + herz|infarkt|schlaganfall|herzinfarkt", "familie|eltern|familiär|verwandt + krankheiten|erkrankungen|krank|vorerkrankungen", "familienanamnese"]
+- id: a_fam_thrombose
+  category: familie
+  text: "Gab es in Ihrer Familie Thrombosen?"
+  defaultAnswer: "Nein."
+  match: ["familie|eltern|vater|mutter|geschwister|verwandt|bruder|schwester|familiär + thrombose|embolie|gerinnsel", "familie|eltern|familiär|verwandt + krankheiten|erkrankungen|krank|vorerkrankungen", "familienanamnese"]
+- id: a_fam_tumor
+  category: familie
+  text: "Gab es in Ihrer Familie Krebserkrankungen?"
+  defaultAnswer: "Nein."
+  match: ["familie|eltern|vater|mutter|geschwister|verwandt|bruder|schwester|familiär + krebs|tumor|karzinom", "familie|eltern|familiär|verwandt + krankheiten|erkrankungen|krank|vorerkrankungen", "familienanamnese"]
 
 # --- Sozialanamnese ---
-- {id: a_beruf, category: sozial, text: "Was machen Sie beruflich?", defaultAnswer: "Ich arbeite im Büro."}
-- {id: a_wohnsituation, category: sozial, text: "Wie wohnen Sie?", defaultAnswer: "Mit meiner Familie."}
-- {id: a_psyche, category: sozial, text: "Wie geht es Ihnen sonst? Gibt es Stress oder Sorgen?", defaultAnswer: "Das Übliche."}
-- {id: a_reise, category: sozial, text: "Waren Sie kürzlich im Ausland?", defaultAnswer: "Nein."}
-- {id: a_sexualanamnese, category: sozial, text: "Hatten Sie kürzlich ungeschützten Geschlechtsverkehr oder einen neuen Partner?", defaultAnswer: "Nein."}
+- id: a_beruf
+  category: sozial
+  text: "Was machen Sie beruflich?"
+  defaultAnswer: "Ich arbeite im Büro."
+  match: ["beruf|beruflich|arbeit|arbeiten|job|tätig|tätigkeit|studieren|studium|studentin|student + !arbeitsunfähig"]
+- id: a_wohnsituation
+  category: sozial
+  text: "Wie wohnen Sie?"
+  defaultAnswer: "Mit meiner Familie."
+  match: ["wohnen|wohnsituation|wohnung|leben sie|zuhause|alleine|allein", "verheiratet|kinder|partnerin + leben|wohnen|haben"]
+- id: a_psyche
+  category: sozial
+  text: "Wie geht es Ihnen sonst? Gibt es Stress oder Sorgen?"
+  defaultAnswer: "Das Übliche."
+  match: ["stress|gestresst|sorgen|psychisch|seelisch|angst|ängste|panik|deprimiert|depression|stimmung|belastungen", "geht es ihnen + sonst|ansonsten|psychisch"]
+- id: a_reise
+  category: sozial
+  text: "Waren Sie kürzlich im Ausland?"
+  defaultAnswer: "Nein."
+  match: ["ausland|reise|reisen|verreist|urlaub|tropen|auslandsaufenthalt"]
+- id: a_sexualanamnese
+  category: sozial
+  text: "Hatten Sie kürzlich ungeschützten Geschlechtsverkehr oder einen neuen Partner?"
+  defaultAnswer: "Nein."
+  match: ["geschlechtsverkehr|=sex|sexuell|sexualpartner|ungeschützt|kondom|geschlechtskrankheit|intimverkehr|=verkehr", "partner|partnerin|freund|freundin + neu|neuen|fest|festen|wechselnd"]
 
 # --- Gynäkologische Anamnese ---
-- {id: a_regel, category: gyn, text: "Wann war Ihre letzte Regelblutung?", defaultAnswer: "Vor etwa zwei Wochen, ganz normal.", appliesTo: {sex: w, maxAge: 55}}
-- {id: a_schwanger, category: gyn, text: "Könnten Sie schwanger sein?", defaultAnswer: "Nein.", appliesTo: {sex: w, maxAge: 55}}
+- id: a_regel
+  category: gyn
+  text: "Wann war Ihre letzte Regelblutung?"
+  defaultAnswer: "Vor etwa zwei Wochen, ganz normal."
+  appliesTo: {sex: w, maxAge: 55}
+  match: ["regelblutung|periode|menstruation|zyklus|menses|=regel", "letzte + blutung"]
+- id: a_schwanger
+  category: gyn
+  text: "Könnten Sie schwanger sein?"
+  defaultAnswer: "Nein."
+  appliesTo: {sex: w, maxAge: 55}
+  match: ["schwanger|schwangerschaft|gravid|schwangerschaftstest"]
