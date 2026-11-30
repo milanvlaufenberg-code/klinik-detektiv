@@ -1,0 +1,154 @@
+# ENTWURF – medizinisch NICHT geprüft. Nicht veröffentlichen, bevor status: reviewed.
+id: 02-bauchschmerz-appendizitis
+schemaVersion: 1
+status: draft
+
+meta:
+  title: "Rechts unten"
+  setting: notaufnahme
+  difficulty: 2
+  learningGoals:
+    - "Klassische Appendizitis-Anamnese erkennen (Schmerzwanderung, Anorexie, Erbrechen)"
+    - "Bei Frauen im gebärfähigen Alter mit Unterbauchschmerz: immer β-hCG"
+    - "Sonographie vor CT, Risikostratifizierung (z. B. AIR-Score)"
+    - "Präoperative Diagnostik nur nach Indikation, nicht 'für alle'"
+    - "Analgesie verschleiert die Diagnose nicht"
+  tags: [chirurgie, notfall, abdomen]
+  sources:
+    - {id: wses, label: "Di Saverio et al.: Diagnosis and treatment of acute appendicitis – 2020 update of the WSES Jerusalem guidelines", version: "2020", url: "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7386163/"}
+    - {id: praeop, label: "Gemeinsame Empfehlung DGAI/DGCH/DGIM zur präoperativen Evaluation erwachsener Patienten vor elektiven, nicht herz-thoraxchirurgischen Eingriffen", version: "Aktualisierung 2024 prüfen"}
+  review:
+    reviewer: null
+    date: null
+    openQuestions:
+      - "AIR-Score hier 8 (intermediär) → Bildgebung. Bitte nachrechnen: Erbrechen 1, Schmerz RUQ 1, Loslassschmerz stark 3, Temp < 38,5 0, Leukos 10–14,9 1, Neutrophile 70–84 % 1, CRP 10–49 1."
+      - "Präoperative Gerinnung/EKG/Röntgen-Thorax bei gesunder 24-Jähriger als acceptable/unnecessary: deckt sich das mit der Praxis eurer Klinik bzw. der DGAI-Empfehlung?"
+      - "Digital-rektale Untersuchung als acceptable (früher Standard, heute geringe Aussagekraft)?"
+
+patient:
+  displayName: "Frau Lea M."
+  age: 24
+  sex: w
+  chiefComplaint: "Seit gestern Abend habe ich Bauchschmerzen, und jetzt ist es rechts unten richtig schlimm."
+  intro: "Notaufnahme, 10:30 Uhr. Eine junge Frau liegt mit leicht angezogenen Beinen auf der Trage und bewegt sich so wenig wie möglich. Ihr Freund hat sie gebracht."
+  vitals: {hr: 98, bpSys: 122, bpDia: 76, spo2: 99, rr: 16, temp: 38.1}
+
+rules:
+  maxHypotheses: 3
+
+anamnesis:
+  a_beginn: {answer: "Gestern Abend gegen acht. Erst so diffus um den Bauchnabel herum.", relevance: key}
+  a_verlauf: {answer: "Über Nacht ist es immer stärker geworden, und heute Morgen ist es nach rechts unten gewandert.", relevance: key, explanation: "Schmerzwanderung von periumbilikal in den rechten Unterbauch: viszeraler, dann somatischer (peritonealer) Schmerz."}
+  a_lokalisation: {answer: "Jetzt rechts unten, ungefähr hier.", relevance: key}
+  a_charakter: {answer: "Dumpf und dauerhaft, nicht in Wellen.", relevance: helpful, explanation: "Kolikartiger, wellenförmiger Schmerz spräche eher für Urolithiasis oder Gallenkolik."}
+  a_intensitaet: {answer: "Eine 7.", relevance: neutral}
+  a_bewegungsabh: {answer: "Jede Erschütterung tut weh. Die Autofahrt hierher war schlimm, und beim Husten sticht es.", relevance: key, explanation: "Erschütterungs- und Hustenschmerz: Zeichen peritonealer Reizung."}
+  a_uebelkeit: {answer: "Heute früh habe ich einmal erbrochen.", relevance: key}
+  a_appetit: {answer: "Seit gestern Abend keinen Hunger, ich mag gar nichts essen.", relevance: key, explanation: "Anorexie ist ein typisches Frühsymptom der Appendizitis."}
+  a_fieber: {answer: "Ich habe mich heute heiß gefühlt, gemessen habe ich nicht.", relevance: helpful}
+  a_stuhlgang: {answer: "Normal, zuletzt gestern früh. Kein Durchfall.", relevance: helpful, explanation: "Fehlender Durchfall spricht gegen eine Gastroenteritis."}
+  a_wasserlassen: {answer: "Nein, kein Brennen.", relevance: helpful}
+  a_flanke: {answer: "Nein, eher vorne.", relevance: helpful}
+  a_regel: {answer: "Vor gut drei Wochen, ganz normal. Sie kommt eigentlich regelmäßig.", relevance: key}
+  a_schwanger: {answer: "Glaube ich nicht. Ich nehme die Pille, vergesse sie aber manchmal.", relevance: key, explanation: "Unsichere Kontrazeption: Eine Schwangerschaft (und damit EUG) ist nicht ausgeschlossen."}
+  a_hormone: {answer: "Ja, die Pille.", relevance: helpful}
+  a_ausfluss: {answer: "Nein.", relevance: helpful, explanation: "Spricht gegen Adnexitis/Kolpitis."}
+  a_sexualanamnese: {answer: "Ich habe seit zwei Jahren einen festen Freund.", relevance: helpful}
+  a_operationen: {answer: "Nein, nie.", relevance: key, explanation: "Ohne Appendektomie in der Vorgeschichte bleibt die Appendizitis möglich."}
+  a_vorerkrankungen: {answer: "Nein.", relevance: helpful}
+  a_medikamente: {answer: "Nur die Pille.", relevance: helpful}
+  a_allergien: {answer: "Nein, keine bekannt, auch keine Penicillinallergie.", relevance: helpful, explanation: "Relevant vor perioperativer Antibiotikagabe."}
+  a_frueher: {answer: "Nein, so etwas hatte ich noch nie.", relevance: neutral}
+  a_reise: {answer: "Nein.", relevance: neutral}
+  a_beruf: {answer: "Ich studiere Lehramt.", relevance: neutral}
+
+exam:
+  u_az: {finding: "Liegt ruhig mit angezogenen Beinen, vermeidet jede Bewegung. Wirkt krank, aber nicht septisch.", relevance: helpful}
+  u_abd_inspektion: {finding: "Flach, keine Narben.", relevance: neutral}
+  u_abd_auskultation: {finding: "Spärliche Darmgeräusche.", relevance: neutral}
+  u_abd_palpation: {finding: "Druckschmerz im rechten Unterbauch mit lokaler Abwehrspannung, übriges Abdomen weich.", relevance: key}
+  u_appendix_zeichen: {finding: "McBurney-Druckschmerz positiv, kontralateraler Loslassschmerz (Blumberg) positiv, Rovsing positiv, Psoaszeichen positiv.", relevance: key, explanation: "Einzeln wenig sensitiv, in der Kombination aber deutlich hinweisend."}
+  u_peritonismus: {finding: "Klopfschmerz im rechten Unterbauch, Hüpfen auf einem Bein nicht möglich.", relevance: key}
+  u_abd_perkussion: {finding: "Klopfschmerz rechter Unterbauch.", relevance: helpful}
+  u_murphy: {finding: "Negativ.", relevance: helpful}
+  u_nierenlager: {finding: "Kein Klopfschmerz beidseits.", relevance: helpful}
+  u_rektal: {finding: "Schmerz bei Druck nach rechts, kein Blut, keine Resistenz.", relevance: neutral, explanation: "Die rektale Untersuchung trägt zur Appendizitis-Diagnose wenig bei und gilt nicht mehr als Pflicht."}
+  u_gyn: {finding: "Kein Portio-Schiebeschmerz, kein Fluor, Adnexe nicht schmerzhaft vergrößert.", relevance: neutral}
+  u_lunge_auskultation: {finding: "Vesikulär, keine Nebengeräusche.", relevance: neutral, explanation: "Eine rechtsbasale Pneumonie kann selten Oberbauchschmerz vortäuschen, hier ohne Anhalt."}
+
+diagnostics:
+  d_beta_hcg:
+    level: essential
+    deadlineMin: 60
+    result: "Negativ."
+    explanation: "Bei jeder Frau im gebärfähigen Alter mit Unterbauchschmerz: Schwangerschaftstest, um eine Extrauteringravidität auszuschließen. Das ist auch Voraussetzung vor jeder Strahlenexposition und OP."
+  d_blutbild: {level: indicated, result: "Leukozyten 14,8 /nl (Neutrophile 84 %), Hb 13,2 g/dl, Thrombozyten 281 /nl."}
+  d_crp: {level: indicated, result: "CRP 38 mg/l."}
+  d_urinstix: {level: indicated, result: "Leukozyten (+), Nitrit negativ, Erythrozyten negativ.", explanation: "Abgrenzung von HWI und Urolithiasis. Eine leichte Leukozyturie kommt bei Appendizitis durch die Nähe zu Harnleiter oder Blase vor."}
+  d_elektrolyte: {level: indicated, result: "Na 138 mmol/l, K 3,8 mmol/l.", explanation: "Nach Erbrechen und vor OP sinnvoll."}
+  d_kreatinin: {level: indicated, result: "Kreatinin 0,7 mg/dl, eGFR > 90 ml/min."}
+  d_sono_abdomen:
+    level: essential
+    result: "Nicht komprimierbare, blind endende tubuläre Struktur im rechten Unterbauch, Durchmesser 9 mm, Wandverdickung, echoreiches entzündliches Umgebungsfett, wenig freie Flüssigkeit im kleinen Becken. Ovarien beidseits normal groß und durchblutet."
+    explanation: "Bei intermediärem Risiko (AIR-Score 8) ist eine Bildgebung angezeigt, und Sonographie ist die erste Wahl: strahlenfrei, bettseitig, und sie beurteilt die Ovarien mit."
+    source: wses
+  d_lipase: {level: acceptable, result: "Lipase 25 U/l.", explanation: "Bei rechtsseitigem Unterbauchschmerz wenig ergiebig."}
+  d_leberwerte: {level: acceptable, result: "Leberwerte im Normbereich."}
+  d_gerinnung: {level: acceptable, result: "Quick 102 %, INR 1,0, aPTT 28 s.", explanation: "Ohne Blutungsanamnese und Antikoagulanzien ist eine routinemäßige präoperative Gerinnung nicht nötig, aber verbreitet.", source: praeop}
+  d_ct_abdomen:
+    level: unnecessary
+    result: "Appendix 10 mm, entzündlich verändert, keine Perforation, kein Abszess."
+    explanation: "Die Sonographie war bereits beweisend. CT bei unklarem Sono, Alter > 40 J. oder Verdacht auf Komplikationen: sonst 10 mSv bei einer 24-Jährigen ohne Mehrwert."
+    requires: [d_beta_hcg]
+    source: wses
+  d_ekg: {level: unnecessary, explanation: "Präoperativ bei gesunder 24-Jähriger ohne kardiale Symptome nicht erforderlich.", source: praeop}
+  d_rx_thorax: {level: unnecessary, explanation: "Präoperatives Röntgen-Thorax ohne kardiopulmonale Symptome nicht indiziert.", source: praeop}
+  d_pct: {level: unnecessary, explanation: "Ändert die Therapieentscheidung nicht."}
+  d_blutkultur: {level: unnecessary, explanation: "Keine Sepsiszeichen."}
+  d_urinkultur: {level: unnecessary, explanation: "Kein HWI-Verdacht."}
+
+diagnosticGroups: []
+
+solution:
+  diagnosis: dx_appendizitis
+  acceptedDiagnoses: {}
+  differentials:
+    - {id: dx_eug, mustConsider: true, ruledOutBy: [d_beta_hcg]}
+    - {id: dx_ovarialtorsion, mustConsider: true, ruledOutBy: [d_sono_abdomen, u_gyn]}
+    - {id: dx_adnexitis, mustConsider: false, ruledOutBy: [a_ausfluss, u_gyn]}
+    - {id: dx_pyelonephritis, mustConsider: false, ruledOutBy: [d_urinstix, u_nierenlager, a_wasserlassen]}
+    - {id: dx_urolithiasis, mustConsider: false, ruledOutBy: [a_charakter, d_urinstix]}
+    - {id: dx_gastroenteritis, mustConsider: false, ruledOutBy: [a_stuhlgang]}
+    - {id: dx_ovarialzyste, mustConsider: false, ruledOutBy: [d_sono_abdomen]}
+  therapy:
+    t_appendektomie: {level: essential, explanation: "Laparoskopische Appendektomie zeitnah, nicht später als 24 h nach Aufnahme.", source: wses}
+    t_chir_konsil: {level: indicated, explanation: "Der Weg zur OP."}
+    t_ab_iv_breit: {level: indicated, explanation: "Einmalige präoperative Antibiotikaprophylaxe. Bei unkomplizierter Appendizitis postoperativ nicht fortsetzen.", source: wses}
+    t_nuechtern: {level: indicated, explanation: "Nüchtern lassen bis zur OP."}
+    t_infusion: {level: indicated, explanation: "Nach Erbrechen und bei Nahrungskarenz."}
+    t_metamizol: {level: indicated, explanation: "Analgesie ist angezeigt. Dass Schmerzmittel die Diagnose verschleiern, ist widerlegt."}
+    t_paracetamol: {level: indicated, explanation: "Alternative oder Ergänzung zur Analgesie."}
+    t_opioid: {level: acceptable, explanation: "Bei starken Schmerzen vertretbar."}
+    t_nsar: {level: acceptable, explanation: "Möglich, perioperativ eher zurückhaltend."}
+    t_antiemetikum: {level: acceptable, explanation: "Bei anhaltender Übelkeit."}
+    t_gyn_konsil: {level: acceptable, explanation: "Bei unauffälligen Ovarien im Sono und negativem β-hCG nicht zwingend."}
+    t_spasmolytikum: {level: unnecessary, explanation: "Kein kolikartiger Schmerz."}
+    t_ab_amoxicillin: {level: unnecessary, explanation: "Eine konservative antibiotische Therapie der unkomplizierten Appendizitis ist eine Option nach Aufklärung (höhere Rezidivrate), aber stationär und initial i.v., nicht als ambulantes Amoxicillin."}
+    t_disp_station: {level: essential, explanation: "Stationäre Aufnahme in die Chirurgie."}
+    t_disp_monitor: {level: unnecessary, explanation: "Hämodynamisch stabil."}
+    t_disp_its: {level: unnecessary, explanation: "Keine Intensivpflichtigkeit."}
+    t_disp_heim: {level: harmful, explanation: "Entlassung bei akuter Appendizitis mit Peritonismus riskiert die Perforation."}
+  therapyGroups: []
+  referencePath: [a_beginn, a_verlauf, a_lokalisation, a_bewegungsabh, a_uebelkeit, a_appetit, a_stuhlgang, a_wasserlassen, a_regel, a_schwanger, a_operationen, a_vorerkrankungen, a_medikamente, a_allergien, u_az, u_abd_palpation, u_appendix_zeichen, u_peritonismus, u_nierenlager, d_beta_hcg, d_blutbild, d_crp, d_urinstix, d_elektrolyte, d_kreatinin, d_sono_abdomen]
+  debrief: |
+    **Diagnose: Akute (unkomplizierte) Appendizitis.**
+
+    **Was den Fall entscheidet:** Klassische Sequenz aus periumbilikalem Schmerz → Wanderung in den rechten Unterbauch, Anorexie, einmaligem Erbrechen und subfebrilen Temperaturen. Dazu lokaler Peritonismus, Leukozytose mit Neutrophilie und CRP-Anstieg. Die **Sonographie** sichert die Diagnose ohne Strahlung.
+
+    **Typische Fallen:**
+    - β-hCG vergessen: Bei jeder Frau im gebärfähigen Alter mit Unterbauchschmerz ist die EUG die gefährlichste DD.
+    - Reflexhaft CT: Bei jungen Patientinnen mit beweisendem Sono unnötig.
+    - „Präop-Routine“ (EKG, Röntgen-Thorax, Gerinnung) bei einer Gesunden: nur nach Anamnese.
+    - Schmerzmittel vorenthalten, „damit der Chirurg noch was tastet“: veraltet.
+
+    **Merksatz:** Erst Bauchnabel, dann rechts unten, kein Hunger: An die Appendix denken, bei Frauen ans β-hCG.

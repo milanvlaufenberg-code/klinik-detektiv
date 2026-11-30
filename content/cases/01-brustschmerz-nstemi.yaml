@@ -1,0 +1,165 @@
+# ENTWURF – medizinisch NICHT geprüft. Nicht veröffentlichen, bevor status: reviewed.
+id: 01-brustschmerz-nstemi
+schemaVersion: 1
+status: draft
+
+meta:
+  title: "Druck auf der Brust"
+  setting: notaufnahme
+  difficulty: 2
+  learningGoals:
+    - "Bei Brustschmerz: 12-Kanal-EKG innerhalb von 10 Minuten"
+    - "hs-Troponin nach 0h/1h-Algorithmus interpretieren (ein einzelner Wert reicht nicht)"
+    - "Aortendissektion und Lungenembolie gezielt klinisch abgrenzen, ohne Schrotschuss-Bildgebung"
+    - "Basistherapie des NSTE-ACS und angemessene Überwachung"
+  tags: [kardiologie, notfall, brustschmerz]
+  sources:
+    - {id: esc_acs, label: "ESC Guidelines for the management of acute coronary syndromes", version: "2023"}
+  review:
+    reviewer: null
+    date: null
+    openQuestions:
+      - "Troponin-Grenzwerte sind assay-spezifisch (hier Elecsys hs-cTnT: Rule-in 0h ≥ 52 ng/l oder Δ1h ≥ 5 ng/l). Passt das zum lokalen Assay, oder Werte neutral formulieren?"
+      - "P2Y12-Vorbehandlung als 'unnecessary' (ESC 2023: kein routinemäßiges Pretreatment bei geplanter früher invasiver Strategie). Einverstanden?"
+      - "Gerinnung als 'indicated' (Hausstandard vor Antikoagulation/Katheter) – oder nur 'acceptable'?"
+
+patient:
+  displayName: "Herr Klaus K."
+  age: 61
+  sex: m
+  chiefComplaint: "Seit gut zwei Stunden habe ich so einen Druck auf der Brust. Meine Frau hat darauf bestanden, dass ich herkomme."
+  intro: "Notaufnahme, 9:10 Uhr. Ein übergewichtiger Mann sitzt aufrecht auf der Trage und presst die Faust auf das Brustbein. Er wirkt blass und angespannt."
+  vitals: {hr: 92, bpSys: 152, bpDia: 90, spo2: 96, rr: 18, temp: 36.7}
+
+rules:
+  maxHypotheses: 3
+
+anamnesis:
+  a_beginn: {answer: "Heute früh gegen sieben, als ich die Getränkekisten in den dritten Stock getragen habe. Seitdem ist es nicht mehr ganz weggegangen.", relevance: key}
+  a_verlauf: {answer: "Es kam innerhalb von ein paar Minuten und wurde dann stärker. Jetzt im Sitzen ist es etwas besser.", relevance: key, explanation: "Ein schlagartig maximaler, 'reißender' Schmerzbeginn wäre ein Warnzeichen für eine Aortendissektion."}
+  a_lokalisation: {answer: "Hier, hinter dem Brustbein.", relevance: key, explanation: "Die geballte Faust auf dem Sternum (Levine-Zeichen) ist ein klassischer, wenn auch unspezifischer Hinweis auf ischämischen Schmerz."}
+  a_charakter: {answer: "Wie ein Druck, als würde jemand auf meiner Brust sitzen. Eng. Nicht stechend und auch nicht reißend.", relevance: key}
+  a_ausstrahlung: {answer: "In den linken Arm und manchmal in den Unterkiefer.", relevance: key}
+  a_intensitaet: {answer: "Vorhin eine 7, jetzt vielleicht eine 3 bis 4.", relevance: helpful}
+  a_verstaerkung: {answer: "Beim Treppensteigen war es am schlimmsten.", relevance: helpful}
+  a_linderung: {answer: "Hinsetzen hilft ein bisschen.", relevance: neutral}
+  a_atemabh: {answer: "Nein, Atmen macht keinen Unterschied.", relevance: helpful, explanation: "Atemabhängiger Schmerz spräche eher für Pleuritis, Perikarditis, LE oder Pneumothorax."}
+  a_bewegungsabh: {answer: "Nein, Drehen oder Hinlegen ändert nichts.", relevance: helpful}
+  a_belastung: {answer: "Seit ein paar Wochen spüre ich beim Bergaufgehen manchmal ein Ziehen in der Brust. In Ruhe ging das immer weg. Heute ist es anders.", relevance: key, explanation: "Neu aufgetretene bzw. zunehmende Belastungsangina vor dem Ereignis: Crescendo-Verlauf."}
+  a_frueher: {answer: "So stark noch nie.", relevance: helpful}
+  a_schwitzen: {answer: "Ja, ich war klatschnass, kalter Schweiß.", relevance: key}
+  a_uebelkeit: {answer: "Mir ist etwas übel, gebrochen habe ich nicht.", relevance: helpful}
+  a_dyspnoe: {answer: "Ein bisschen kurzatmig, ja.", relevance: helpful}
+  a_rauchen: {answer: "Seit 40 Jahren, etwa eine Schachtel am Tag.", relevance: key}
+  a_hypertonie: {answer: "Ja, dafür nehme ich Ramipril.", relevance: key}
+  a_cholesterin: {answer: "Der Hausarzt meinte, die sind zu hoch, aber Tabletten wollte ich nicht.", relevance: key}
+  a_diabetes: {answer: "Nein, nicht dass ich wüsste.", relevance: helpful}
+  a_fam_herz: {answer: "Mein Vater hatte mit 58 einen Herzinfarkt.", relevance: key}
+  a_medikamente: {answer: "Ramipril 5 mg morgens. Sonst nichts, auch keine Potenzmittel.", relevance: key, explanation: "Wichtig vor Nitrogabe: PDE-5-Hemmer (z. B. Sildenafil) sind eine Kontraindikation."}
+  a_antikoag: {answer: "Nein.", relevance: helpful}
+  a_allergien: {answer: "Nein, keine bekannt.", relevance: helpful}
+  a_immobilisation: {answer: "Nein, ich war die ganze Zeit auf den Beinen.", relevance: helpful, explanation: "Spricht gegen eine Lungenembolie."}
+  a_thrombose_vor: {answer: "Nein.", relevance: helpful}
+  a_beinschmerz: {answer: "Nein.", relevance: helpful}
+  a_vorerkrankungen: {answer: "Nur der Blutdruck.", relevance: helpful}
+  a_herz_vor: {answer: "Nein, beim Herzen war nie was.", relevance: helpful}
+  a_sport: {answer: "Sport? Schon lange nicht mehr.", relevance: neutral}
+  a_beruf: {answer: "Ich bin Busfahrer.", relevance: neutral}
+  a_alkohol: {answer: "Am Wochenende zwei, drei Bier.", relevance: neutral}
+
+exam:
+  u_az: {finding: "Blass, schweißig, ängstlich, sitzt aufrecht. Adipös (BMI ca. 31).", relevance: helpful}
+  u_herz_auskultation: {finding: "Rhythmisch, leise Herztöne, keine Geräusche, kein Perikardreiben.", relevance: key, explanation: "Ein neues Diastolikum (Aorteninsuffizienz) wäre ein Hinweis auf Dissektion, ein Reiben auf Perikarditis."}
+  u_lunge_auskultation: {finding: "Vesikuläres Atemgeräusch beidseits, keine Rasselgeräusche.", relevance: key, explanation: "Keine Stauungszeichen (Killip I) und kein Hinweis auf Pneumothorax oder Pneumonie."}
+  u_rr_seitenvergleich: {finding: "Rechts 152/90 mmHg, links 148/88 mmHg.", relevance: key, explanation: "Eine Seitendifferenz > 20 mmHg wäre ein Warnzeichen für eine Aortendissektion."}
+  u_pulse: {finding: "Alle Pulse tastbar und seitengleich.", relevance: key, explanation: "Ein Pulsdefizit wäre ein Dissektions-Warnzeichen."}
+  u_halsvenen: {finding: "Nicht gestaut.", relevance: helpful}
+  u_beine_inspektion: {finding: "Keine Schwellung, Umfang seitengleich.", relevance: helpful, explanation: "Kein klinischer Hinweis auf TVT, spricht gegen LE."}
+  u_thorax_druck: {finding: "Kein Druckschmerz, der Schmerz lässt sich nicht reproduzieren.", relevance: helpful}
+
+diagnostics:
+  d_ekg:
+    level: essential
+    deadlineMin: 10
+    result: "Sinusrhythmus 92/min, Linkstyp. Horizontale ST-Senkungen von 1–1,5 mm in V4–V6, I und aVL. Keine ST-Hebungen, kein Schenkelblock."
+    explanation: "Bei akutem Brustschmerz muss innerhalb von 10 Minuten nach Erstkontakt ein 12-Kanal-EKG geschrieben und befundet werden. Erste Frage: STEMI (sofortige Reperfusion) ja oder nein? Hier keine STEMI-Kriterien, aber ST-Senkungen als Ischämiezeichen."
+    source: esc_acs
+  d_trop_0h:
+    level: essential
+    deadlineMin: 30
+    result: "hs-cTnT 38 ng/l (99. Perzentile < 14 ng/l)."
+    explanation: "hs-Troponin direkt bei Aufnahme abnehmen. 38 ng/l liegt hier in der 'Beobachtungszone': erhöht, aber allein weder sicherer Rule-in noch Rule-out. Erst die Dynamik entscheidet."
+    source: esc_acs
+  d_trop_1h:
+    level: essential
+    requires: [d_trop_0h]
+    result: "hs-cTnT 61 ng/l (Δ +23 ng/l in 1 h)."
+    explanation: "Im ESC-0h/1h-Algorithmus (assay-spezifische Grenzwerte, für Elecsys hs-cTnT u. a. Δ1h ≥ 5 ng/l) bedeutet der Anstieg Rule-in: akuter Myokardschaden, mit der Klinik NSTEMI."
+    source: esc_acs
+  d_blutbild: {level: indicated, result: "Leukozyten 9,8 /nl, Hb 14,6 g/dl, Thrombozyten 262 /nl.", explanation: "Anämie als Ischämie-Ursache ausschließen, Ausgangswert vor Antikoagulation und Thrombozytenhemmung."}
+  d_elektrolyte: {level: indicated, result: "Na 140 mmol/l, K 4,1 mmol/l."}
+  d_kreatinin: {level: indicated, result: "Kreatinin 1,0 mg/dl, eGFR 78 ml/min.", explanation: "Nierenfunktion vor Kontrastmittel (Katheter) und zur Dosierung von Antikoagulanzien."}
+  d_gerinnung: {level: indicated, result: "Quick 97 %, INR 1,0, aPTT 30 s."}
+  d_blutzucker: {level: indicated, result: "BZ 131 mg/dl.", explanation: "Glukose (und HbA1c) wird bei ACS bestimmt, ein unbekannter Diabetes ist häufig."}
+  d_hba1c: {level: acceptable, result: "HbA1c 5,9 %."}
+  d_tte: {level: indicated, result: "Hypokinesie der Lateralwand, LVEF ca. 50 %. Kein Perikarderguss, Aortenwurzel nicht erweitert, keine relevanten Vitien.", explanation: "Echo bei ACS: LV-Funktion, regionale Wandbewegungsstörungen und Differentialdiagnosen (Perikarderguss, Aortenwurzel, Rechtsherzbelastung)."}
+  d_rx_thorax: {level: acceptable, result: "Herz normal groß, Mediastinum nicht verbreitert, keine Stauung, kein Infiltrat, kein Pneumothorax.", explanation: "Kein fester Bestandteil des ACS-Algorithmus, aber vertretbar zur Differentialdiagnose bei geringer Strahlendosis."}
+  d_bnp: {level: acceptable, result: "NT-proBNP 410 pg/ml (leicht erhöht).", explanation: "Prognostisch verwertbar, ändert das akute Vorgehen aber nicht."}
+  d_crp: {level: acceptable, result: "CRP 4 mg/l."}
+  d_ck: {level: acceptable, result: "CK 190 U/l (grenzwertig).", explanation: "Durch hs-Troponin weitgehend abgelöst."}
+  d_lipase: {level: acceptable, result: "Lipase 28 U/l."}
+  d_leberwerte: {level: acceptable, result: "Leberwerte im Normbereich."}
+  d_ddimer:
+    level: unnecessary
+    result: "D-Dimer 0,42 mg/l FEU (Norm < 0,5)."
+    explanation: "Geringe Vortestwahrscheinlichkeit für LE (keine Immobilisation, kein TVT-Hinweis, keine Hypoxie, klare ACS-Konstellation). D-Dimer ist unspezifisch, ein falsch positiver Wert hätte eine unnötige CT-Kaskade ausgelöst."
+  d_bga: {level: unnecessary, result: "pH 7,40, pO₂ 78 mmHg, pCO₂ 37 mmHg, Laktat 1,1 mmol/l.", explanation: "Bei SpO₂ 96 % ohne Hinweis auf Azidose oder respiratorische Insuffizienz nicht nötig, und arterielle Punktion vor Antikoagulation ist ungünstig."}
+  d_ctpa: {level: unnecessary, explanation: "Ohne klinischen LE-Verdacht: 5 mSv und Kontrastmittel ohne Nutzen."}
+  d_ct_aorta: {level: unnecessary, explanation: "Kein reißender oder schlagartig maximaler Schmerz, kein Pulsdefizit, keine RR-Seitendifferenz, Mediastinum schlank: geringe Vortestwahrscheinlichkeit für Dissektion. Die Dissektion klinisch abzugrenzen war richtig, sie per CT zu jagen nicht."}
+  d_ergometrie: {level: harmful, explanation: "Belastungstests sind bei akutem Koronarsyndrom mit Troponin-Dynamik kontraindiziert: Gefahr von Arrhythmien und Infarktausdehnung."}
+  d_langzeit_ekg: {level: unnecessary, explanation: "Bei stationärer Aufnahme läuft ohnehin ein Monitoring."}
+
+diagnosticGroups: []
+
+solution:
+  diagnosis: dx_nstemi
+  acceptedDiagnoses: {dx_acs: 0.7, dx_instabile_ap: 0.3}
+  differentials:
+    - {id: dx_aortendissektion, mustConsider: true, ruledOutBy: [a_verlauf, a_charakter, u_rr_seitenvergleich, u_pulse, d_rx_thorax, d_tte], note: "Klinisch abgegrenzt; vor Antikoagulation unbedingt mitdenken."}
+    - {id: dx_lungenembolie, mustConsider: true, ruledOutBy: [a_immobilisation, a_thrombose_vor, a_beinschmerz, u_beine_inspektion]}
+    - {id: dx_stemi, mustConsider: true, ruledOutBy: [d_ekg]}
+    - {id: dx_perikarditis, mustConsider: false, ruledOutBy: [a_atemabh, a_bewegungsabh, u_herz_auskultation, d_ekg]}
+    - {id: dx_pneumothorax, mustConsider: false, ruledOutBy: [u_lunge_auskultation, d_rx_thorax]}
+    - {id: dx_thoraxwand, mustConsider: false, ruledOutBy: [u_thorax_druck]}
+  therapy:
+    t_ass: {level: essential, explanation: "Initial 150–300 mg p.o. (oder 75–250 mg i.v.), sofern keine Kontraindikation.", source: esc_acs}
+    t_heparin: {level: essential, explanation: "Parenterale Antikoagulation für alle Patienten mit ACS bis zur invasiven Abklärung (z. B. UFH oder Enoxaparin).", source: esc_acs}
+    t_herzkatheter: {level: indicated, explanation: "Gesicherter NSTEMI = hohes Risiko → frühe invasive Strategie (< 24 h) ist zu erwägen. Sofort (< 2 h) nur bei sehr hohem Risiko: hämodynamische Instabilität, therapierefraktärer Schmerz, maligne Rhythmusstörungen, akute Herzinsuffizienz, mechanische Komplikationen.", source: esc_acs}
+    t_statin: {level: indicated, explanation: "Hochintensives Statin so früh wie möglich.", source: esc_acs}
+    t_nitro: {level: indicated, explanation: "Zur Symptomlinderung, wenn RR sys > 90 mmHg und keine PDE-5-Hemmer-Einnahme."}
+    t_rauchstopp: {level: indicated, explanation: "Stärkster modifizierbarer Risikofaktor in diesem Fall."}
+    t_betablocker: {level: acceptable, explanation: "Bei anhaltender Ischämie ohne Herzinsuffizienzzeichen frühzeitig erwägbar."}
+    t_ppi: {level: acceptable, explanation: "Magenschutz unter (dualer) Plättchenhemmung, v. a. bei erhöhtem Blutungsrisiko."}
+    t_p2y12: {level: unnecessary, explanation: "Bei geplanter früher invasiver Abklärung (< 24 h) keine routinemäßige Vorbehandlung mit P2Y12-Hemmer. Die Wahl erfolgt nach der Koronarangiographie.", source: esc_acs}
+    t_opioid: {level: unnecessary, explanation: "Schmerz aktuell 3–4/10, Opioide nur bei starken Schmerzen erwägen (verzögern u. a. die Wirkung oraler P2Y12-Hemmer)."}
+    t_sauerstoff: {level: unnecessary, explanation: "Sauerstoff erst bei SpO₂ < 90 %. Routinegabe bringt keinen Nutzen.", source: esc_acs}
+    t_benzodiazepin: {level: unnecessary, explanation: "Angst durch Aufklärung und Schmerztherapie adressieren."}
+    t_lyse: {level: harmful, explanation: "Fibrinolyse ist beim NSTE-ACS nicht indiziert: kein Nutzen, erhöhtes Blutungsrisiko.", source: esc_acs}
+    t_disp_monitor: {level: essential, explanation: "NSTEMI: Aufnahme mit Rhythmusmonitoring (Chest Pain Unit/IMC) bis zur Revaskularisation."}
+    t_disp_station: {level: unnecessary, explanation: "Ohne Monitoring unzureichend: Rhythmusstörungen sind in der Frühphase die gefährlichste Komplikation."}
+    t_disp_its: {level: unnecessary, explanation: "Hämodynamisch stabil, keine Intensivpflichtigkeit."}
+    t_disp_heim: {level: harmful, explanation: "Entlassung bei laufendem NSTEMI ist lebensgefährlich."}
+  therapyGroups: []
+  referencePath: [d_ekg, a_beginn, a_lokalisation, a_charakter, a_ausstrahlung, a_verlauf, d_trop_0h, d_blutbild, d_elektrolyte, d_kreatinin, d_gerinnung, d_blutzucker, a_belastung, a_rauchen, a_medikamente, a_allergien, a_immobilisation, u_az, u_herz_auskultation, u_lunge_auskultation, u_rr_seitenvergleich, u_pulse, u_beine_inspektion, d_trop_1h, d_tte]
+  debrief: |
+    **Diagnose: NSTEMI (Nicht-ST-Hebungsinfarkt).**
+
+    **Was den Fall entscheidet:** Typischer retrosternaler Druck mit Ausstrahlung und vegetativer Begleitsymptomatik, Crescendo-Angina in den Wochen davor, viele Risikofaktoren (Rauchen, Hypertonie, Hypercholesterinämie, positive Familienanamnese). Das EKG zeigt ST-Senkungen ohne STEMI-Kriterien. Erst der **Troponin-Anstieg nach 1 h** sichert den Infarkt.
+
+    **Typische Fallen:**
+    - EKG erst nach ausführlicher Anamnese: Die 10-Minuten-Regel gilt ab Erstkontakt.
+    - Ein einzelnes leicht erhöhtes Troponin als „Infarkt“ oder ein initial normales als „kein Infarkt“ deuten: Die Dynamik entscheidet.
+    - Aus Angst vor der Dissektion reflexhaft CT anordnen: Die Dissektion wird **klinisch** abgegrenzt (Schmerzcharakter, Pulse, RR-Seitenvergleich, Mediastinum).
+    - Sauerstoff „für alle“: Erst bei SpO₂ < 90 %.
+
+    **Merksatz:** Erst EKG, dann Anamnese, und das Troponin zweimal.

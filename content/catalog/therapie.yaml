@@ -1,0 +1,65 @@
+# Globaler Therapie-Katalog (Mehrfachauswahl am Fallende).
+# category "disposition" ist exklusiv: genau eine Auswahl.
+
+# --- Medikamente: Herz/Gerinnung ---
+- {id: t_ass, category: medikament, name: "ASS (Acetylsalicylsäure)", synonyms: [Aspirin]}
+- {id: t_p2y12, category: medikament, name: "P2Y12-Hemmer (Ticagrelor, Prasugrel, Clopidogrel)", synonyms: [Ticagrelor, Prasugrel, Clopidogrel, DAPT]}
+- {id: t_heparin, category: medikament, name: "Parenterale Antikoagulation (Heparin, NMH, Fondaparinux)", synonyms: [Heparin, Enoxaparin, NMH, Fondaparinux]}
+- {id: t_doak, category: medikament, name: "Orale Antikoagulation (DOAK, z. B. Apixaban, Rivaroxaban)", synonyms: [NOAK, DOAK, Apixaban, Rivaroxaban, Edoxaban]}
+- {id: t_lyse, category: medikament, name: "Systemische Thrombolyse", synonyms: [Lyse, Alteplase, Tenecteplase]}
+- {id: t_nitro, category: medikament, name: "Nitroglycerin (sublingual)", synonyms: [Nitro, Glyceroltrinitrat]}
+- {id: t_betablocker, category: medikament, name: "Betablocker", synonyms: [Metoprolol, Bisoprolol]}
+- {id: t_statin, category: medikament, name: "Hochdosiertes Statin", synonyms: [Atorvastatin, Rosuvastatin]}
+- {id: t_sauerstoff, category: medikament, name: "Sauerstoffgabe", synonyms: [O2]}
+
+# --- Medikamente: Schmerz/Symptome ---
+- {id: t_nsar, category: medikament, name: "NSAR (Ibuprofen, Naproxen, Diclofenac)", synonyms: [Ibuprofen, Diclofenac, Naproxen]}
+- {id: t_paracetamol, category: medikament, name: "Paracetamol", synonyms: []}
+- {id: t_metamizol, category: medikament, name: "Metamizol", synonyms: [Novalgin, Novaminsulfon]}
+- {id: t_opioid, category: medikament, name: "Opioid (z. B. Morphin, Tilidin, Piritramid)", synonyms: [Morphin, Tilidin, Piritramid, Tramadol]}
+- {id: t_muskelrelaxans, category: medikament, name: "Muskelrelaxans (z. B. Methocarbamol, Tetrazepam-artige)", synonyms: [Methocarbamol, Tolperison]}
+- {id: t_kortison, category: medikament, name: "Systemisches Glukokortikoid", synonyms: [Prednisolon, Kortison]}
+- {id: t_spasmolytikum, category: medikament, name: "Spasmolytikum (Butylscopolamin)", synonyms: [Buscopan]}
+- {id: t_antiemetikum, category: medikament, name: "Antiemetikum (z. B. Metoclopramid, Ondansetron)", synonyms: [MCP, Ondansetron, Vomex]}
+- {id: t_ppi, category: medikament, name: "Protonenpumpenhemmer", synonyms: [PPI, Pantoprazol, Omeprazol]}
+- {id: t_benzodiazepin, category: medikament, name: "Benzodiazepin (z. B. Lorazepam)", synonyms: [Lorazepam, Diazepam, Tavor]}
+- {id: t_infusion, category: medikament, name: "Kristalloide Infusion", synonyms: [Vollelektrolytlösung, Ringer]}
+
+# --- Medikamente: Antiinfektiva ---
+- {id: t_ab_iv_breit, category: medikament, name: "Breitband-Antibiotikum i.v. (z. B. Ampicillin/Sulbactam, Cefuroxim + Metronidazol)", synonyms: [Unacid, Cefuroxim, Metronidazol]}
+- {id: t_ab_fosfomycin, category: medikament, name: "Fosfomycin-Trometamol (Einmalgabe)", synonyms: [Monuril, Fosfomycin]}
+- {id: t_ab_nitrofurantoin, category: medikament, name: "Nitrofurantoin", synonyms: []}
+- {id: t_ab_pivmecillinam, category: medikament, name: "Pivmecillinam", synonyms: [X-Systo]}
+- {id: t_ab_fluorchinolon, category: medikament, name: "Fluorchinolon (z. B. Ciprofloxacin, Levofloxacin)", synonyms: [Ciprofloxacin, Cipro, Levofloxacin]}
+- {id: t_ab_cotrim, category: medikament, name: "Cotrimoxazol / Trimethoprim", synonyms: [Cotrim, Trimethoprim]}
+- {id: t_ab_amoxicillin, category: medikament, name: "Amoxicillin (oral)", synonyms: [Amoxi]}
+- {id: t_ab_cephalosporin_oral, category: medikament, name: "Orales Cephalosporin (z. B. Cefpodoxim, Cefuroxim-Axetil)", synonyms: [Cefpodoxim, Cefuroxim oral]}
+- {id: t_phyto_blase, category: medikament, name: "Phytotherapeutikum bei Blasenentzündung", synonyms: [pflanzlich, Bärentraubenblätter, Canephron]}
+
+# --- Interventionen ---
+- {id: t_herzkatheter, category: intervention, name: "Herzkatheter (Koronarangiographie, ggf. PCI)", synonyms: [Koronarangiographie, PCI, Linksherzkatheter, Stent]}
+- {id: t_appendektomie, category: intervention, name: "Appendektomie (laparoskopisch)", synonyms: [Blinddarm-OP, Laparoskopie]}
+- {id: t_chir_konsil, category: intervention, name: "Chirurgisches Konsil", synonyms: [Chirurgie]}
+- {id: t_gyn_konsil, category: intervention, name: "Gynäkologisches Konsil", synonyms: [Gynäkologie]}
+- {id: t_ws_op, category: intervention, name: "Vorstellung zur Wirbelsäulen-OP (Neurochirurgie/Orthopädie)", synonyms: [Bandscheiben-OP]}
+- {id: t_physio, category: intervention, name: "Physiotherapie / Bewegungstherapie verordnen", synonyms: [Krankengymnastik, KG]}
+- {id: t_waerme, category: intervention, name: "Wärmetherapie", synonyms: [Wärmepflaster, Wärmflasche]}
+- {id: t_massage, category: intervention, name: "Massage", synonyms: []}
+- {id: t_thoraxdrainage, category: intervention, name: "Thoraxdrainage", synonyms: [Bülau-Drainage]}
+
+# --- Beratung ---
+- {id: t_aktiv_bleiben, category: beratung, name: "Aufklärung: gute Prognose, aktiv bleiben, Alltag weiterführen", synonyms: [Bewegung, Aktivierung]}
+- {id: t_bettruhe, category: beratung, name: "Bettruhe empfehlen", synonyms: [Schonung, liegen]}
+- {id: t_trinken, category: beratung, name: "Reichlich Flüssigkeitszufuhr empfehlen", synonyms: [viel trinken]}
+- {id: t_nuechtern, category: beratung, name: "Nahrungskarenz / nüchtern lassen", synonyms: [nüchtern, NPO]}
+- {id: t_au, category: beratung, name: "Arbeitsunfähigkeitsbescheinigung", synonyms: [AU, Krankschreibung, gelber Schein]}
+- {id: t_safety_net, category: beratung, name: "Warnzeichen erklären und Wiedervorstellung vereinbaren", synonyms: [Wiedervorstellung, Safety-Netting, Kontrolle]}
+- {id: t_rauchstopp, category: beratung, name: "Rauchstopp-Beratung", synonyms: [Nikotinverzicht]}
+- {id: t_oestrogen_stopp, category: beratung, name: "Östrogenhaltige Verhütung beenden, Alternative besprechen", synonyms: [Pille absetzen]}
+
+# --- Disposition (genau eine) ---
+- {id: t_disp_heim, category: disposition, name: "Entlassung nach Hause / ambulante Weiterbehandlung", synonyms: [ambulant, nach Hause]}
+- {id: t_disp_station, category: disposition, name: "Stationäre Aufnahme (Normalstation)", synonyms: [stationär, Aufnahme]}
+- {id: t_disp_monitor, category: disposition, name: "Aufnahme mit Monitorüberwachung (Chest Pain Unit / IMC)", synonyms: [CPU, IMC, Monitor]}
+- {id: t_disp_its, category: disposition, name: "Aufnahme auf die Intensivstation", synonyms: [ITS, Intensiv]}
+- {id: t_disp_facharzt, category: disposition, name: "Ambulante Überweisung zum Facharzt", synonyms: [Überweisung, Orthopäde, Urologe, Kardiologe]}

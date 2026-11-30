@@ -1,0 +1,70 @@
+# Globaler Diagnose-Katalog (Suchliste für Hypothesen und Enddiagnose; Synonyme für Fuzzy-Suche).
+
+# --- Kardiovaskulär ---
+- {id: dx_stemi, group: kardio, name: "ST-Hebungsinfarkt (STEMI)", synonyms: [Herzinfarkt, Myokardinfarkt, STEMI]}
+- {id: dx_nstemi, group: kardio, name: "Nicht-ST-Hebungsinfarkt (NSTEMI)", synonyms: [Herzinfarkt, Myokardinfarkt, NSTE-ACS, NSTEMI]}
+- {id: dx_instabile_ap, group: kardio, name: "Instabile Angina pectoris", synonyms: [instabile AP, Präinfarkt]}
+- {id: dx_acs, group: kardio, name: "Akutes Koronarsyndrom (nicht näher bezeichnet)", synonyms: [ACS]}
+- {id: dx_stabile_ap, group: kardio, name: "Stabile Angina pectoris / chronisches Koronarsyndrom", synonyms: [KHK, CCS]}
+- {id: dx_perikarditis, group: kardio, name: "Akute Perikarditis", synonyms: [Herzbeutelentzündung]}
+- {id: dx_myokarditis, group: kardio, name: "Myokarditis", synonyms: [Herzmuskelentzündung]}
+- {id: dx_aortendissektion, group: kardio, name: "Akute Aortendissektion", synonyms: [akutes Aortensyndrom, Dissektion]}
+- {id: dx_herzinsuffizienz, group: kardio, name: "Akute Herzinsuffizienz", synonyms: [kardiale Dekompensation, Lungenödem]}
+- {id: dx_vhf, group: kardio, name: "Vorhofflimmern", synonyms: [VHF, AF, Absolute Arrhythmie]}
+- {id: dx_hypertensiver_notfall, group: kardio, name: "Hypertensiver Notfall", synonyms: [hypertensive Krise, hypertensive Entgleisung]}
+- {id: dx_tvt, group: kardio, name: "Tiefe Beinvenenthrombose", synonyms: [TVT, Phlebothrombose, Thrombose]}
+
+# --- Pulmonal ---
+- {id: dx_lungenembolie, group: pulmo, name: "Lungenembolie", synonyms: [LE, Lungenarterienembolie, LAE, PE]}
+- {id: dx_pneumonie, group: pulmo, name: "Ambulant erworbene Pneumonie", synonyms: [Lungenentzündung, CAP]}
+- {id: dx_pneumothorax, group: pulmo, name: "Pneumothorax", synonyms: [Spontanpneumothorax]}
+- {id: dx_bronchitis, group: pulmo, name: "Akute Bronchitis", synonyms: [Bronchitis]}
+- {id: dx_copd_exazerbation, group: pulmo, name: "Exazerbierte COPD", synonyms: [AECOPD, COPD]}
+- {id: dx_asthma, group: pulmo, name: "Asthmaanfall", synonyms: [Asthma bronchiale, Status asthmaticus]}
+- {id: dx_pleuritis, group: pulmo, name: "Pleuritis", synonyms: [Rippenfellentzündung]}
+- {id: dx_infekt_oaw, group: pulmo, name: "Infekt der oberen Atemwege", synonyms: [Erkältung, grippaler Infekt]}
+
+# --- Gastrointestinal ---
+- {id: dx_appendizitis, group: gastro, name: "Akute Appendizitis", synonyms: [Blinddarmentzündung]}
+- {id: dx_cholezystitis, group: gastro, name: "Akute Cholezystitis", synonyms: [Gallenblasenentzündung]}
+- {id: dx_gallenkolik, group: gastro, name: "Symptomatische Cholezystolithiasis (Gallenkolik)", synonyms: [Gallensteine, Gallenkolik]}
+- {id: dx_pankreatitis, group: gastro, name: "Akute Pankreatitis", synonyms: [Bauchspeicheldrüsenentzündung]}
+- {id: dx_gastroenteritis, group: gastro, name: "Akute Gastroenteritis", synonyms: [Magen-Darm-Infekt, Brechdurchfall]}
+- {id: dx_gastritis, group: gastro, name: "Gastritis", synonyms: [Magenschleimhautentzündung]}
+- {id: dx_ulkus, group: gastro, name: "Gastroduodenales Ulkus", synonyms: [Magengeschwür, Ulcus ventriculi, Ulcus duodeni]}
+- {id: dx_reflux, group: gastro, name: "Gastroösophageale Refluxkrankheit", synonyms: [GERD, Sodbrennen, Refluxösophagitis]}
+- {id: dx_divertikulitis, group: gastro, name: "Divertikulitis", synonyms: [Sigmadivertikulitis]}
+- {id: dx_ileus, group: gastro, name: "Ileus", synonyms: [Darmverschluss]}
+- {id: dx_mesenterialischaemie, group: gastro, name: "Akute Mesenterialischämie", synonyms: [Mesenterialinfarkt]}
+- {id: dx_obstipation, group: gastro, name: "Obstipation", synonyms: [Verstopfung]}
+- {id: dx_reizdarm, group: gastro, name: "Reizdarmsyndrom", synonyms: [RDS, IBS]}
+- {id: dx_crohn, group: gastro, name: "Morbus Crohn", synonyms: [CED, chronisch-entzündliche Darmerkrankung]}
+- {id: dx_hernie_inkarzeriert, group: gastro, name: "Inkarzerierte Hernie", synonyms: [eingeklemmter Bruch, Leistenhernie]}
+
+# --- Urologie / Gynäkologie ---
+- {id: dx_zystitis, group: uro_gyn, name: "Akute unkomplizierte Zystitis", synonyms: [Blasenentzündung, Harnwegsinfekt, HWI]}
+- {id: dx_pyelonephritis, group: uro_gyn, name: "Akute Pyelonephritis", synonyms: [Nierenbeckenentzündung, oberer Harnwegsinfekt]}
+- {id: dx_asymptomatische_bakteriurie, group: uro_gyn, name: "Asymptomatische Bakteriurie", synonyms: []}
+- {id: dx_urolithiasis, group: uro_gyn, name: "Urolithiasis / Nierenkolik", synonyms: [Nierenstein, Harnleiterstein, Nierenkolik]}
+- {id: dx_eug, group: uro_gyn, name: "Extrauteringravidität", synonyms: [EUG, Eileiterschwangerschaft, ektope Schwangerschaft]}
+- {id: dx_ovarialtorsion, group: uro_gyn, name: "Ovarialtorsion", synonyms: [Adnextorsion]}
+- {id: dx_adnexitis, group: uro_gyn, name: "Adnexitis / Pelvic inflammatory disease", synonyms: [PID, Eileiterentzündung]}
+- {id: dx_ovarialzyste, group: uro_gyn, name: "Rupturierte oder eingeblutete Ovarialzyste", synonyms: [Ovarialzyste, Zystenruptur]}
+- {id: dx_vaginitis, group: uro_gyn, name: "Vaginitis / Kolpitis", synonyms: [Scheidenentzündung, Vaginalmykose, bakterielle Vaginose]}
+- {id: dx_urethritis, group: uro_gyn, name: "Urethritis (sexuell übertragbare Infektion)", synonyms: [STI, Chlamydien, Gonorrhö]}
+
+# --- Muskuloskelettal / Neurologie ---
+- {id: dx_kreuzschmerz_unspez, group: muskuloskelettal_neuro, name: "Akuter nicht-spezifischer Kreuzschmerz", synonyms: [Lumbago, Hexenschuss, Rückenschmerz, LWS-Syndrom]}
+- {id: dx_radikulopathie, group: muskuloskelettal_neuro, name: "Lumbaler Bandscheibenvorfall mit Radikulopathie", synonyms: [Bandscheibenvorfall, Ischias, Lumboischialgie, BSV]}
+- {id: dx_cauda_equina, group: muskuloskelettal_neuro, name: "Cauda-equina-Syndrom", synonyms: [Kaudasyndrom]}
+- {id: dx_wk_fraktur, group: muskuloskelettal_neuro, name: "Wirbelkörperfraktur", synonyms: [Wirbelbruch, osteoporotische Fraktur]}
+- {id: dx_spondylodiszitis, group: muskuloskelettal_neuro, name: "Spondylodiszitis", synonyms: [Wirbelsäuleninfektion, Diszitis]}
+- {id: dx_ws_metastase, group: muskuloskelettal_neuro, name: "Wirbelsäulenmetastase", synonyms: [Knochenmetastase, spinale Metastase]}
+- {id: dx_axiale_spa, group: muskuloskelettal_neuro, name: "Axiale Spondyloarthritis (M. Bechterew)", synonyms: [Morbus Bechterew, ankylosierende Spondylitis]}
+- {id: dx_thoraxwand, group: muskuloskelettal_neuro, name: "Muskuloskelettaler Thoraxschmerz", synonyms: [Thoraxwandsyndrom, Interkostalneuralgie, Tietze-Syndrom]}
+- {id: dx_zoster, group: muskuloskelettal_neuro, name: "Herpes zoster", synonyms: [Gürtelrose]}
+
+# --- Sonstige ---
+- {id: dx_panik, group: sonstige, name: "Panikattacke / Hyperventilation", synonyms: [Angststörung, Hyperventilationssyndrom]}
+- {id: dx_anaemie, group: sonstige, name: "Anämie", synonyms: [Blutarmut]}
+- {id: dx_hyperthyreose, group: sonstige, name: "Hyperthyreose", synonyms: [Schilddrüsenüberfunktion]}

@@ -1,0 +1,50 @@
+# Globaler Diagnostik-Katalog.
+# costEur: Richtwerte (nicht GOÄ/EBM-genau) · consultMin: Arztzeit auf der Spieluhr ·
+# resultDelayMin: Zeit bis zum Ergebnis (Notaufnahme) · resultDelayBySetting: Abweichung, z. B. Praxis.
+# radiationMSv: grobe effektive Dosis (Richtwert, vor Release gegen BfS-Angaben prüfen).
+# Nicht im Fall erwähnte Diagnostik = level "unnecessary" + defaultResult (Normalbefund).
+
+# --- Labor ---
+- {id: d_blutbild, category: labor, name: "Kleines Blutbild", costEur: 5, consultMin: 1, resultDelayMin: 45, resultDelayBySetting: {praxis: 1440}, defaultResult: "Leukozyten 7,1 /nl, Hb 14,0 g/dl, Thrombozyten 245 /nl. Im Normbereich."}
+- {id: d_crp, category: labor, name: "CRP", costEur: 5, consultMin: 1, resultDelayMin: 45, resultDelayBySetting: {praxis: 1440}, defaultResult: "CRP 2 mg/l (Norm < 5)."}
+- {id: d_pct, category: labor, name: "Procalcitonin", costEur: 25, consultMin: 1, resultDelayMin: 60, resultDelayBySetting: {praxis: 1440}, defaultResult: "PCT < 0,05 ng/ml (normal)."}
+- {id: d_elektrolyte, category: labor, name: "Elektrolyte (Na, K)", costEur: 4, consultMin: 1, resultDelayMin: 45, resultDelayBySetting: {praxis: 1440}, defaultResult: "Na 139 mmol/l, K 4,2 mmol/l."}
+- {id: d_kreatinin, category: labor, name: "Kreatinin / eGFR, Harnstoff", costEur: 4, consultMin: 1, resultDelayMin: 45, resultDelayBySetting: {praxis: 1440}, defaultResult: "Kreatinin 0,9 mg/dl, eGFR > 90 ml/min, Harnstoff 28 mg/dl."}
+- {id: d_leberwerte, category: labor, name: "Leberwerte (GOT, GPT, γ-GT, AP, Bilirubin)", costEur: 8, consultMin: 1, resultDelayMin: 45, resultDelayBySetting: {praxis: 1440}, defaultResult: "Alle Leberwerte im Normbereich."}
+- {id: d_lipase, category: labor, name: "Lipase", costEur: 5, consultMin: 1, resultDelayMin: 45, resultDelayBySetting: {praxis: 1440}, defaultResult: "Lipase 32 U/l (Norm < 60)."}
+- {id: d_gerinnung, category: labor, name: "Gerinnung (Quick/INR, aPTT)", costEur: 8, consultMin: 1, resultDelayMin: 45, resultDelayBySetting: {praxis: 1440}, defaultResult: "Quick 98 %, INR 1,0, aPTT 29 s."}
+- {id: d_trop_0h, category: labor, name: "hs-Troponin T (0 h)", costEur: 20, consultMin: 1, resultDelayMin: 45, resultDelayBySetting: {praxis: 1440}, defaultResult: "hs-cTnT 6 ng/l (Norm < 14)."}
+- {id: d_trop_1h, category: labor, name: "hs-Troponin T (Kontrolle nach 1 h)", costEur: 20, consultMin: 1, resultDelayMin: 105, resultDelayBySetting: {praxis: 1440}, defaultResult: "hs-cTnT 6 ng/l, kein Anstieg."}
+- {id: d_ddimer, category: labor, name: "D-Dimer", costEur: 15, consultMin: 1, resultDelayMin: 45, resultDelayBySetting: {praxis: 1440}, defaultResult: "D-Dimer 0,3 mg/l FEU (Norm < 0,5)."}
+- {id: d_bnp, category: labor, name: "NT-proBNP", costEur: 30, consultMin: 1, resultDelayMin: 60, resultDelayBySetting: {praxis: 1440}, defaultResult: "NT-proBNP 80 pg/ml (normal)."}
+- {id: d_ck, category: labor, name: "CK", costEur: 3, consultMin: 1, resultDelayMin: 45, resultDelayBySetting: {praxis: 1440}, defaultResult: "CK 110 U/l (normal)."}
+- {id: d_blutzucker, category: labor, name: "Blutzucker (kapillär)", costEur: 2, consultMin: 1, resultDelayMin: 2, preHypothesis: true, defaultResult: "BZ 96 mg/dl."}
+- {id: d_hba1c, category: labor, name: "HbA1c", costEur: 10, consultMin: 1, resultDelayMin: 120, resultDelayBySetting: {praxis: 1440}, defaultResult: "HbA1c 5,3 %."}
+- {id: d_tsh, category: labor, name: "TSH", costEur: 8, consultMin: 1, resultDelayMin: 60, resultDelayBySetting: {praxis: 1440}, defaultResult: "TSH 1,6 mU/l (normal)."}
+- {id: d_bga, category: labor, name: "Blutgasanalyse (arteriell) inkl. Laktat", costEur: 15, consultMin: 3, resultDelayMin: 5, resultDelayBySetting: {praxis: 1440}, defaultResult: "pH 7,41, pO₂ 92 mmHg, pCO₂ 39 mmHg, HCO₃⁻ 24 mmol/l, Laktat 0,9 mmol/l."}
+- {id: d_urinstix, category: labor, name: "Urin-Teststreifen", costEur: 3, consultMin: 1, resultDelayMin: 5, defaultResult: "Leukozyten, Nitrit, Erythrozyten, Protein, Glukose: negativ."}
+- {id: d_urinkultur, category: labor, name: "Urinkultur mit Antibiogramm", costEur: 20, consultMin: 1, resultDelayMin: 2880, defaultResult: "Kein Keimwachstum."}
+- {id: d_beta_hcg, category: labor, name: "β-hCG (Schwangerschaftstest)", costEur: 5, consultMin: 1, resultDelayMin: 10, defaultResult: "Negativ.", appliesTo: {sex: w, maxAge: 55}}
+- {id: d_blutkultur, category: labor, name: "Blutkulturen (2 Paare)", costEur: 40, consultMin: 3, resultDelayMin: 2880, defaultResult: "Kein Keimwachstum nach 48 h."}
+
+# --- EKG / Funktion ---
+- {id: d_ekg, category: ekg_funktion, name: "12-Kanal-EKG", costEur: 15, consultMin: 3, resultDelayMin: 2, preHypothesis: true, defaultResult: "Sinusrhythmus 72/min, Indifferenztyp, regelrechte Erregungsausbreitung und -rückbildung."}
+- {id: d_langzeit_ekg, category: ekg_funktion, name: "Langzeit-EKG (24 h)", costEur: 50, consultMin: 3, resultDelayMin: 1440, defaultResult: "Durchgehend Sinusrhythmus, keine relevanten Rhythmusstörungen."}
+- {id: d_ergometrie, category: ekg_funktion, name: "Belastungs-EKG (Ergometrie)", costEur: 50, consultMin: 20, resultDelayMin: 30, resultDelayBySetting: {praxis: 10080}, defaultResult: "Ausbelastet, keine ischämietypischen ST-Veränderungen, keine Beschwerden."}
+- {id: d_spirometrie, category: ekg_funktion, name: "Spirometrie", costEur: 20, consultMin: 10, resultDelayMin: 15, defaultResult: "FEV1 und FVC im Normbereich, FEV1/FVC 82 %."}
+
+# --- Bildgebung ---
+- {id: d_sono_abdomen, category: bildgebung, name: "Sonographie Abdomen", costEur: 30, consultMin: 15, resultDelayMin: 15, defaultResult: "Leber, Gallenblase, Pankreas, Milz, Nieren und Harnblase unauffällig. Keine freie Flüssigkeit."}
+- {id: d_tte, category: bildgebung, name: "Transthorakale Echokardiographie", costEur: 60, consultMin: 5, resultDelayMin: 30, resultDelayBySetting: {praxis: 10080}, defaultResult: "Normal große Herzhöhlen, LVEF 60 %, keine Wandbewegungsstörungen, keine Vitien, kein Perikarderguss."}
+- {id: d_kus_beine, category: bildgebung, name: "Kompressionssonographie der Beinvenen", costEur: 30, consultMin: 5, resultDelayMin: 20, resultDelayBySetting: {praxis: 1440}, defaultResult: "Tiefe Beinvenen beidseits vollständig komprimierbar, kein Thrombusnachweis."}
+- {id: d_rx_thorax, category: bildgebung, name: "Röntgen Thorax (2 Ebenen)", costEur: 40, consultMin: 2, resultDelayMin: 30, resultDelayBySetting: {praxis: 1440}, radiationMSv: 0.05, defaultResult: "Herz normal groß, Lunge frei, kein Erguss, kein Pneumothorax, Mediastinum schlank."}
+- {id: d_rx_lws, category: bildgebung, name: "Röntgen LWS (2 Ebenen)", costEur: 50, consultMin: 2, resultDelayMin: 30, resultDelayBySetting: {praxis: 1440}, radiationMSv: 0.8, defaultResult: "Regelrechte Stellung, altersentsprechender Befund, keine Fraktur."}
+- {id: d_ct_schaedel, category: bildgebung, name: "CT Schädel (nativ)", costEur: 150, consultMin: 2, resultDelayMin: 45, resultDelayBySetting: {praxis: 2880}, radiationMSv: 2, defaultResult: "Keine Blutung, keine Raumforderung, keine Ischämiezeichen."}
+- {id: d_ct_abdomen, category: bildgebung, name: "CT Abdomen/Becken mit Kontrastmittel", costEur: 250, consultMin: 2, resultDelayMin: 60, resultDelayBySetting: {praxis: 2880}, radiationMSv: 10, defaultResult: "Unauffällige Abdominalorgane, keine freie Flüssigkeit, keine freie Luft."}
+- {id: d_ctpa, category: bildgebung, name: "CT-Pulmonalisangiographie", costEur: 250, consultMin: 2, resultDelayMin: 45, resultDelayBySetting: {praxis: 2880}, radiationMSv: 5, defaultResult: "Kein Nachweis einer Lungenembolie. Lungenparenchym unauffällig."}
+- {id: d_ct_aorta, category: bildgebung, name: "CT-Angiographie der Aorta", costEur: 250, consultMin: 2, resultDelayMin: 45, resultDelayBySetting: {praxis: 2880}, radiationMSv: 10, defaultResult: "Normkalibrige Aorta ohne Dissektionsmembran, kein Aneurysma."}
+- {id: d_mrt_lws, category: bildgebung, name: "MRT LWS", costEur: 400, consultMin: 2, resultDelayMin: 120, resultDelayBySetting: {praxis: 20160}, defaultResult: "Altersentsprechender Befund ohne Nervenwurzelkompression."}
+
+# --- Endoskopie ---
+- {id: d_gastroskopie, category: endoskopie, name: "Gastroskopie", costEur: 150, consultMin: 5, resultDelayMin: 120, resultDelayBySetting: {praxis: 10080}, defaultResult: "Unauffällige Schleimhaut in Ösophagus, Magen und Duodenum."}
+- {id: d_koloskopie, category: endoskopie, name: "Koloskopie", costEur: 250, consultMin: 5, resultDelayMin: 1440, resultDelayBySetting: {praxis: 20160}, defaultResult: "Unauffällige Koloskopie bis ins terminale Ileum."}

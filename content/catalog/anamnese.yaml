@@ -1,0 +1,96 @@
+# Globaler Anamnese-Katalog: für ALLE Fälle identisch (verrät daher keine Lösung).
+# Fälle überschreiben nur relevante Antworten. defaultAnswer = Antwort, wenn der Fall nichts festlegt.
+# Achtung: Defaults müssen "medizinisch harmlos" sein. Lint listet pro Fall, welche Defaults greifen.
+
+# --- Leitsymptom ---
+- {id: a_beginn, category: leitsymptom, text: "Seit wann haben Sie die Beschwerden?", defaultAnswer: "Das weiß ich nicht mehr genau."}
+- {id: a_verlauf, category: leitsymptom, text: "Kam das plötzlich oder allmählich? Wie hat es sich seitdem entwickelt?", defaultAnswer: "Eher allmählich, seitdem ungefähr gleich."}
+- {id: a_lokalisation, category: leitsymptom, text: "Wo genau spüren Sie die Beschwerden?", defaultAnswer: "Schwer zu sagen."}
+- {id: a_charakter, category: leitsymptom, text: "Wie fühlen sich die Beschwerden an?", defaultAnswer: "Schwer zu beschreiben."}
+- {id: a_ausstrahlung, category: leitsymptom, text: "Strahlen die Beschwerden irgendwohin aus?", defaultAnswer: "Nein."}
+- {id: a_intensitaet, category: leitsymptom, text: "Wie stark sind die Beschwerden auf einer Skala von 0 bis 10?", defaultAnswer: "So eine 5."}
+- {id: a_ausloeser, category: leitsymptom, text: "Gab es einen Auslöser, einen Unfall oder Sturz?", defaultAnswer: "Nicht dass ich wüsste."}
+- {id: a_verstaerkung, category: leitsymptom, text: "Was macht die Beschwerden schlimmer?", defaultAnswer: "Nichts Bestimmtes."}
+- {id: a_linderung, category: leitsymptom, text: "Was macht die Beschwerden besser?", defaultAnswer: "Eigentlich nichts."}
+- {id: a_atemabh, category: leitsymptom, text: "Verändern sich die Beschwerden beim Atmen?", defaultAnswer: "Nein."}
+- {id: a_bewegungsabh, category: leitsymptom, text: "Verändern sich die Beschwerden bei Bewegung oder Lagewechsel?", defaultAnswer: "Nein."}
+- {id: a_belastung, category: leitsymptom, text: "Treten die Beschwerden bei körperlicher Anstrengung auf?", defaultAnswer: "Nein."}
+- {id: a_frueher, category: leitsymptom, text: "Hatten Sie solche Beschwerden schon einmal?", defaultAnswer: "Nein, das ist das erste Mal."}
+- {id: a_selbstbehandlung, category: leitsymptom, text: "Haben Sie schon selbst etwas dagegen unternommen?", defaultAnswer: "Nein."}
+
+# --- Begleitsymptome ---
+- {id: a_fieber, category: begleitsymptome, text: "Hatten Sie Fieber oder Schüttelfrost?", defaultAnswer: "Nein."}
+- {id: a_dyspnoe, category: begleitsymptome, text: "Haben Sie Luftnot?", defaultAnswer: "Nein."}
+- {id: a_husten, category: begleitsymptome, text: "Haben Sie Husten?", defaultAnswer: "Nein."}
+- {id: a_auswurf, category: begleitsymptome, text: "Husten Sie etwas ab? Wie sieht es aus?", defaultAnswer: "Nein."}
+- {id: a_haemoptyse, category: begleitsymptome, text: "Haben Sie Blut abgehustet?", defaultAnswer: "Nein."}
+- {id: a_palpitationen, category: begleitsymptome, text: "Haben Sie Herzrasen oder Herzstolpern?", defaultAnswer: "Nein."}
+- {id: a_schwitzen, category: begleitsymptome, text: "Haben Sie dabei stark geschwitzt?", defaultAnswer: "Nein."}
+- {id: a_synkope, category: begleitsymptome, text: "Waren Sie bewusstlos oder kurz davor?", defaultAnswer: "Nein."}
+- {id: a_schwindel, category: begleitsymptome, text: "Ist Ihnen schwindelig?", defaultAnswer: "Nein."}
+- {id: a_uebelkeit, category: begleitsymptome, text: "Ist Ihnen übel? Mussten Sie erbrechen?", defaultAnswer: "Nein."}
+- {id: a_appetit, category: begleitsymptome, text: "Wie ist Ihr Appetit?", defaultAnswer: "Normal."}
+- {id: a_stuhlgang, category: begleitsymptome, text: "Hat sich Ihr Stuhlgang verändert (Durchfall, Verstopfung, Blut)?", defaultAnswer: "Nein, alles normal."}
+- {id: a_wasserlassen, category: begleitsymptome, text: "Haben Sie Schmerzen oder Brennen beim Wasserlassen?", defaultAnswer: "Nein."}
+- {id: a_miktionsfrequenz, category: begleitsymptome, text: "Müssen Sie häufiger als sonst Wasser lassen?", defaultAnswer: "Nein."}
+- {id: a_urin_aussehen, category: begleitsymptome, text: "Hat sich Ihr Urin verändert (Farbe, Geruch, Blut)?", defaultAnswer: "Nein."}
+- {id: a_flanke, category: begleitsymptome, text: "Haben Sie Schmerzen in der Flanke oder seitlich im Rücken?", defaultAnswer: "Nein."}
+- {id: a_ausfluss, category: begleitsymptome, text: "Haben Sie vaginalen Ausfluss oder Juckreiz?", defaultAnswer: "Nein.", appliesTo: {sex: w}}
+- {id: a_beinschwellung, category: begleitsymptome, text: "Ist Ihnen eine Schwellung an den Beinen aufgefallen?", defaultAnswer: "Nein."}
+- {id: a_beinschmerz, category: begleitsymptome, text: "Haben Sie Schmerzen in einer Wade oder einem Bein?", defaultAnswer: "Nein."}
+- {id: a_taubheit, category: begleitsymptome, text: "Haben Sie Taubheitsgefühle oder Kribbeln?", defaultAnswer: "Nein."}
+- {id: a_laehmung, category: begleitsymptome, text: "Haben Sie Schwäche oder Lähmungen in Armen oder Beinen?", defaultAnswer: "Nein."}
+- {id: a_blase_mastdarm, category: begleitsymptome, text: "Können Sie Wasser und Stuhl normal halten und ablassen?", defaultAnswer: "Ja, ganz normal."}
+- {id: a_reithose, category: begleitsymptome, text: "Haben Sie ein Taubheitsgefühl im Genital- oder Gesäßbereich?", defaultAnswer: "Nein."}
+- {id: a_kopfschmerz, category: begleitsymptome, text: "Haben Sie Kopfschmerzen?", defaultAnswer: "Nein."}
+- {id: a_sehstoerung, category: begleitsymptome, text: "Haben Sie Sehstörungen?", defaultAnswer: "Nein."}
+- {id: a_hautausschlag, category: begleitsymptome, text: "Ist Ihnen ein Hautausschlag aufgefallen?", defaultAnswer: "Nein."}
+- {id: a_halsschmerz, category: begleitsymptome, text: "Haben Sie Halsschmerzen oder Schnupfen?", defaultAnswer: "Nein."}
+
+# --- Vegetative Anamnese ---
+- {id: a_gewicht, category: vegetativ, text: "Haben Sie in letzter Zeit ungewollt abgenommen?", defaultAnswer: "Nein."}
+- {id: a_nachtschweiss, category: vegetativ, text: "Haben Sie Nachtschweiß?", defaultAnswer: "Nein."}
+- {id: a_schlaf, category: vegetativ, text: "Wie schlafen Sie? Wecken Sie die Beschwerden nachts?", defaultAnswer: "Ganz gut."}
+- {id: a_leistung, category: vegetativ, text: "Fühlen Sie sich in letzter Zeit weniger belastbar?", defaultAnswer: "Nein, eigentlich nicht."}
+- {id: a_durst, category: vegetativ, text: "Haben Sie vermehrt Durst?", defaultAnswer: "Nein."}
+
+# --- Vorerkrankungen ---
+- {id: a_vorerkrankungen, category: vorerkrankungen, text: "Haben Sie Vorerkrankungen?", defaultAnswer: "Nein, ich bin eigentlich gesund."}
+- {id: a_operationen, category: vorerkrankungen, text: "Wurden Sie schon einmal operiert?", defaultAnswer: "Nein."}
+- {id: a_herz_vor, category: vorerkrankungen, text: "Ist bei Ihnen eine Herzerkrankung bekannt?", defaultAnswer: "Nein."}
+- {id: a_thrombose_vor, category: vorerkrankungen, text: "Hatten Sie schon einmal eine Thrombose oder Lungenembolie?", defaultAnswer: "Nein."}
+- {id: a_tumor_vor, category: vorerkrankungen, text: "Ist bei Ihnen eine Krebserkrankung bekannt?", defaultAnswer: "Nein."}
+- {id: a_hwi_vor, category: vorerkrankungen, text: "Hatten Sie schon öfter Blasenentzündungen?", defaultAnswer: "Nein."}
+- {id: a_allergien, category: vorerkrankungen, text: "Haben Sie Allergien oder Medikamentenunverträglichkeiten?", defaultAnswer: "Nicht dass ich wüsste."}
+
+# --- Medikamente ---
+- {id: a_medikamente, category: medikamente, text: "Welche Medikamente nehmen Sie regelmäßig?", defaultAnswer: "Keine."}
+- {id: a_antikoag, category: medikamente, text: "Nehmen Sie Blutverdünner?", defaultAnswer: "Nein."}
+- {id: a_hormone, category: medikamente, text: "Nehmen Sie die Pille oder andere Hormone?", defaultAnswer: "Nein.", appliesTo: {sex: w}}
+- {id: a_impfstatus, category: medikamente, text: "Wie ist Ihr Impfstatus?", defaultAnswer: "Ich glaube, alles Wichtige ist geimpft."}
+
+# --- Risikofaktoren ---
+- {id: a_rauchen, category: risikofaktoren, text: "Rauchen Sie?", defaultAnswer: "Nein."}
+- {id: a_alkohol, category: risikofaktoren, text: "Wie viel Alkohol trinken Sie?", defaultAnswer: "Nur gelegentlich mal ein Glas."}
+- {id: a_drogen, category: risikofaktoren, text: "Nehmen Sie Drogen, auch gespritzt?", defaultAnswer: "Nein."}
+- {id: a_hypertonie, category: risikofaktoren, text: "Haben Sie Bluthochdruck?", defaultAnswer: "Nicht dass ich wüsste."}
+- {id: a_diabetes, category: risikofaktoren, text: "Haben Sie Diabetes?", defaultAnswer: "Nein."}
+- {id: a_cholesterin, category: risikofaktoren, text: "Sind Ihre Blutfettwerte erhöht?", defaultAnswer: "Weiß ich nicht."}
+- {id: a_immobilisation, category: risikofaktoren, text: "Waren Sie kürzlich bettlägerig, lange unterwegs (Flug, Auto) oder wurden operiert?", defaultAnswer: "Nein."}
+- {id: a_sport, category: risikofaktoren, text: "Wie aktiv sind Sie? Treiben Sie Sport?", defaultAnswer: "Ich gehe ab und zu spazieren."}
+
+# --- Familie ---
+- {id: a_fam_herz, category: familie, text: "Gab es in Ihrer Familie Herzinfarkte oder Schlaganfälle in jungem Alter?", defaultAnswer: "Nein."}
+- {id: a_fam_thrombose, category: familie, text: "Gab es in Ihrer Familie Thrombosen?", defaultAnswer: "Nein."}
+- {id: a_fam_tumor, category: familie, text: "Gab es in Ihrer Familie Krebserkrankungen?", defaultAnswer: "Nein."}
+
+# --- Sozialanamnese ---
+- {id: a_beruf, category: sozial, text: "Was machen Sie beruflich?", defaultAnswer: "Ich arbeite im Büro."}
+- {id: a_wohnsituation, category: sozial, text: "Wie wohnen Sie?", defaultAnswer: "Mit meiner Familie."}
+- {id: a_psyche, category: sozial, text: "Wie geht es Ihnen sonst? Gibt es Stress oder Sorgen?", defaultAnswer: "Das Übliche."}
+- {id: a_reise, category: sozial, text: "Waren Sie kürzlich im Ausland?", defaultAnswer: "Nein."}
+- {id: a_sexualanamnese, category: sozial, text: "Hatten Sie kürzlich ungeschützten Geschlechtsverkehr oder einen neuen Partner?", defaultAnswer: "Nein."}
+
+# --- Gynäkologische Anamnese ---
+- {id: a_regel, category: gyn, text: "Wann war Ihre letzte Regelblutung?", defaultAnswer: "Vor etwa zwei Wochen, ganz normal.", appliesTo: {sex: w, maxAge: 55}}
+- {id: a_schwanger, category: gyn, text: "Könnten Sie schwanger sein?", defaultAnswer: "Nein.", appliesTo: {sex: w, maxAge: 55}}

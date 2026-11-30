@@ -1,0 +1,127 @@
+# ENTWURF – medizinisch NICHT geprüft. Nicht veröffentlichen, bevor status: reviewed.
+id: 05-praxis-zystitis
+schemaVersion: 1
+status: draft
+
+meta:
+  title: "Es brennt"
+  setting: praxis
+  difficulty: 1
+  learningGoals:
+    - "Unkomplizierte von komplizierter Zystitis und Pyelonephritis abgrenzen"
+    - "Bei typischer Klinik ist die Diagnose klinisch: keine Urinkultur, kein Labor, keine Bildgebung"
+    - "Antibiotika der ersten Wahl, Alternativen (symptomatisch, Phytotherapie) nach gemeinsamer Entscheidung"
+    - "Fluorchinolone gehören nicht in die Behandlung der unkomplizierten Zystitis (Rote-Hand-Brief)"
+  tags: [allgemeinmedizin, praxis, urologie, antibiotic-stewardship]
+  sources:
+    - {id: s3_hwi, label: "Interdisziplinäre S3-Leitlinie Harnwegsinfektionen bei Erwachsenen (AWMF 043-044)", version: "3.0, Stand April 2024", url: "https://register.awmf.org/de/leitlinien/detail/043-044"}
+    - {id: degam_brennen, label: "DEGAM S3-Leitlinie Brennen beim Wasserlassen", version: "aktuelle Fassung prüfen"}
+  review:
+    reviewer: null
+    date: null
+    openQuestions:
+      - "Urin-Teststreifen als 'acceptable' (bei typischer Klinik ohne Ausfluss diagnostisch verzichtbar) – oder 'indicated'?"
+      - "Therapiegruppe: AB 1. Wahl ODER symptomatisch (NSAR) ODER Phytotherapie – passt das zu S3 2024 bei mittelgradigen Beschwerden?"
+      - "Fluorchinolon als 'harmful' (Deckel 50 %) – oder 'unnecessary'?"
+      - "Cotrimoxazol/Trimethoprim als 'unnecessary' (nur bei lokaler Resistenz < 20 %)?"
+
+patient:
+  displayName: "Frau Anna S."
+  age: 27
+  sex: w
+  chiefComplaint: "Seit gestern brennt es beim Wasserlassen, und ich muss ständig auf Toilette."
+  intro: "Hausarztpraxis, Dienstagnachmittag. Eine junge Frau, sichtlich genervt, aber in gutem Allgemeinzustand. 'Ich hoffe, das geht schnell, ich muss gleich wieder zur Arbeit.'"
+  vitals: {hr: 78, bpSys: 118, bpDia: 74, spo2: 99, rr: 14, temp: 36.9}
+
+rules:
+  timeBudgetMin: 15
+  maxHypotheses: 3
+
+anamnesis:
+  a_beginn: {answer: "Seit gestern Nachmittag.", relevance: helpful}
+  a_wasserlassen: {answer: "Ja, es brennt richtig beim Pinkeln.", relevance: key}
+  a_miktionsfrequenz: {answer: "Ständig, und dann kommt nur ganz wenig.", relevance: key}
+  a_urin_aussehen: {answer: "Er riecht etwas streng, heute Morgen war er vielleicht ein bisschen rötlich.", relevance: helpful, explanation: "Eine Makrohämaturie ist bei Zystitis häufig und kein Kriterium für 'kompliziert'."}
+  a_lokalisation: {answer: "Unten über dem Schambein zieht es.", relevance: helpful}
+  a_fieber: {answer: "Nein, kein Fieber, kein Schüttelfrost.", relevance: key, explanation: "Fieber spräche für eine Pyelonephritis."}
+  a_flanke: {answer: "Nein.", relevance: key, explanation: "Flankenschmerz spräche für eine Pyelonephritis."}
+  a_uebelkeit: {answer: "Nein.", relevance: helpful}
+  a_ausfluss: {answer: "Nein, kein Ausfluss und kein Jucken.", relevance: key, explanation: "Dysurie und Pollakisurie ohne vaginalen Ausfluss: hohe Wahrscheinlichkeit für eine Zystitis. Ausfluss würde an Vaginitis oder STI denken lassen."}
+  a_schwanger: {answer: "Nein, ich nehme die Pille, und meine Regel war vor zehn Tagen.", relevance: key, explanation: "Eine Schwangerschaft würde den HWI zu einem 'komplizierten' machen (andere Antibiotika, Kultur)."}
+  a_regel: {answer: "Vor zehn Tagen.", relevance: helpful}
+  a_hwi_vor: {answer: "Vor zwei Jahren einmal, da gab es ein Antibiotikum.", relevance: key, explanation: "Kein rezidivierender HWI (≥ 2 in 6 Monaten oder ≥ 3 in 12 Monaten)."}
+  a_vorerkrankungen: {answer: "Nein, ich bin gesund.", relevance: key, explanation: "Keine Hinweise auf komplizierende Faktoren (z. B. Diabetes, Immunsuppression, Harnwegsanomalien, Katheter)."}
+  a_diabetes: {answer: "Nein.", relevance: helpful}
+  a_medikamente: {answer: "Nur die Pille.", relevance: helpful}
+  a_hormone: {answer: "Ja, die Pille.", relevance: neutral}
+  a_allergien: {answer: "Nein, keine.", relevance: helpful, explanation: "Vor Antibiotikagabe."}
+  a_sexualanamnese: {answer: "Fester Freund seit einem Jahr.", relevance: helpful, explanation: "STI weniger wahrscheinlich, aber nicht ausgeschlossen."}
+  a_beruf: {answer: "Ich arbeite in einer Bank am Schalter, da kann ich nicht ständig weg.", relevance: neutral}
+  a_frueher: {answer: "Einmal, vor zwei Jahren.", relevance: neutral}
+
+exam:
+  u_az: {finding: "Guter Allgemeinzustand.", relevance: helpful}
+  u_abd_palpation: {finding: "Leichter suprapubischer Druckschmerz, sonst weich, keine Abwehrspannung.", relevance: helpful}
+  u_nierenlager: {finding: "Kein Klopfschmerz beidseits.", relevance: key, explanation: "Nierenlagerklopfschmerz spräche für eine Pyelonephritis."}
+  u_gyn: {finding: "Kein Fluor, Portio unauffällig.", relevance: neutral, explanation: "Ohne Ausfluss oder Juckreiz nicht erforderlich."}
+
+diagnostics:
+  d_urinstix: {level: acceptable, result: "Leukozyten +++, Nitrit positiv, Erythrozyten ++, Protein +.", explanation: "Bei typischer Klinik ohne Ausfluss ist die Diagnose bereits hochwahrscheinlich. Der Teststreifen bestätigt, ist aber verzichtbar.", source: degam_brennen}
+  d_urinkultur:
+    level: unnecessary
+    result: "E. coli 10⁵/ml, sensibel auf Fosfomycin, Nitrofurantoin, Pivmecillinam; resistent gegen Ampicillin."
+    explanation: "Bei unkomplizierter Zystitis keine Urinkultur. Indiziert z. B. bei Pyelonephritis, Schwangerschaft, rezidivierenden Infekten, Therapieversagen oder bei Männern."
+    source: s3_hwi
+  d_beta_hcg: {level: acceptable, result: "Negativ.", explanation: "Bei sicherer Anamnese (Pille, Regel vor 10 Tagen) nicht zwingend, bei Zweifel großzügig."}
+  d_blutbild: {level: unnecessary, explanation: "Lokaler Infekt ohne systemische Zeichen, kein Labor nötig."}
+  d_crp: {level: unnecessary, explanation: "Lokaler Infekt ohne systemische Zeichen, kein Labor nötig."}
+  d_kreatinin: {level: unnecessary, explanation: "Kein Hinweis auf Nierenbeteiligung."}
+  d_sono_abdomen: {level: unnecessary, result: "Nieren beidseits ohne Harnstau, Harnblase unauffällig.", explanation: "Bildgebung erst bei komplizierter Verlaufsform oder Pyelonephritis."}
+  d_ct_abdomen: {level: unnecessary, explanation: "Keine Indikation."}
+
+diagnosticGroups: []
+
+solution:
+  diagnosis: dx_zystitis
+  acceptedDiagnoses: {}
+  differentials:
+    - {id: dx_pyelonephritis, mustConsider: true, ruledOutBy: [a_fieber, a_flanke, u_nierenlager]}
+    - {id: dx_vaginitis, mustConsider: false, ruledOutBy: [a_ausfluss, u_gyn]}
+    - {id: dx_urethritis, mustConsider: false, ruledOutBy: [a_sexualanamnese, a_ausfluss]}
+    - {id: dx_asymptomatische_bakteriurie, mustConsider: false, ruledOutBy: [a_wasserlassen]}
+  therapy:
+    t_ab_fosfomycin: {level: indicated, explanation: "Mittel der ersten Wahl (Einmalgabe 3 g).", source: s3_hwi}
+    t_ab_nitrofurantoin: {level: indicated, explanation: "Mittel der ersten Wahl (über 5–7 Tage, je nach Präparat).", source: s3_hwi}
+    t_ab_pivmecillinam: {level: indicated, explanation: "Mittel der ersten Wahl (3 Tage).", source: s3_hwi}
+    t_nsar: {level: acceptable, explanation: "Bei leichten bis mittelgradigen Beschwerden kann nach gemeinsamer Entscheidung eine rein symptomatische Therapie erwogen werden, mit Aufklärung über ein etwas höheres Risiko für Verlauf und Pyelonephritis.", source: s3_hwi}
+    t_phyto_blase: {level: acceptable, explanation: "Seit 2024 als nicht-antibiotische Alternative bei unkomplizierter Zystitis in der Leitlinie.", source: s3_hwi}
+    t_safety_net: {level: indicated, explanation: "Wiedervorstellung bei Fieber, Flankenschmerz oder fehlender Besserung."}
+    t_trinken: {level: acceptable, explanation: "Allgemeine Maßnahme, schadet nicht."}
+    t_au: {level: acceptable, explanation: "Je nach Beschwerden kurzfristig vertretbar."}
+    t_ab_fluorchinolon: {level: harmful, explanation: "Fluorchinolone sollen bei unkomplizierter Zystitis nicht eingesetzt werden: Reserveantibiotika mit schweren, teils irreversiblen Nebenwirkungen (Sehnenrupturen, Aortenaneurysma, Neuropathien; Rote-Hand-Brief 2019).", source: s3_hwi}
+    t_ab_cephalosporin_oral: {level: unnecessary, explanation: "Kein Mittel der ersten Wahl. Breiteres Spektrum mit mehr Kollateralschäden (Resistenzselektion, C. difficile)."}
+    t_ab_cotrim: {level: unnecessary, explanation: "Nur bei bekannter lokaler Resistenzrate < 20 % eine Option, nicht erste Wahl."}
+    t_ab_amoxicillin: {level: unnecessary, explanation: "Hohe Resistenzraten von E. coli, ungeeignet."}
+    t_disp_heim: {level: essential, explanation: "Ambulante Behandlung."}
+    t_disp_facharzt: {level: unnecessary, explanation: "Kein Urologe bei sporadischer unkomplizierter Zystitis."}
+    t_disp_station: {level: unnecessary, explanation: "Keine Indikation."}
+  therapyGroups:
+    - id: g_therapie_zystitis
+      label: "Behandlung der Zystitis (nach gemeinsamer Entscheidung)"
+      anyOf: [t_ab_fosfomycin, t_ab_nitrofurantoin, t_ab_pivmecillinam, t_nsar, t_phyto_blase]
+      explanation: "Antibiotikum der ersten Wahl oder, bei leichten bis mittelgradigen Beschwerden nach Aufklärung, eine symptomatische bzw. pflanzliche Alternative."
+      source: s3_hwi
+  referencePath: [a_beginn, a_wasserlassen, a_miktionsfrequenz, a_fieber, a_flanke, a_ausfluss, a_schwanger, a_hwi_vor, a_vorerkrankungen, a_medikamente, a_allergien, u_nierenlager, u_abd_palpation]
+  debrief: |
+    **Diagnose: Akute unkomplizierte Zystitis.**
+
+    **Was den Fall entscheidet:** Dysurie und Pollakisurie **ohne vaginalen Ausfluss** bei einer nicht schwangeren, gesunden Frau, kein Fieber, kein Flankenschmerz, kein Nierenlagerklopfschmerz. Damit ist die Diagnose **klinisch** gestellt. Kultur, Labor und Ultraschall bringen nichts.
+
+    **Therapie:** Fosfomycin, Nitrofurantoin oder Pivmecillinam. Bei leichten bis mittelgradigen Beschwerden sind auch symptomatische oder pflanzliche Therapie nach Aufklärung möglich.
+
+    **Typische Fallen:**
+    - „Cipro, weil's schnell geht“: Fluorchinolone sind hier fehl am Platz (Rote-Hand-Brief).
+    - Urinkultur „zur Sicherheit“: nur bei kompliziertem Verlauf.
+    - Fieber und Flanke nicht abfragen: Die Pyelonephritis wäre ein anderer Fall.
+
+    **Merksatz:** Brennen plus Drang ohne Ausfluss heißt Zystitis. Fieber oder Flanke heißt umdenken.

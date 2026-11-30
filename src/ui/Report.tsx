@@ -1,0 +1,109 @@
+import { diagnosisItem, type Ctx, type Report as R } from "../engine";
+import { diagnosticItem, examItem, anamnesisItem, therapyItem } from "../engine";
+import { Markdown } from "./Markdown";
+import { LEVEL_LABELS, fmtMin } from "./labels";
+
+const DIMS: [keyof R["dims"], string, number][] = [
+  ["anamnese", "Anamnese & Untersuchung", 15], ["diagnose", "Diagnose & DD", 30], ["kritisch", "Kritische Maßnahmen", 20],
+  ["therapie", "Therapie", 15], ["effizienz", "Effizienz", 20],
+];
+const de = (n: number, d = 1) => n.toFixed(d).replace(".", ",");
+
+export function Report({ ctx, report: r, onAgain, onList }: { ctx: Ctx; report: R; onAgain: () => void; onList: () => void }) {
+  const sources = new Map(ctx.case.meta.sources.map((s) => [s.id, s.label]));
+  const src = (id?: string) => (id && sources.get(id) ? <span className="meta"> · Quelle: {sources.get(id)}</span> : null);
+  const nameOf = (id: string) => diagnosticItem(ctx, id)?.name ?? examItem(ctx, id)?.text ?? anamnesisItem(ctx, id)?.text ?? therapyItem(ctx, id)?.name ?? id;
+  const s = r.shotgun;
+
+  return (
+    <main className="screen report">
+      <section className="score">
+        <div className="big">{r.total}</div>
+        <div><strong>{r.label}</strong><p className="muted">von 100 Punkten</p></div>
+      </section>
+      {r.caps.map((c) => <div key={c.kind} className="banner red" role="alert">Deckel {c.limit}: {c.reason}</div>)}
+
+      <section>
+        <h3>Bewertung</h3>
+        {DIMS.map(([k, label, w]) => (
+          <div key={k} className="dim">
+            <div className="dim-top"><span>{label} <span className="meta">({w} %)</span></span><strong>{r.dims[k]}</strong></div>
+            <span className="bar"><i style={{ width: `${r.dims[k]}%` }} /></span>
+          </div>
+        ))}
+        {r.malus > 0 && <p className="muted">Schrotschuss-Malus: −{r.malus}</p>}
+      </section>
+
+      <section>
+        <h3>Deine Entscheidungen</h3>
+        {r.actions.length === 0 && <p className="muted">Keine Diagnostik oder Therapie gewählt.</p>}
+        <ul className="ampel">
+          {r.actions.map((a) => (
+            <li key={`${a.kind}-${a.id}`} className={`lvl-${a.level}`}>
+              <div><strong>{a.name}</strong> <span className={`tag lvl-${a.level}`}>{LEVEL_LABELS[a.level]}</span></div>
+              {a.explanation && <p>{a.explanation}{src(a.source)}</p>}
+              {a.note && <p className="note">{a.note}</p>}
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {r.missed.length > 0 && (
+        <section>
+          <h3>Verpasst</h3>
+          <ul className="ampel">
+            {r.missed.map((m, i) => (
+              <li key={i} className="lvl-missed">
+                <div><strong>{m.label}</strong> <span className="tag lvl-missed">{m.kind}</span></div>
+                {m.explanation && <p>{m.explanation}{src(m.source)}</p>}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <section>
+        <h3>Schrotschuss-Index</h3>
+        <p>Du hast <strong>{s.ordered}</strong> Untersuchungen angefordert, der Musterweg brauchte <strong>{s.referenceOrdered}</strong>.</p>
+        <table className="cmp">
+          <thead><tr><th></th><th>Du</th><th>Musterweg</th></tr></thead>
+          <tbody>
+            <tr><td>Kosten</td><td>{Math.round(s.cost)} €</td><td>{Math.round(s.refCost)} €</td></tr>
+            <tr><td>Zeit bis Entscheidung</td><td>{fmtMin(s.time)}</td><td>{fmtMin(s.refTime)}</td></tr>
+            <tr><td>Strahlung</td><td>{de(s.radiation)} mSv</td><td>{de(s.refRadiation)} mSv</td></tr>
+          </tbody>
+        </table>
+        {s.radiation > 0 && <p className="muted">Deine Strahlung ≈ {de(s.radiationMonths)} Monate natürliche Strahlung.</p>}
+      </section>
+
+      <section>
+        <h3>Differentialdiagnosen</h3>
+        <ul className="list">
+          {r.dd.map((d) => (
+            <li key={d.id} className="dd">
+              <strong>{d.name}</strong>{" "}
+              <span className={`tag ${d.considered ? "lvl-indicated" : d.mustConsider ? "lvl-harmful" : "lvl-acceptable"}`}>
+                {d.considered ? (d.via === "hypothese" ? "bedacht" : "abgegrenzt") : d.mustConsider ? "übersehen (gefährlich)" : "nicht bedacht"}
+              </span>
+              <p className="meta">Abgrenzung durch: {d.ruledOutBy.map(nameOf).join(", ")}</p>
+            </li>
+          ))}
+        </ul>
+        <p className="muted">Enddiagnose: {diagnosisItem(ctx, ctx.case.solution.diagnosis)?.name}</p>
+      </section>
+
+      <section>
+        <h3>Musterweg</h3>
+        <ol className="plain">{r.referencePath.map((id) => <li key={id}>{nameOf(id)}</li>)}</ol>
+      </section>
+
+      <section><h3>Fallbesprechung</h3><Markdown text={r.debrief} /></section>
+
+      <p className="muted small">Lernspiel. Keine Behandlungsempfehlung. Fälle sind fiktiv.</p>
+      <div className="actions">
+        <button className="btn" onClick={onList}>Fallauswahl</button>
+        <button className="btn primary" onClick={onAgain}>Nochmal spielen</button>
+      </div>
+    </main>
+  );
+}

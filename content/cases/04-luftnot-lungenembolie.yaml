@@ -1,0 +1,171 @@
+# ENTWURF – medizinisch NICHT geprüft. Nicht veröffentlichen, bevor status: reviewed.
+# Didaktisches Gegenstück zu Fall 01: Hier IST die CT-Pulmonalisangiographie indiziert, D-Dimer dagegen nicht.
+id: 04-luftnot-lungenembolie
+schemaVersion: 1
+status: draft
+
+meta:
+  title: "Atemlos nach dem Urlaub"
+  setting: notaufnahme
+  difficulty: 2
+  learningGoals:
+    - "Klinische Wahrscheinlichkeit (Wells-Score) vor jeder Diagnostik einschätzen"
+    - "Hohe Wahrscheinlichkeit: kein D-Dimer, direkt Bildgebung (CTPA, alternativ Kompressionssonographie bei TVT-Symptomen)"
+    - "Antikoagulation schon bei hohem Verdacht beginnen"
+    - "Risikostratifizierung (sPESI, RV-Funktion, Troponin) entscheidet über Lyse und Disposition"
+    - "Hypoxämie entlarvt die vermeintliche 'Panikattacke'"
+  tags: [pneumologie, kardiologie, notfall, dyspnoe]
+  sources:
+    - {id: esc_le, label: "ESC Guidelines for the diagnosis and management of acute pulmonary embolism", version: "2019 (vor Freigabe prüfen, ob ein Update erschienen ist)"}
+  review:
+    reviewer: null
+    date: null
+    openQuestions:
+      - "Wells hier 7,5 (TVT-Zeichen 3, LE wahrscheinlichste Diagnose 3, HF > 100 1,5) → hoch. Bitte nachrechnen."
+      - "sPESI 2 (HF ≥ 110, SpO₂ < 90 %) bei normaler RV-Funktion und normalem Troponin → intermediär-niedriges Risiko → Normalstation. Einverstanden oder Monitorstation?"
+      - "Gruppe 'Bildgebung': CTPA ODER Kompressionssonographie mit proximaler TVT (ESC 2019 akzeptiert Letzteres als Bestätigung). Didaktisch gewollt?"
+      - "TTE nur 'acceptable', da RV/LV-Quotient im CT bereits beurteilt."
+
+patient:
+  displayName: "Frau Sabine H."
+  age: 34
+  sex: w
+  chiefComplaint: "Ich kriege so schlecht Luft, und rechts in der Brust sticht es beim Einatmen."
+  intro: "Notaufnahme, 8:40 Uhr. Eine junge Frau sitzt vornübergebeugt und atmet schnell. Sie spricht in kurzen Sätzen. Die Pflege meint: 'Wahrscheinlich Panikattacke, die ist total aufgeregt.'"
+  vitals: {hr: 112, bpSys: 128, bpDia: 80, spo2: 89, rr: 24, temp: 37.6}
+
+rules:
+  maxHypotheses: 3
+
+anamnesis:
+  a_beginn: {answer: "Heute Morgen beim Aufstehen, ganz plötzlich.", relevance: key, explanation: "Plötzlicher Beginn von Dyspnoe und Thoraxschmerz: klassisch für LE."}
+  a_dyspnoe: {answer: "Ja, schon auf dem Weg zur Toilette musste ich stehen bleiben.", relevance: key}
+  a_charakter: {answer: "Stechend.", relevance: helpful}
+  a_lokalisation: {answer: "Rechts, seitlich am Brustkorb.", relevance: helpful}
+  a_atemabh: {answer: "Ja, beim tiefen Einatmen sticht es richtig.", relevance: key, explanation: "Pleuritischer Schmerz bei peripherer LE (Lungeninfarkt), DD Pleuritis, Pneumonie, Pneumothorax."}
+  a_husten: {answer: "Ein bisschen, trocken.", relevance: neutral}
+  a_haemoptyse: {answer: "Nein.", relevance: helpful}
+  a_palpitationen: {answer: "Ja, mein Herz rast.", relevance: helpful}
+  a_synkope: {answer: "Nein, umgekippt bin ich nicht.", relevance: key, explanation: "Synkope wäre ein Zeichen einer hämodynamisch relevanten LE."}
+  a_beinschmerz: {answer: "Seit zwei, drei Tagen tut mir die linke Wade weh. Ich dachte, ich hätte mich beim Wandern im Urlaub überanstrengt.", relevance: key}
+  a_beinschwellung: {answer: "Ich glaube, die linke ist etwas dicker.", relevance: key}
+  a_immobilisation: {answer: "Ich bin vor fünf Tagen aus Thailand zurückgeflogen. Zwölf Stunden, ich saß am Fenster und bin kaum aufgestanden.", relevance: key}
+  a_reise: {answer: "Ja, zwei Wochen Thailand.", relevance: helpful}
+  a_hormone: {answer: "Ja, seit Jahren die Pille.", relevance: key, explanation: "Östrogenhaltige Kontrazeption erhöht das VTE-Risiko, zusammen mit Rauchen und Langstreckenflug."}
+  a_rauchen: {answer: "Ja, so zehn am Tag.", relevance: helpful}
+  a_thrombose_vor: {answer: "Nein.", relevance: helpful}
+  a_fam_thrombose: {answer: "Meine Mutter hatte mal eine Thrombose, nach einer Knie-OP.", relevance: helpful}
+  a_tumor_vor: {answer: "Nein.", relevance: helpful}
+  a_operationen: {answer: "Nein.", relevance: helpful}
+  a_fieber: {answer: "Nein, nur heute vielleicht etwas warm.", relevance: helpful, explanation: "Subfebrile Temperaturen kommen bei LE vor und sind kein Beweis für eine Pneumonie."}
+  a_halsschmerz: {answer: "Nein.", relevance: neutral}
+  a_regel: {answer: "Vor gut einer Woche.", relevance: helpful}
+  a_schwanger: {answer: "Nein, eigentlich nicht, ich nehme ja die Pille.", relevance: key}
+  a_medikamente: {answer: "Nur die Pille.", relevance: helpful}
+  a_allergien: {answer: "Kontrastmittel? Hatte ich noch nie. Sonst keine Allergien.", relevance: helpful}
+  a_psyche: {answer: "Ich hatte noch nie Panikattacken, falls Sie das meinen.", relevance: helpful}
+  a_vorerkrankungen: {answer: "Nein.", relevance: helpful}
+  a_beruf: {answer: "Ich bin Grafikdesignerin.", relevance: neutral}
+
+exam:
+  u_az: {finding: "Wache, ängstliche Patientin, sichtbar tachypnoisch, spricht in kurzen Sätzen. Keine Zyanose.", relevance: helpful}
+  u_lunge_auskultation: {finding: "Vesikulär beidseits, keine Rasselgeräusche, kein Pleurareiben, kein Giemen.", relevance: key, explanation: "Unauffälliger Lungenbefund trotz Hypoxämie ist typisch für LE. Spricht gegen Pneumonie, Asthma und Pneumothorax."}
+  u_lunge_perkussion: {finding: "Sonor beidseits.", relevance: helpful}
+  u_herz_auskultation: {finding: "Tachykard, rhythmisch, keine Geräusche.", relevance: helpful}
+  u_halsvenen: {finding: "Nicht gestaut.", relevance: helpful, explanation: "Gestaute Halsvenen wären ein Hinweis auf Rechtsherzbelastung."}
+  u_beine_inspektion: {finding: "Linker Unterschenkel 3 cm umfangsvermehrt gegenüber rechts, leicht überwärmt, keine Rötung.", relevance: key}
+  u_wade_druck: {finding: "Druckschmerz der linken Wade.", relevance: key}
+  u_oedeme: {finding: "Diskretes Ödem am linken Unterschenkel, rechts keines.", relevance: helpful}
+  u_thorax_druck: {finding: "Kein Druckschmerz.", relevance: helpful}
+
+diagnostics:
+  d_ekg: {level: indicated, result: "Sinustachykardie 112/min, Steiltyp, T-Negativierungen in V1–V3. Keine ST-Hebungen.", explanation: "Sinustachykardie ist der häufigste EKG-Befund bei LE. Das 'klassische' S1Q3-Muster ist selten. Das EKG dient v. a. zur Abgrenzung eines ACS."}
+  d_bga: {level: indicated, result: "pH 7,47, pO₂ 58 mmHg, pCO₂ 30 mmHg, HCO₃⁻ 23 mmol/l, Laktat 1,3 mmol/l.", explanation: "Hypoxämie mit Hypokapnie. Eine reine Hyperventilation (Panik) hätte einen normalen bis hohen pO₂."}
+  d_beta_hcg:
+    level: essential
+    deadlineMin: 60
+    result: "Negativ."
+    explanation: "Vor CT mit Kontrastmittel und vor Antikoagulation bei jeder Frau im gebärfähigen Alter. In der Schwangerschaft ändert sich der gesamte Diagnostik- und Therapiepfad."
+  d_ddimer:
+    level: unnecessary
+    result: "D-Dimer 2,1 mg/l FEU (deutlich erhöht)."
+    explanation: "Bei hoher klinischer Wahrscheinlichkeit kein D-Dimer: Ein negativer Wert schließt die LE dann nicht sicher aus, ein positiver ändert nichts. Direkt Bildgebung. (Gegenstück: In Fall 01 war D-Dimer unnötig, weil die Wahrscheinlichkeit niedrig war, hier weil sie hoch ist.)"
+    source: esc_le
+  d_ctpa:
+    level: indicated
+    requires: [d_beta_hcg]
+    result: "Embolie in der rechten Unterlappenarterie und den Segmentarterien rechts basal. RV/LV-Quotient 0,8, keine Rechtsherzbelastung. Keilförmige subpleurale Verdichtung rechts basal, vereinbar mit Lungeninfarkt."
+    explanation: "Bildgebung der Wahl bei hoher klinischer Wahrscheinlichkeit. Beurteilt zugleich die RV-Belastung."
+    source: esc_le
+  d_kus_beine:
+    level: indicated
+    result: "V. poplitea und V. femoralis links nicht komprimierbar, echoarmes Thrombusmaterial: tiefe Beinvenenthrombose links."
+    explanation: "Bei klinischem LE-Verdacht und Nachweis einer proximalen TVT darf die Diagnose VTE akzeptiert werden, ohne Strahlung."
+    source: esc_le
+  d_trop_0h: {level: indicated, result: "hs-cTnT 9 ng/l (normal).", explanation: "Teil der Risikostratifizierung bei sPESI ≥ 1."}
+  d_blutbild: {level: indicated, result: "Leukozyten 9,9 /nl, Hb 13,4 g/dl, Thrombozyten 228 /nl.", explanation: "Ausgangswert vor Antikoagulation."}
+  d_kreatinin: {level: indicated, result: "Kreatinin 0,7 mg/dl, eGFR > 90 ml/min.", explanation: "Vor Kontrastmittel und zur Dosierung der Antikoagulanzien."}
+  d_gerinnung: {level: indicated, result: "Quick 100 %, INR 1,0, aPTT 29 s.", explanation: "Ausgangswert vor Antikoagulation."}
+  d_bnp: {level: acceptable, result: "NT-proBNP 160 pg/ml (normal).", explanation: "Ergänzend zur Risikostratifizierung möglich."}
+  d_tte: {level: acceptable, result: "RV nicht dilatiert, TAPSE 22 mm, keine Rechtsherzbelastung, LVEF normal, kein Perikarderguss.", explanation: "Die RV-Funktion muss bei sPESI ≥ 1 beurteilt werden, das ist hier aber schon über die CT (RV/LV-Quotient) geschehen."}
+  d_rx_thorax: {level: acceptable, result: "Diskrete keilförmige Verdichtung rechts basal, sonst unauffällig, kein Pneumothorax.", explanation: "Hilft bei der DD (Pneumothorax, Pneumonie), kann eine LE aber weder beweisen noch ausschließen."}
+  d_crp: {level: acceptable, result: "CRP 18 mg/l.", explanation: "Leichte Erhöhung bei Lungeninfarkt möglich, nicht wegweisend."}
+  d_elektrolyte: {level: acceptable, result: "Na 139 mmol/l, K 3,9 mmol/l."}
+  d_trop_1h: {level: unnecessary, explanation: "Hier geht es um Risikostratifizierung, nicht um einen Infarkt-Algorithmus."}
+  d_ct_aorta: {level: unnecessary, explanation: "Kein Anhalt für ein Aortensyndrom."}
+  d_pct: {level: unnecessary, explanation: "Kein Infektfokus, ändert nichts."}
+  d_blutkultur: {level: unnecessary, explanation: "Keine Sepsis."}
+
+diagnosticGroups:
+  - id: g_bildgebung_le
+    label: "Bildgebende Sicherung der Lungenembolie"
+    anyOf: [d_ctpa, d_kus_beine]
+    explanation: "Bei hoher klinischer Wahrscheinlichkeit muss die Diagnose bildgebend gesichert werden: CT-Pulmonalisangiographie oder, bei TVT-Symptomen, Nachweis einer proximalen TVT in der Kompressionssonographie."
+    source: esc_le
+
+solution:
+  diagnosis: dx_lungenembolie
+  acceptedDiagnoses: {dx_tvt: 0.4}
+  differentials:
+    - {id: dx_panik, mustConsider: false, ruledOutBy: [d_bga, a_psyche], note: "Die gefährlichste Fehldiagnose in diesem Fall."}
+    - {id: dx_pneumothorax, mustConsider: true, ruledOutBy: [u_lunge_auskultation, u_lunge_perkussion, d_rx_thorax, d_ctpa]}
+    - {id: dx_acs, mustConsider: true, ruledOutBy: [d_ekg, d_trop_0h]}
+    - {id: dx_pneumonie, mustConsider: false, ruledOutBy: [u_lunge_auskultation, a_fieber, d_rx_thorax, d_ctpa]}
+    - {id: dx_pleuritis, mustConsider: false, ruledOutBy: [u_lunge_auskultation, d_ctpa]}
+  therapy:
+    t_heparin: {level: indicated, explanation: "NMH oder Fondaparinux, bei hoher klinischer Wahrscheinlichkeit bereits vor dem Bildgebungsergebnis beginnen.", source: esc_le}
+    t_doak: {level: indicated, explanation: "DOAK (z. B. Apixaban, Rivaroxaban) sind bei nicht-hochriskanter LE den Vitamin-K-Antagonisten vorzuziehen.", source: esc_le}
+    t_sauerstoff: {level: indicated, explanation: "SpO₂ 89 %: Sauerstoff bei SpO₂ < 90 %.", source: esc_le}
+    t_oestrogen_stopp: {level: indicated, explanation: "Östrogenhaltige Pille als Risikofaktor absetzen. Unter Antikoagulation sichere, östrogenfreie Verhütung besprechen (DOAK und Vitamin-K-Antagonisten sind in der Schwangerschaft kontraindiziert)."}
+    t_rauchstopp: {level: indicated, explanation: "Zusätzlicher Risikofaktor."}
+    t_paracetamol: {level: acceptable, explanation: "Analgesie des pleuritischen Schmerzes."}
+    t_metamizol: {level: acceptable, explanation: "Analgesie des pleuritischen Schmerzes."}
+    t_nsar: {level: unnecessary, explanation: "Unter Antikoagulation erhöhtes Blutungsrisiko."}
+    t_ass: {level: unnecessary, explanation: "Plättchenhemmer sind keine Therapie der venösen Thromboembolie."}
+    t_benzodiazepin: {level: unnecessary, explanation: "Die 'Aufregung' ist Folge der Hypoxämie, nicht der Psyche."}
+    t_lyse: {level: harmful, explanation: "Systemische Lyse nur bei Hochrisiko-LE (hämodynamisch instabil) bzw. als Rescue bei Verschlechterung. Bei intermediär-niedrigem Risiko überwiegt das Blutungsrisiko.", source: esc_le}
+    t_disp_station: {level: essential, explanation: "sPESI ≥ 1: stationäre Aufnahme. Bei normaler RV-Funktion und normalem Troponin (intermediär-niedriges Risiko) genügt die Normalstation.", source: esc_le}
+    t_disp_monitor: {level: acceptable, explanation: "Vertretbar, bei intermediär-niedrigem Risiko aber nicht zwingend."}
+    t_disp_its: {level: unnecessary, explanation: "Hämodynamisch stabil."}
+    t_disp_heim: {level: harmful, explanation: "Eine ambulante Behandlung kommt nur bei niedrigem Risiko (sPESI 0) infrage, nicht bei hypoxämischer Patientin."}
+  therapyGroups:
+    - id: g_antikoagulation
+      label: "Antikoagulation"
+      anyOf: [t_heparin, t_doak]
+      explanation: "Jede gesicherte (und jede hochwahrscheinliche) LE wird antikoaguliert. Ohne Antikoagulation droht eine Rezidiv-Embolie."
+      source: esc_le
+  referencePath: [a_beginn, a_dyspnoe, a_atemabh, a_synkope, a_beinschmerz, a_immobilisation, a_hormone, a_thrombose_vor, a_tumor_vor, a_schwanger, a_allergien, u_az, u_lunge_auskultation, u_herz_auskultation, u_beine_inspektion, u_wade_druck, d_ekg, d_bga, d_beta_hcg, d_blutbild, d_kreatinin, d_gerinnung, d_trop_0h, d_ctpa]
+  debrief: |
+    **Diagnose: Akute Lungenembolie (intermediär-niedriges Risiko) bei TVT links.**
+
+    **Was den Fall entscheidet:** Plötzliche Dyspnoe mit pleuritischem Schmerz, Tachykardie, Hypoxämie bei **unauffälligem Lungenbefund**, dazu einseitige Wadenschwellung, Langstreckenflug, östrogenhaltige Pille und Rauchen. Der Wells-Score ist hoch, also **direkt Bildgebung, kein D-Dimer**.
+
+    **Risikostratifizierung:** sPESI 2 (HF ≥ 110, SpO₂ < 90 %), also nicht niedrig. RV-Funktion und Troponin sind normal: intermediär-niedriges Risiko → stationäre Antikoagulation, **keine Lyse**.
+
+    **Typische Fallen:**
+    - Die „Panikattacke“ der Pflege übernehmen: Die BGA mit Hypoxämie widerlegt sie.
+    - D-Dimer bei hoher Wahrscheinlichkeit: wertlos.
+    - β-hCG vor CT und Antikoagulation vergessen.
+    - Lyse „weil LE“: Nur bei Hochrisiko-LE.
+
+    **Vergleich mit Fall 01:** Dieselbe CT ist dort unnötig und hier indiziert. Die Indikation hängt an der Vortestwahrscheinlichkeit, nicht an der Untersuchung.

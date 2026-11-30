@@ -1,0 +1,56 @@
+# Globaler Untersuchungs-Katalog. Auswahl: Region → Maßnahme. durationMin zählt auf die Spieluhr.
+
+# --- Allgemein ---
+- {id: u_az, region: allgemein, text: "Allgemein- und Ernährungszustand beurteilen", durationMin: 1, defaultFinding: "Guter Allgemein- und normaler Ernährungszustand."}
+- {id: u_bewusstsein, region: allgemein, text: "Bewusstsein und Orientierung prüfen", durationMin: 1, defaultFinding: "Wach, zu allen Qualitäten orientiert."}
+- {id: u_haut, region: allgemein, text: "Haut inspizieren (Farbe, Schweiß, Ausschlag)", durationMin: 1, defaultFinding: "Rosig, warm, trocken, kein Exanthem."}
+
+# --- Kopf/Hals ---
+- {id: u_rachen, region: kopf_hals, text: "Mundhöhle und Rachen inspizieren", durationMin: 1, defaultFinding: "Feuchte Schleimhäute, Rachen reizlos."}
+- {id: u_lymphknoten, region: kopf_hals, text: "Lymphknoten tasten", durationMin: 2, defaultFinding: "Keine vergrößerten Lymphknoten tastbar."}
+- {id: u_halsvenen, region: kopf_hals, text: "Halsvenen beurteilen", durationMin: 1, defaultFinding: "Halsvenen nicht gestaut."}
+- {id: u_schilddruese, region: kopf_hals, text: "Schilddrüse tasten", durationMin: 1, defaultFinding: "Schilddrüse nicht vergrößert, schluckverschieblich."}
+
+# --- Thorax/Lunge ---
+- {id: u_thorax_inspektion, region: thorax_lunge, text: "Thorax inspizieren (Form, Atemexkursion)", durationMin: 1, defaultFinding: "Seitengleiche Atemexkursion, unauffällige Thoraxform."}
+- {id: u_lunge_perkussion, region: thorax_lunge, text: "Lunge perkutieren", durationMin: 2, defaultFinding: "Sonorer Klopfschall beidseits, Lungengrenzen atemverschieblich."}
+- {id: u_lunge_auskultation, region: thorax_lunge, text: "Lunge auskultieren", durationMin: 2, defaultFinding: "Vesikuläres Atemgeräusch beidseits, keine Nebengeräusche."}
+- {id: u_thorax_druck, region: thorax_lunge, text: "Thoraxwand abtasten (Druckschmerz)", durationMin: 1, defaultFinding: "Kein Druckschmerz an der Thoraxwand."}
+
+# --- Herz/Kreislauf ---
+- {id: u_herz_auskultation, region: herz_kreislauf, text: "Herz auskultieren", durationMin: 2, defaultFinding: "Herztöne rein, rhythmisch, keine Geräusche."}
+- {id: u_pulse, region: herz_kreislauf, text: "Periphere Pulse tasten", durationMin: 2, defaultFinding: "Alle peripheren Pulse gut und seitengleich tastbar."}
+- {id: u_rr_seitenvergleich, region: herz_kreislauf, text: "Blutdruck an beiden Armen messen", durationMin: 2, defaultFinding: "Keine relevante Seitendifferenz."}
+
+# --- Abdomen ---
+- {id: u_abd_inspektion, region: abdomen, text: "Abdomen inspizieren", durationMin: 1, defaultFinding: "Abdomen flach, keine Narben, keine Vorwölbungen."}
+- {id: u_abd_auskultation, region: abdomen, text: "Darmgeräusche auskultieren", durationMin: 1, defaultFinding: "Regelrechte Darmgeräusche in allen Quadranten."}
+- {id: u_abd_perkussion, region: abdomen, text: "Abdomen perkutieren", durationMin: 1, defaultFinding: "Tympanitischer Klopfschall, kein Klopfschmerz."}
+- {id: u_abd_palpation, region: abdomen, text: "Abdomen palpieren (oberflächlich und tief)", durationMin: 2, defaultFinding: "Weich, kein Druckschmerz, keine Resistenzen, Leber und Milz nicht vergrößert."}
+- {id: u_peritonismus, region: abdomen, text: "Auf Peritonismus prüfen (Erschütterungs-, Klopf-, Loslassschmerz)", durationMin: 1, defaultFinding: "Kein Hinweis auf Peritonismus."}
+- {id: u_appendix_zeichen, region: abdomen, text: "Appendizitis-Zeichen prüfen (McBurney, Lanz, Blumberg, Rovsing, Psoas)", durationMin: 2, defaultFinding: "Appendizitis-Zeichen negativ."}
+- {id: u_murphy, region: abdomen, text: "Murphy-Zeichen prüfen", durationMin: 1, defaultFinding: "Murphy-Zeichen negativ."}
+- {id: u_nierenlager, region: abdomen, text: "Nierenlager abklopfen", durationMin: 1, defaultFinding: "Kein Nierenlagerklopfschmerz beidseits."}
+- {id: u_rektal, region: abdomen, text: "Digital-rektal untersuchen", durationMin: 3, defaultFinding: "Sphinktertonus normal, Ampulle leer, kein Blut am Fingerling, keine Resistenz."}
+
+# --- Rücken ---
+- {id: u_ws_inspektion, region: ruecken, text: "Wirbelsäule inspizieren", durationMin: 1, defaultFinding: "Gerade Wirbelsäule, keine Fehlstellung."}
+- {id: u_ws_klopf, region: ruecken, text: "Wirbelsäule auf Klopf- und Druckschmerz prüfen", durationMin: 1, defaultFinding: "Kein Klopf- oder Druckschmerz über den Dornfortsätzen."}
+- {id: u_ws_beweglichkeit, region: ruecken, text: "Beweglichkeit der Wirbelsäule prüfen (Finger-Boden-Abstand, Schober)", durationMin: 2, defaultFinding: "Frei beweglich, Finger-Boden-Abstand 0 cm."}
+- {id: u_paravertebral, region: ruecken, text: "Paravertebrale Muskulatur tasten", durationMin: 1, defaultFinding: "Kein Hartspann, kein Druckschmerz."}
+- {id: u_lasegue, region: ruecken, text: "Lasègue-Zeichen prüfen", durationMin: 1, defaultFinding: "Lasègue beidseits negativ."}
+
+# --- Extremitäten ---
+- {id: u_beine_inspektion, region: extremitaeten, text: "Beine inspizieren und Umfang vergleichen", durationMin: 2, defaultFinding: "Keine Schwellung, Umfang seitengleich, keine Rötung."}
+- {id: u_wade_druck, region: extremitaeten, text: "Waden auf Druckschmerz prüfen", durationMin: 1, defaultFinding: "Kein Wadendruckschmerz."}
+- {id: u_oedeme, region: extremitaeten, text: "Auf Ödeme prüfen", durationMin: 1, defaultFinding: "Keine Ödeme."}
+
+# --- Neurologie ---
+- {id: u_neuro_kurz, region: neuro, text: "Orientierenden neurologischen Status erheben", durationMin: 3, defaultFinding: "Hirnnerven intakt, keine Paresen, keine Sensibilitätsstörungen, Koordination regelrecht."}
+- {id: u_kraft_beine, region: neuro, text: "Kraft der Beine prüfen (Kennmuskeln L3–S1)", durationMin: 2, defaultFinding: "Kraft in allen Kennmuskeln seitengleich normal."}
+- {id: u_reflexe_beine, region: neuro, text: "Reflexe der Beine prüfen (PSR, ASR)", durationMin: 1, defaultFinding: "PSR und ASR seitengleich mittellebhaft."}
+- {id: u_sensibilitaet_beine, region: neuro, text: "Sensibilität der Beine prüfen (Dermatome)", durationMin: 2, defaultFinding: "Sensibilität in allen Dermatomen intakt."}
+- {id: u_reithose_sens, region: neuro, text: "Sensibilität perianal (Reithosenareal) prüfen", durationMin: 1, defaultFinding: "Sensibilität perianal intakt."}
+
+# --- Urogenital ---
+- {id: u_gyn, region: urogenital, text: "Gynäkologische Untersuchung (bzw. gynäkologisches Konsil)", durationMin: 10, defaultFinding: "Unauffälliger gynäkologischer Befund.", appliesTo: {sex: w}}

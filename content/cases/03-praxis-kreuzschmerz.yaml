@@ -1,0 +1,140 @@
+# ENTWURF – medizinisch NICHT geprüft. Nicht veröffentlichen, bevor status: reviewed.
+id: 03-praxis-kreuzschmerz
+schemaVersion: 1
+status: draft
+
+meta:
+  title: "Hexenschuss im Lager"
+  setting: praxis
+  difficulty: 1
+  learningGoals:
+    - "Red Flags (Fraktur, Infektion, Tumor, Cauda equina, Radikulopathie) systematisch abfragen"
+    - "Ohne Red Flags keine Bildgebung, keine Laboruntersuchung"
+    - "Aktivierende Beratung statt Bettruhe, psychosoziale Risikofaktoren (Yellow Flags) erkennen"
+    - "Medikamentöse Therapie zurückhaltend und leitliniengerecht"
+  tags: [allgemeinmedizin, praxis, orthopaedie]
+  sources:
+    - {id: nvl_ks, label: "Nationale VersorgungsLeitlinie Nicht-spezifischer Kreuzschmerz", version: "2. Auflage 2017 (laut AWMF abgelaufen, in Überarbeitung – vor Freigabe aktuelle Fassung prüfen)", url: "https://register.awmf.org/de/leitlinien/detail/nvl-007"}
+  review:
+    reviewer: null
+    date: null
+    openQuestions:
+      - "NVL 2017 ist abgelaufen/in Überarbeitung: Empfehlungen zu Paracetamol (sollte nicht), Muskelrelaxanzien, Massage, Bewegungstherapie im Akutstadium gegen die aktuelle Fassung prüfen."
+      - "Bettruhe als 'harmful' (Note wird auf 50 % gedeckelt) – zu streng? Alternative: 'unnecessary'."
+      - "Physiotherapie im Akutstadium als 'unnecessary' – einverstanden?"
+      - "AU für einen Lageristen mit schwerer Hebearbeit: 'acceptable' korrekt?"
+
+patient:
+  displayName: "Herr Murat Y."
+  age: 38
+  sex: m
+  chiefComplaint: "Seit vorgestern habe ich Rückenschmerzen, ganz unten. Ich kann mich kaum bücken."
+  intro: "Hausarztpraxis, Montagmorgen. Ein kräftiger Mann kommt etwas steif ins Sprechzimmer und setzt sich vorsichtig hin. Im Wartezimmer warten noch zwölf Patienten."
+  vitals: {hr: 74, bpSys: 128, bpDia: 82, spo2: 98, rr: 14, temp: 36.6}
+
+rules:
+  timeBudgetMin: 25
+  maxHypotheses: 3
+
+anamnesis:
+  a_beginn: {answer: "Vorgestern, Samstag, beim Anheben einer schweren Kiste im Lager. Da hat es plötzlich im Kreuz gezogen.", relevance: key}
+  a_ausloeser: {answer: "Nur das Heben. Kein Sturz, kein Unfall.", relevance: key, explanation: "Kein relevantes Trauma: Red Flag Fraktur verneint."}
+  a_lokalisation: {answer: "Unten im Kreuz, eher links.", relevance: helpful}
+  a_ausstrahlung: {answer: "Nein, bleibt im Rücken. Ins Bein zieht nichts.", relevance: key, explanation: "Keine Ausstrahlung unterhalb des Knies: kein Hinweis auf Radikulopathie."}
+  a_charakter: {answer: "Ziehend, wie verspannt.", relevance: helpful}
+  a_intensitaet: {answer: "Bei Bewegung eine 6, in Ruhe so eine 3.", relevance: neutral}
+  a_bewegungsabh: {answer: "Beim Bücken und Aufstehen schlimmer. Ruhig sitzen geht.", relevance: helpful, explanation: "Mechanischer, belastungsabhängiger Schmerz: typisch für nicht-spezifischen Kreuzschmerz."}
+  a_selbstbehandlung: {answer: "Gestern eine Ibuprofen, das hat geholfen. Und ich liege seit Samstag fast nur im Bett, damit es sich nicht verschlimmert.", relevance: key, explanation: "Schonverhalten aus Angst vor Schaden: ein Ansatzpunkt für die Beratung."}
+  a_frueher: {answer: "Vor zwei Jahren schon mal ähnlich. Nach einer Woche war es weg.", relevance: helpful}
+  a_fieber: {answer: "Nein.", relevance: key, explanation: "Red Flag Infektion verneint."}
+  a_gewicht: {answer: "Nein, eher im Gegenteil.", relevance: key, explanation: "Red Flag Tumor verneint."}
+  a_nachtschweiss: {answer: "Nein.", relevance: helpful}
+  a_tumor_vor: {answer: "Nein.", relevance: key}
+  a_schlaf: {answer: "Nachts geht es, wenn ich still liege. Morgens bin ich ein paar Minuten steif, dann wird es besser.", relevance: helpful, explanation: "Keine lange Morgensteifigkeit (> 30 min) und kein Nachtschmerz in der zweiten Nachthälfte: kein Hinweis auf entzündlichen Rückenschmerz."}
+  a_taubheit: {answer: "Nein.", relevance: key}
+  a_laehmung: {answer: "Nein, die Beine sind ganz normal.", relevance: key}
+  a_blase_mastdarm: {answer: "Ja, alles ganz normal.", relevance: key, explanation: "Blasen- oder Mastdarmstörungen wären ein Notfall (Cauda-equina-Syndrom)."}
+  a_reithose: {answer: "Nein.", relevance: key}
+  a_drogen: {answer: "Nein, nie.", relevance: helpful, explanation: "i.v.-Drogengebrauch wäre ein Risikofaktor für Spondylodiszitis."}
+  a_medikamente: {answer: "Keine. Kortison oder so habe ich nie genommen.", relevance: helpful, explanation: "Langzeit-Glukokortikoide wären ein Risikofaktor für osteoporotische Frakturen."}
+  a_vorerkrankungen: {answer: "Nein.", relevance: helpful}
+  a_allergien: {answer: "Nein.", relevance: helpful, explanation: "Relevant vor NSAR-Gabe (inkl. Analgetika-Asthma)."}
+  a_beruf: {answer: "Lagerist, ich hebe den ganzen Tag. Ehrlich gesagt habe ich Angst, dass da was kaputt ist, und dass ich lange ausfalle. Mein Chef ist eh schon genervt.", relevance: key, explanation: "Yellow Flags: Katastrophisieren, Angst-Vermeidung, berufliche Belastung. Das sind die wichtigsten Prädiktoren für eine Chronifizierung."}
+  a_psyche: {answer: "Zuhause alles okay. Aber der Job stresst gerade.", relevance: helpful}
+  a_sport: {answer: "Am Wochenende Fußball, sonst nicht viel.", relevance: neutral}
+  a_wasserlassen: {answer: "Nein.", relevance: helpful}
+
+exam:
+  u_ws_inspektion: {finding: "Leichte Schonhaltung, keine Fehlstellung.", relevance: helpful}
+  u_ws_klopf: {finding: "Kein Klopf- oder Druckschmerz über den Dornfortsätzen.", relevance: key, explanation: "Ein umschriebener Klopfschmerz wäre ein Hinweis auf Fraktur, Infektion oder Metastase."}
+  u_paravertebral: {finding: "Muskulärer Hartspann und Druckschmerz paravertebral lumbal links.", relevance: helpful}
+  u_ws_beweglichkeit: {finding: "Finger-Boden-Abstand 30 cm, schmerzbedingt eingeschränkt.", relevance: helpful}
+  u_lasegue: {finding: "Beidseits negativ, bei 70° Ziehen im Rücken, keine Ausstrahlung ins Bein.", relevance: key, explanation: "Ein 'Pseudo-Lasègue' (Rückenschmerz) ist kein positiver Lasègue: positiv wäre einschießender Schmerz ins Bein unter 60°."}
+  u_kraft_beine: {finding: "Großzehenheber, Fußheber und -senker, Quadrizeps seitengleich kräftig.", relevance: key}
+  u_reflexe_beine: {finding: "PSR und ASR seitengleich mittellebhaft.", relevance: key}
+  u_sensibilitaet_beine: {finding: "Intakt in allen Dermatomen.", relevance: key}
+  u_reithose_sens: {finding: "Intakt.", relevance: helpful}
+  u_nierenlager: {finding: "Kein Klopfschmerz.", relevance: helpful}
+
+diagnostics:
+  d_rx_lws:
+    level: unnecessary
+    result: "Regelrechte Stellung, diskrete Osteochondrose L5/S1, keine Fraktur."
+    explanation: "Bei akutem nicht-spezifischem Kreuzschmerz ohne Red Flags soll keine Bildgebung erfolgen. Zufallsbefunde wie die Osteochondrose sind bei Beschwerdefreien häufig, verunsichern aber und fördern Chronifizierung."
+    source: nvl_ks
+  d_mrt_lws:
+    level: unnecessary
+    result: "Flache Bandscheibenprotrusion L4/5 ohne Nervenwurzelkontakt."
+    explanation: "Ohne Red Flags und ohne radikuläre Symptome keine Indikation. Protrusionen finden sich bei vielen Beschwerdefreien und erklären den Schmerz nicht."
+    source: nvl_ks
+  d_ct_abdomen: {level: unnecessary, explanation: "Kein Anhalt für eine abdominelle Ursache."}
+  d_blutbild: {level: unnecessary, explanation: "Ohne Hinweis auf Infektion oder Tumor keine Laboruntersuchung.", source: nvl_ks}
+  d_crp: {level: unnecessary, explanation: "Ohne Hinweis auf Infektion oder entzündliche Ursache nicht nötig.", source: nvl_ks}
+  d_urinstix: {level: unnecessary, explanation: "Keine Miktionsbeschwerden, kein Flankenschmerz."}
+
+diagnosticGroups: []
+
+solution:
+  diagnosis: dx_kreuzschmerz_unspez
+  acceptedDiagnoses: {}
+  differentials:
+    - {id: dx_cauda_equina, mustConsider: true, ruledOutBy: [a_blase_mastdarm, a_reithose, u_reithose_sens]}
+    - {id: dx_wk_fraktur, mustConsider: true, ruledOutBy: [a_ausloeser, u_ws_klopf, a_medikamente]}
+    - {id: dx_spondylodiszitis, mustConsider: true, ruledOutBy: [a_fieber, a_drogen, u_ws_klopf]}
+    - {id: dx_ws_metastase, mustConsider: true, ruledOutBy: [a_tumor_vor, a_gewicht, a_nachtschweiss]}
+    - {id: dx_radikulopathie, mustConsider: false, ruledOutBy: [a_ausstrahlung, u_lasegue, u_kraft_beine, u_reflexe_beine, u_sensibilitaet_beine]}
+    - {id: dx_axiale_spa, mustConsider: false, ruledOutBy: [a_schlaf]}
+    - {id: dx_pyelonephritis, mustConsider: false, ruledOutBy: [u_nierenlager, a_fieber, a_wasserlassen]}
+  therapy:
+    t_aktiv_bleiben: {level: essential, explanation: "Kern der Behandlung: Aufklärung über die gute Prognose, Ermutigung zur Weiterführung der Alltagsaktivität. Die Angst des Patienten ('etwas kaputt') direkt ansprechen.", source: nvl_ks}
+    t_nsar: {level: indicated, explanation: "NSAR in der niedrigsten wirksamen Dosis und so kurz wie möglich (z. B. Ibuprofen bis 1200 mg/d), Kontraindikationen beachten.", source: nvl_ks}
+    t_safety_net: {level: indicated, explanation: "Red Flags erklären (Lähmung, Taubheit im Reithosenareal, Blasen-/Mastdarmstörung, Fieber) und Wiedervorstellung, falls keine Besserung. Bei Persistenz Reevaluation inkl. psychosozialer Faktoren."}
+    t_waerme: {level: acceptable, explanation: "Wärmetherapie kann in Kombination mit Aktivierung angewendet werden.", source: nvl_ks}
+    t_au: {level: acceptable, explanation: "Bei schwerer Hebetätigkeit kurzfristig vertretbar; Ziel ist eine rasche Rückkehr an den Arbeitsplatz."}
+    t_metamizol: {level: acceptable, explanation: "Nur als Alternative bei Kontraindikationen gegen NSAR."}
+    t_paracetamol: {level: unnecessary, explanation: "Laut NVL (2017) sollte Paracetamol bei nicht-spezifischem Kreuzschmerz nicht eingesetzt werden: kein Wirksamkeitsnachweis.", source: nvl_ks}
+    t_muskelrelaxans: {level: unnecessary, explanation: "Geringer Nutzen bei relevanten Nebenwirkungen (Sedierung, Abhängigkeitspotenzial, Leberschäden).", source: nvl_ks}
+    t_opioid: {level: unnecessary, explanation: "Nicht bei akutem Kreuzschmerz, wenn NSAR wirken und vertragen werden."}
+    t_kortison: {level: unnecessary, explanation: "Systemische Glukokortikoide haben bei nicht-spezifischem Kreuzschmerz keinen Nutzen."}
+    t_physio: {level: unnecessary, explanation: "Im Akutstadium keine Verordnung nötig. Eigenaktivität reicht. Bei Persistenz (subakut/chronisch) ist Bewegungstherapie zentral.", source: nvl_ks}
+    t_massage: {level: unnecessary, explanation: "Bei akutem Kreuzschmerz ohne Nutzennachweis.", source: nvl_ks}
+    t_bettruhe: {level: harmful, explanation: "Bettruhe verzögert die Genesung und fördert die Chronifizierung. Der Patient liegt bereits, also aktiv gegensteuern.", source: nvl_ks}
+    t_ws_op: {level: harmful, explanation: "Keine Indikation; unnötige Verunsicherung und potenzielle Überversorgung."}
+    t_disp_heim: {level: essential, explanation: "Ambulante hausärztliche Behandlung."}
+    t_disp_facharzt: {level: unnecessary, explanation: "Ohne Red Flags kein Orthopäde und kein Neurochirurg nötig."}
+    t_disp_station: {level: unnecessary, explanation: "Keine stationäre Indikation."}
+  therapyGroups: []
+  referencePath: [a_beginn, a_ausloeser, a_ausstrahlung, a_bewegungsabh, a_selbstbehandlung, a_fieber, a_gewicht, a_tumor_vor, a_blase_mastdarm, a_reithose, a_laehmung, a_beruf, u_ws_inspektion, u_ws_klopf, u_lasegue, u_kraft_beine, u_reflexe_beine, u_sensibilitaet_beine]
+  debrief: |
+    **Diagnose: Akuter nicht-spezifischer Kreuzschmerz.**
+
+    **Was den Fall entscheidet:** Mechanischer Schmerz nach Heben, keine Ausstrahlung, unauffällige Neurologie, **alle Red Flags verneint**: Fraktur (kein Trauma, kein Klopfschmerz), Infektion (kein Fieber, keine Drogen), Tumor (keine B-Symptome, keine Tumoranamnese), Cauda equina (Blase/Mastdarm und Reithose unauffällig). Die Diagnose ist damit **klinisch** gestellt.
+
+    **Was wirklich zählt:** Die Yellow Flags. Angst vor Schaden, Schonverhalten (Bettruhe) und Jobstress sind die stärksten Prädiktoren für eine Chronifizierung. Die wichtigste Therapie ist ein gutes Gespräch.
+
+    **Typische Fallen:**
+    - Röntgen oder MRT „zur Beruhigung“: Zufallsbefunde verunsichern und erhöhen das Chronifizierungsrisiko.
+    - Bettruhe, Muskelrelaxans, Spritze: alles ohne Nutzen.
+    - Pseudo-Lasègue (Rückenschmerz bei Hüftbeugung) als „positiv“ werten.
+
+    **Merksatz:** Red Flags fragen, Yellow Flags behandeln, Bilder vermeiden.
