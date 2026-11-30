@@ -27,3 +27,14 @@ describe.each(loadCases())("UI-Smoke $id", (c) => {
     for (const t of ["Bewertung", "Schrotschuss-Index", "Musterweg", "Fallbesprechung", "Fälle sind fiktiv"]) expect(html).toContain(t);
   });
 });
+
+import { shuffled } from "../src/ui/Finish";
+describe("Finish: Mischen", () => {
+  it("ist deterministisch je Seed, behält alle Elemente und ändert die Reihenfolge", () => {
+    const l = Array.from({ length: 20 }, (_, i) => i);
+    expect(shuffled(l, 0.3)).toEqual(shuffled(l, 0.3));
+    expect([...shuffled(l, 0.3)].sort((a, b) => a - b)).toEqual(l);
+    expect(shuffled(l, 0.3)).not.toEqual(l);
+    expect(shuffled(l, 0.3)).not.toEqual(shuffled(l, 0.7));
+  });
+});
