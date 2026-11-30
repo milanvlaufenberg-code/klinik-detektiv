@@ -21,6 +21,7 @@ meta:
     openQuestions:
       - "Troponin-Grenzwerte sind assay-spezifisch (hier Elecsys hs-cTnT: Rule-in 0h ≥ 52 ng/l oder Δ1h ≥ 5 ng/l). Passt das zum lokalen Assay, oder Werte neutral formulieren?"
       - "P2Y12-Vorbehandlung als 'unnecessary' (ESC 2023: kein routinemäßiges Pretreatment bei geplanter früher invasiver Strategie). Einverstanden?"
+      - "NEU (2026-11-30, Leitlinien-Review): Lipidstatus als indicated ergänzt, instabile AP aus den akzeptierten Diagnosen entfernt (Troponin dynamisch), Vater-Alter auf 52 (frühe KHK < 55), Aufklärung/Reha-Beratung ergänzt. Bitte gegenlesen."
       - "Gerinnung als 'indicated' (Hausstandard vor Antikoagulation/Katheter) – oder nur 'acceptable'?"
 
 patient:
@@ -28,7 +29,7 @@ patient:
   age: 61
   sex: m
   chiefComplaint: "Seit gut zwei Stunden habe ich so einen Druck auf der Brust. Meine Frau hat darauf bestanden, dass ich herkomme."
-  intro: "Notaufnahme, 9:10 Uhr. Ein übergewichtiger Mann sitzt aufrecht auf der Trage und presst die Faust auf das Brustbein. Er wirkt blass und angespannt."
+  intro: "Notaufnahme, 9:10 Uhr. Ein adipöser Mann sitzt aufrecht auf der Trage und presst die Faust auf das Brustbein. Er wirkt blass und angespannt."
   vitals: {hr: 92, bpSys: 152, bpDia: 90, spo2: 96, rr: 18, temp: 36.7}
 
 rules:
@@ -54,7 +55,7 @@ anamnesis:
   a_hypertonie: {answer: "Ja, dafür nehme ich Ramipril.", relevance: key}
   a_cholesterin: {answer: "Der Hausarzt meinte, die sind zu hoch, aber Tabletten wollte ich nicht.", relevance: key}
   a_diabetes: {answer: "Nein, nicht dass ich wüsste.", relevance: helpful}
-  a_fam_herz: {answer: "Mein Vater hatte mit 58 einen Herzinfarkt.", relevance: key}
+  a_fam_herz: {answer: "Mein Vater hatte mit 52 einen Herzinfarkt.", relevance: key}
   a_medikamente: {answer: "Ramipril 5 mg morgens. Sonst nichts, auch keine Potenzmittel.", relevance: key, explanation: "Wichtig vor Nitrogabe: PDE-5-Hemmer (z. B. Sildenafil) sind eine Kontraindikation."}
   a_antikoag: {answer: "Nein.", relevance: helpful}
   a_allergien: {answer: "Nein, keine bekannt.", relevance: helpful}
@@ -101,6 +102,7 @@ diagnostics:
   d_kreatinin: {level: indicated, result: "Kreatinin 1,0 mg/dl, eGFR 78 ml/min.", explanation: "Nierenfunktion vor Kontrastmittel (Katheter) und zur Dosierung von Antikoagulanzien."}
   d_gerinnung: {level: indicated, result: "Quick 97 %, INR 1,0, aPTT 30 s."}
   d_blutzucker: {level: indicated, result: "BZ 131 mg/dl.", explanation: "Glukose (und HbA1c) wird bei ACS bestimmt, ein unbekannter Diabetes ist häufig."}
+  d_lipide: {level: indicated, result: "Gesamtcholesterin 246 mg/dl, LDL 168 mg/dl, HDL 38 mg/dl, Triglyzeride 190 mg/dl.", explanation: "Lipidprofil bei ACS bestimmen: Ausgangswert für die Statintherapie, hier unbehandelte Hypercholesterinämie."}
   d_hba1c: {level: acceptable, result: "HbA1c 5,9 %."}
   d_tte: {level: indicated, result: "Hypokinesie der Lateralwand, LVEF ca. 50 %. Kein Perikarderguss, Aortenwurzel nicht erweitert, keine relevanten Vitien.", explanation: "Echo bei ACS: LV-Funktion, regionale Wandbewegungsstörungen und Differentialdiagnosen (Perikarderguss, Aortenwurzel, Rechtsherzbelastung)."}
   d_rx_thorax: {level: acceptable, result: "Herz normal groß, Mediastinum nicht verbreitert, keine Stauung, kein Infiltrat, kein Pneumothorax.", explanation: "Kein fester Bestandteil des ACS-Algorithmus, aber vertretbar zur Differentialdiagnose bei geringer Strahlendosis."}
@@ -123,9 +125,9 @@ diagnosticGroups: []
 
 solution:
   diagnosis: dx_nstemi
-  acceptedDiagnoses: {dx_acs: 0.7, dx_instabile_ap: 0.3}
+  acceptedDiagnoses: {dx_acs: 0.7}
   differentials:
-    - {id: dx_aortendissektion, mustConsider: true, ruledOutBy: [a_verlauf, a_charakter, u_rr_seitenvergleich, u_pulse, d_rx_thorax, d_tte], note: "Klinisch abgegrenzt; vor Antikoagulation unbedingt mitdenken."}
+    - {id: dx_aortendissektion, mustConsider: true, ruledOutBy: [a_verlauf, a_charakter, u_rr_seitenvergleich, u_pulse, d_tte], note: "Klinisch abgegrenzt (Röntgen-Thorax schließt eine Dissektion nicht aus); vor Antikoagulation unbedingt mitdenken."}
     - {id: dx_lungenembolie, mustConsider: true, ruledOutBy: [a_immobilisation, a_thrombose_vor, a_beinschmerz, u_beine_inspektion]}
     - {id: dx_stemi, mustConsider: true, ruledOutBy: [d_ekg]}
     - {id: dx_perikarditis, mustConsider: false, ruledOutBy: [a_atemabh, a_bewegungsabh, u_herz_auskultation, d_ekg]}
@@ -137,10 +139,13 @@ solution:
     t_herzkatheter: {level: indicated, explanation: "Gesicherter NSTEMI = hohes Risiko → frühe invasive Strategie (< 24 h) ist zu erwägen. Sofort (< 2 h) nur bei sehr hohem Risiko: hämodynamische Instabilität, therapierefraktärer Schmerz, maligne Rhythmusstörungen, akute Herzinsuffizienz, mechanische Komplikationen.", source: esc_acs}
     t_statin: {level: indicated, explanation: "Hochintensives Statin so früh wie möglich.", source: esc_acs}
     t_nitro: {level: indicated, explanation: "Zur Symptomlinderung, wenn RR sys > 90 mmHg und keine PDE-5-Hemmer-Einnahme."}
+    t_aufklaerung_diagnose: {level: indicated, explanation: "Aufklärung über Diagnose, Prognose, geplanten Herzkatheter und Überwachung gehört zur Versorgung (Einwilligung, Sicherheit, Angstreduktion)."}
+    t_reha_beratung: {level: acceptable, explanation: "Kardiale Rehabilitation und strukturierte Nachsorge nach ACS werden empfohlen; in der Akutphase genügt ein erster Hinweis."}
+    t_aktiv_bleiben: {level: unnecessary, explanation: "In der Akutphase nicht passend: Monitorüberwachung und Koronarangiographie stehen an, der Alltag wird nicht einfach weitergeführt. Eine Belastungsberatung folgt erst in Reha und Nachsorge."}
     t_rauchstopp: {level: indicated, explanation: "Stärkster modifizierbarer Risikofaktor in diesem Fall."}
     t_betablocker: {level: acceptable, explanation: "Bei anhaltender Ischämie ohne Herzinsuffizienzzeichen frühzeitig erwägbar."}
     t_ppi: {level: acceptable, explanation: "Magenschutz unter (dualer) Plättchenhemmung, v. a. bei erhöhtem Blutungsrisiko."}
-    t_p2y12: {level: unnecessary, explanation: "Bei geplanter früher invasiver Abklärung (< 24 h) keine routinemäßige Vorbehandlung mit P2Y12-Hemmer. Die Wahl erfolgt nach der Koronarangiographie.", source: esc_acs}
+    t_p2y12: {level: unnecessary, explanation: "Bei geplanter früher invasiver Abklärung (< 24 h) keine routinemäßige Vorbehandlung mit P2Y12-Hemmer. Die Wahl erfolgt nach der Koronarangiographie; danach ist eine duale Plättchenhemmung selbstverständlich.", source: esc_acs}
     t_opioid: {level: unnecessary, explanation: "Schmerz aktuell 3–4/10, Opioide nur bei starken Schmerzen erwägen (verzögern u. a. die Wirkung oraler P2Y12-Hemmer)."}
     t_sauerstoff: {level: unnecessary, explanation: "Sauerstoff erst bei SpO₂ < 90 %. Routinegabe bringt keinen Nutzen.", source: esc_acs}
     t_benzodiazepin: {level: unnecessary, explanation: "Angst durch Aufklärung und Schmerztherapie adressieren."}
@@ -150,7 +155,7 @@ solution:
     t_disp_its: {level: unnecessary, explanation: "Hämodynamisch stabil, keine Intensivpflichtigkeit."}
     t_disp_heim: {level: harmful, explanation: "Entlassung bei laufendem NSTEMI ist lebensgefährlich."}
   therapyGroups: []
-  referencePath: [d_ekg, a_beginn, a_lokalisation, a_charakter, a_ausstrahlung, a_verlauf, d_trop_0h, d_blutbild, d_elektrolyte, d_kreatinin, d_gerinnung, d_blutzucker, a_belastung, a_rauchen, a_medikamente, a_allergien, a_immobilisation, u_az, u_herz_auskultation, u_lunge_auskultation, u_rr_seitenvergleich, u_pulse, u_beine_inspektion, d_trop_1h, d_tte]
+  referencePath: [d_ekg, a_beginn, a_lokalisation, a_charakter, a_ausstrahlung, a_verlauf, d_trop_0h, d_blutbild, d_elektrolyte, d_kreatinin, d_gerinnung, d_blutzucker, d_lipide, a_belastung, a_rauchen, a_medikamente, a_allergien, a_immobilisation, u_az, u_herz_auskultation, u_lunge_auskultation, u_rr_seitenvergleich, u_pulse, u_beine_inspektion, d_trop_1h, d_tte]
   debrief: |
     **Diagnose: NSTEMI (Nicht-ST-Hebungsinfarkt).**
 

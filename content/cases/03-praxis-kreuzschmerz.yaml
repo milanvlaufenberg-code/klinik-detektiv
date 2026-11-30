@@ -19,6 +19,7 @@ meta:
     reviewer: null
     date: null
     openQuestions:
+      - "NEU (2026-11-30, Leitlinien-Review): Die NVL Nicht-spezifischer Kreuzschmerz (2. Aufl. 2017) ist laut leitlinien.de nicht mehr gültig und in Überarbeitung; Neuauflage abwarten oder Re-Review einplanen. Empfehlungsgrade im Review stammen aus der Konsultationsfassung 2016. Offen: Bettruhe harmful (Deckel 50) oder unnecessary? AU-Dauer bei Schwerarbeit? Physiotherapie nach ca. 2 Wochen ohne Besserung acceptable?"
       - "NVL 2017 ist abgelaufen/in Überarbeitung: Empfehlungen zu Paracetamol (sollte nicht), Muskelrelaxanzien, Massage, Bewegungstherapie im Akutstadium gegen die aktuelle Fassung prüfen."
       - "Bettruhe als 'harmful' (Note wird auf 50 % gedeckelt) – zu streng? Alternative: 'unnecessary'."
       - "Physiotherapie im Akutstadium als 'unnecessary' – einverstanden?"
@@ -53,7 +54,7 @@ anamnesis:
   a_schlaf: {answer: "Nachts geht es, wenn ich still liege. Morgens bin ich ein paar Minuten steif, dann wird es besser.", relevance: helpful, explanation: "Keine lange Morgensteifigkeit (> 30 min) und kein Nachtschmerz in der zweiten Nachthälfte: kein Hinweis auf entzündlichen Rückenschmerz."}
   a_taubheit: {answer: "Nein.", relevance: key}
   a_laehmung: {answer: "Nein, die Beine sind ganz normal.", relevance: key}
-  a_blase_mastdarm: {answer: "Ja, alles ganz normal.", relevance: key, explanation: "Blasen- oder Mastdarmstörungen wären ein Notfall (Cauda-equina-Syndrom)."}
+  a_blase_mastdarm: {answer: "Nein, Wasserlassen und Stuhlgang sind ganz normal.", relevance: key, explanation: "Blasen- oder Mastdarmstörungen wären ein Notfall (Cauda-equina-Syndrom)."}
   a_reithose: {answer: "Nein.", relevance: key}
   a_drogen: {answer: "Nein, nie.", relevance: helpful, explanation: "i.v.-Drogengebrauch wäre ein Risikofaktor für Spondylodiszitis."}
   a_medikamente: {answer: "Keine. Kortison oder so habe ich nie genommen.", relevance: helpful, explanation: "Langzeit-Glukokortikoide wären ein Risikofaktor für osteoporotische Frakturen."}
@@ -106,6 +107,7 @@ solution:
     - {id: dx_axiale_spa, mustConsider: false, ruledOutBy: [a_schlaf]}
     - {id: dx_pyelonephritis, mustConsider: false, ruledOutBy: [u_nierenlager, a_fieber, a_wasserlassen]}
   therapy:
+    t_aufklaerung_diagnose: {level: acceptable, explanation: "Aufklärung über Diagnose, Prognose und weiteres Vorgehen ist sinnvoll und schadet nicht, entscheidet hier aber nicht über den Verlauf."}
     t_aktiv_bleiben: {level: essential, explanation: "Kern der Behandlung: Aufklärung über die gute Prognose, Ermutigung zur Weiterführung der Alltagsaktivität. Die Angst des Patienten ('etwas kaputt') direkt ansprechen.", source: nvl_ks}
     t_nsar: {level: indicated, explanation: "NSAR in der niedrigsten wirksamen Dosis und so kurz wie möglich (z. B. Ibuprofen bis 1200 mg/d), Kontraindikationen beachten.", source: nvl_ks}
     t_safety_net: {level: indicated, explanation: "Red Flags erklären (Lähmung, Taubheit im Reithosenareal, Blasen-/Mastdarmstörung, Fieber) und Wiedervorstellung, falls keine Besserung. Bei Persistenz Reevaluation inkl. psychosozialer Faktoren."}

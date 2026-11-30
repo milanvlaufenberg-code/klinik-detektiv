@@ -16,12 +16,14 @@ meta:
   tags: [chirurgie, notfall, abdomen]
   sources:
     - {id: wses, label: "Di Saverio et al.: Diagnosis and treatment of acute appendicitis – 2020 update of the WSES Jerusalem guidelines", version: "2020", url: "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7386163/"}
+    - {id: awmf_appendizitis, label: "AWMF S1-Leitlinie 088-011: Therapie der akuten Appendizitis bei Erwachsenen (DGAV)", version: "Dezember 2021", url: "https://register.awmf.org/assets/guidelines/088-011l_S1_Therapie-akute-Appendizitis-bei-Erwachsenen_2021-12.pdf"}
     - {id: praeop, label: "Gemeinsame Empfehlung DGAI/DGCH/DGIM zur präoperativen Evaluation erwachsener Patienten vor elektiven, nicht herz-thoraxchirurgischen Eingriffen", version: "Aktualisierung 2024 prüfen"}
   review:
     reviewer: null
     date: null
     openQuestions:
-      - "AIR-Score hier 8 (intermediär) → Bildgebung. Bitte nachrechnen: Erbrechen 1, Schmerz RUQ 1, Loslassschmerz stark 3, Temp < 38,5 0, Leukos 10–14,9 1, Neutrophile 70–84 % 1, CRP 10–49 1."
+      - "NEU (2026-11-30, Leitlinien-Review): Torsion nur noch über Sono (mit Doppler) abgegrenzt, Pyelonephritis nicht mehr über den Urinstix; AWMF 088-011 als Quelle ergänzt. Offen aus dem Review: Kreatinin/Elektrolyte evtl. acceptable, Blutbild/CRP und perioperative Antibiose evtl. essential, Spasmolytikum/Infusion evtl. acceptable, DDs Mesenterialadenitis/Ileitis ergänzen, Loslassschmerz im Befund (3 AIR-Punkte) nicht belegt."
+      - "AIR-Score hier 8 (intermediär) → Bildgebung. Bitte nachrechnen: Erbrechen 1, Schmerz RLQ (Fossa iliaca rechts) 1, Loslassschmerz stark 3, Temp < 38,5 0, Leukos 10–14,9 1, Neutrophile 70–84 % 1, CRP 10–49 1."
       - "Präoperative Gerinnung/EKG/Röntgen-Thorax bei gesunder 24-Jähriger als acceptable/unnecessary: deckt sich das mit der Praxis eurer Klinik bzw. der DGAI-Empfehlung?"
       - "Digital-rektale Untersuchung als acceptable (früher Standard, heute geringe Aussagekraft)?"
 
@@ -114,13 +116,14 @@ solution:
   acceptedDiagnoses: {}
   differentials:
     - {id: dx_eug, mustConsider: true, ruledOutBy: [d_beta_hcg]}
-    - {id: dx_ovarialtorsion, mustConsider: true, ruledOutBy: [d_sono_abdomen, u_gyn]}
+    - {id: dx_ovarialtorsion, mustConsider: true, ruledOutBy: [d_sono_abdomen]}
     - {id: dx_adnexitis, mustConsider: false, ruledOutBy: [a_ausfluss, u_gyn]}
-    - {id: dx_pyelonephritis, mustConsider: false, ruledOutBy: [d_urinstix, u_nierenlager, a_wasserlassen]}
+    - {id: dx_pyelonephritis, mustConsider: false, ruledOutBy: [u_nierenlager, a_wasserlassen]}
     - {id: dx_urolithiasis, mustConsider: false, ruledOutBy: [a_charakter, d_urinstix]}
     - {id: dx_gastroenteritis, mustConsider: false, ruledOutBy: [a_stuhlgang]}
     - {id: dx_ovarialzyste, mustConsider: false, ruledOutBy: [d_sono_abdomen]}
   therapy:
+    t_aufklaerung_diagnose: {level: acceptable, explanation: "Aufklärung über Diagnose, Prognose und weiteres Vorgehen ist sinnvoll und schadet nicht, entscheidet hier aber nicht über den Verlauf."}
     t_appendektomie: {level: essential, explanation: "Laparoskopische Appendektomie zeitnah, nicht später als 24 h nach Aufnahme.", source: wses}
     t_chir_konsil: {level: indicated, explanation: "Der Weg zur OP."}
     t_ab_iv_breit: {level: indicated, explanation: "Einmalige präoperative Antibiotikaprophylaxe. Bei unkomplizierter Appendizitis postoperativ nicht fortsetzen.", source: wses}

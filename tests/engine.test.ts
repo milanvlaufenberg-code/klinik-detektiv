@@ -138,3 +138,22 @@ describe("Unit: Gruppen (Fall 04)", () => {
     expect(score(s, ctx).caps.map((c) => c.kind)).toContain("critical");
   });
 });
+
+describe("Regression Leitlinien-Review (Fall 04, Fall 01)", () => {
+  const ctx04 = ctxOf("04-luftnot-lungenembolie");
+  it("Fall 04: Monitor statt Normalstation löst keinen kritischen Fehler aus", () => {
+    const g = playGolden(ctx04);
+    let s = applyAction(initialState(), { type: "hypotheses", ids: goldenHypotheses(ctx04) }, ctx04);
+    for (const o of g.ordered) s = applyAction(s, { type: "order", id: o.id }, ctx04);
+    const th = goldenTherapies(ctx04).map((t) => (t === "t_disp_station" ? "t_disp_monitor" : t));
+    s = applyAction(s, { type: "finish", diagnosis: ctx04.case.solution.diagnosis, therapies: th }, ctx04);
+    const r = score(s, ctx04);
+    expect(r.caps).toEqual([]);
+    expect(r.total).toBeGreaterThanOrEqual(85);
+  });
+  it("Fall 01: Aufklärung ist indiziert, instabile AP gibt keine Teilpunkte", () => {
+    const c = ctxOf("01-brustschmerz-nstemi").case;
+    expect(c.solution.therapy.t_aufklaerung_diagnose?.level).toBe("indicated");
+    expect(c.solution.acceptedDiagnoses.dx_instabile_ap).toBeUndefined();
+  });
+});

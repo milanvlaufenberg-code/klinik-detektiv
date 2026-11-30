@@ -19,6 +19,7 @@
 - {id: d_bnp, category: labor, name: "NT-proBNP", costEur: 30, consultMin: 1, resultDelayMin: 60, resultDelayBySetting: {praxis: 1440}, defaultResult: "NT-proBNP 80 pg/ml (normal)."}
 - {id: d_ck, category: labor, name: "CK", costEur: 3, consultMin: 1, resultDelayMin: 45, resultDelayBySetting: {praxis: 1440}, defaultResult: "CK 110 U/l (normal)."}
 - {id: d_blutzucker, category: labor, name: "Blutzucker (kapillär)", costEur: 2, consultMin: 1, resultDelayMin: 2, preHypothesis: true, defaultResult: "BZ 96 mg/dl."}
+- {id: d_lipide, category: labor, name: "Lipidstatus (Gesamtcholesterin, LDL, HDL, Triglyzeride)", costEur: 8, consultMin: 1, resultDelayMin: 120, resultDelayBySetting: {praxis: 1440}, defaultResult: "Gesamtcholesterin 190 mg/dl, LDL 110 mg/dl, HDL 55 mg/dl, Triglyzeride 120 mg/dl."}
 - {id: d_hba1c, category: labor, name: "HbA1c", costEur: 10, consultMin: 1, resultDelayMin: 120, resultDelayBySetting: {praxis: 1440}, defaultResult: "HbA1c 5,3 %."}
 - {id: d_tsh, category: labor, name: "TSH", costEur: 8, consultMin: 1, resultDelayMin: 60, resultDelayBySetting: {praxis: 1440}, defaultResult: "TSH 1,6 mU/l (normal)."}
 - {id: d_bga, category: labor, name: "Blutgasanalyse (arteriell) inkl. Laktat", costEur: 15, consultMin: 3, resultDelayMin: 5, resultDelayBySetting: {praxis: 1440}, defaultResult: "pH 7,41, pO₂ 92 mmHg, pCO₂ 39 mmHg, HCO₃⁻ 24 mmol/l, Laktat 0,9 mmol/l."}

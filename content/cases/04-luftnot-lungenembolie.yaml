@@ -21,6 +21,7 @@ meta:
     reviewer: null
     date: null
     openQuestions:
+      - "NEU (2026-11-30, Leitlinien-Review): Disposition als Gruppe „Normalstation ODER Monitor“ (vorher war nur die Normalstation essential, Monitor löste einen kritischen Fehler aus). Offen aus dem Review: β-hCG evtl. nur indicated, requires d_beta_hcg bei CTPA streichen, Rauchstopp evtl. acceptable, EKG-T-Negativierung V1–V3 vs. „keine Rechtsherzbelastung“, NT-proBNP-Formulierung, Pneumonie mustConsider?, Lyse harmful oder unnecessary?"
       - "Wells hier 7,5 (TVT-Zeichen 3, LE wahrscheinlichste Diagnose 3, HF > 100 1,5) → hoch. Bitte nachrechnen."
       - "sPESI 2 (HF ≥ 110, SpO₂ < 90 %) bei normaler RV-Funktion und normalem Troponin → intermediär-niedriges Risiko → Normalstation. Einverstanden oder Monitorstation?"
       - "Gruppe 'Bildgebung': CTPA ODER Kompressionssonographie mit proximaler TVT (ESC 2019 akzeptiert Letzteres als Bestätigung). Didaktisch gewollt?"
@@ -133,6 +134,7 @@ solution:
     - {id: dx_pneumonie, mustConsider: false, ruledOutBy: [u_lunge_auskultation, a_fieber, d_rx_thorax, d_ctpa]}
     - {id: dx_pleuritis, mustConsider: false, ruledOutBy: [u_lunge_auskultation, d_ctpa]}
   therapy:
+    t_aufklaerung_diagnose: {level: acceptable, explanation: "Aufklärung über Diagnose, Prognose und weiteres Vorgehen ist sinnvoll und schadet nicht, entscheidet hier aber nicht über den Verlauf."}
     t_heparin: {level: indicated, explanation: "NMH oder Fondaparinux, bei hoher klinischer Wahrscheinlichkeit bereits vor dem Bildgebungsergebnis beginnen.", source: esc_le}
     t_doak: {level: indicated, explanation: "DOAK (z. B. Apixaban, Rivaroxaban) sind bei nicht-hochriskanter LE den Vitamin-K-Antagonisten vorzuziehen.", source: esc_le}
     t_sauerstoff: {level: indicated, explanation: "SpO₂ 89 %: Sauerstoff bei SpO₂ < 90 %.", source: esc_le}
@@ -144,8 +146,8 @@ solution:
     t_ass: {level: unnecessary, explanation: "Plättchenhemmer sind keine Therapie der venösen Thromboembolie."}
     t_benzodiazepin: {level: unnecessary, explanation: "Die 'Aufregung' ist Folge der Hypoxämie, nicht der Psyche."}
     t_lyse: {level: harmful, explanation: "Systemische Lyse nur bei Hochrisiko-LE (hämodynamisch instabil) bzw. als Rescue bei Verschlechterung. Bei intermediär-niedrigem Risiko überwiegt das Blutungsrisiko.", source: esc_le}
-    t_disp_station: {level: essential, explanation: "sPESI ≥ 1: stationäre Aufnahme. Bei normaler RV-Funktion und normalem Troponin (intermediär-niedriges Risiko) genügt die Normalstation.", source: esc_le}
-    t_disp_monitor: {level: acceptable, explanation: "Vertretbar, bei intermediär-niedrigem Risiko aber nicht zwingend."}
+    t_disp_station: {level: indicated, explanation: "sPESI ≥ 1: stationäre Aufnahme. Bei normaler RV-Funktion und normalem Troponin (intermediär-niedriges Risiko) genügt die Normalstation.", source: esc_le}
+    t_disp_monitor: {level: indicated, explanation: "Gleichwertig zur Normalstation: bei SpO₂ 89 % und sPESI 2 ist eine Überwachung mit Monitor gut vertretbar, bei intermediär-niedrigem Risiko aber nicht zwingend."}
     t_disp_its: {level: unnecessary, explanation: "Hämodynamisch stabil."}
     t_disp_heim: {level: harmful, explanation: "Eine ambulante Behandlung kommt nur bei niedrigem Risiko (sPESI 0) infrage, nicht bei hypoxämischer Patientin."}
   therapyGroups:
@@ -153,6 +155,11 @@ solution:
       label: "Antikoagulation"
       anyOf: [t_heparin, t_doak]
       explanation: "Jede gesicherte (und jede hochwahrscheinliche) LE wird antikoaguliert. Ohne Antikoagulation droht eine Rezidiv-Embolie."
+      source: esc_le
+    - id: g_aufnahme
+      label: "Stationäre Aufnahme (Normalstation oder Monitor)"
+      anyOf: [t_disp_station, t_disp_monitor]
+      explanation: "sPESI ≥ 1 und Hypoxämie: stationäre Aufnahme. Normalstation oder Monitorüberwachung sind gleichwertig vertretbar."
       source: esc_le
   referencePath: [a_beginn, a_dyspnoe, a_atemabh, a_synkope, a_beinschmerz, a_immobilisation, a_hormone, a_thrombose_vor, a_tumor_vor, a_schwanger, a_allergien, u_az, u_lunge_auskultation, u_herz_auskultation, u_beine_inspektion, u_wade_druck, d_ekg, d_bga, d_beta_hcg, d_blutbild, d_kreatinin, d_gerinnung, d_trop_0h, d_ctpa]
   debrief: |

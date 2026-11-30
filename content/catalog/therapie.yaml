@@ -31,7 +31,9 @@
 - {id: t_ab_nitrofurantoin, category: medikament, name: "Nitrofurantoin", synonyms: []}
 - {id: t_ab_pivmecillinam, category: medikament, name: "Pivmecillinam", synonyms: [X-Systo]}
 - {id: t_ab_fluorchinolon, category: medikament, name: "Fluorchinolon (z. B. Ciprofloxacin, Levofloxacin)", synonyms: [Ciprofloxacin, Cipro, Levofloxacin]}
-- {id: t_ab_cotrim, category: medikament, name: "Cotrimoxazol / Trimethoprim", synonyms: [Cotrim, Trimethoprim]}
+- {id: t_ab_cotrim, category: medikament, name: "Cotrimoxazol", synonyms: [Cotrim, Cotrimoxazol, Bactrim]}
+- {id: t_ab_trimethoprim, category: medikament, name: "Trimethoprim", synonyms: [TMP]}
+- {id: t_ab_nitroxolin, category: medikament, name: "Nitroxolin", synonyms: [Nitroxolin, Nitroxolinum]}
 - {id: t_ab_amoxicillin, category: medikament, name: "Amoxicillin (oral)", synonyms: [Amoxi]}
 - {id: t_ab_cephalosporin_oral, category: medikament, name: "Orales Cephalosporin (z. B. Cefpodoxim, Cefuroxim-Axetil)", synonyms: [Cefpodoxim, Cefuroxim oral]}
 - {id: t_phyto_blase, category: medikament, name: "Phytotherapeutikum bei Blasenentzündung", synonyms: [pflanzlich, Bärentraubenblätter, Canephron]}
@@ -48,7 +50,9 @@
 - {id: t_thoraxdrainage, category: intervention, name: "Thoraxdrainage", synonyms: [Bülau-Drainage]}
 
 # --- Beratung ---
-- {id: t_aktiv_bleiben, category: beratung, name: "Aufklärung: gute Prognose, aktiv bleiben, Alltag weiterführen", synonyms: [Bewegung, Aktivierung]}
+- {id: t_aufklaerung_diagnose, category: beratung, name: "Aufklärung über Diagnose, Prognose und weiteres Vorgehen", synonyms: [Aufklärung, Patientengespräch, Prognose]}
+- {id: t_aktiv_bleiben, category: beratung, name: "Beratung: aktiv bleiben, Alltag weiterführen (keine Schonung)", synonyms: [Bewegung, Aktivierung, Alltag]}
+- {id: t_reha_beratung, category: beratung, name: "Kardiale Rehabilitation und Nachsorge besprechen", synonyms: [Reha, Herzsport, Nachsorge]}
 - {id: t_bettruhe, category: beratung, name: "Bettruhe empfehlen", synonyms: [Schonung, liegen]}
 - {id: t_trinken, category: beratung, name: "Reichlich Flüssigkeitszufuhr empfehlen", synonyms: [viel trinken]}
 - {id: t_nuechtern, category: beratung, name: "Nahrungskarenz / nüchtern lassen", synonyms: [nüchtern, NPO]}
