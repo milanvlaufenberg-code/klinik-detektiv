@@ -40,8 +40,8 @@ rules:
 
 anamnesis:
   a_beginn: {answer: "Seit gestern Nachmittag.", relevance: helpful}
-  a_wasserlassen: {answer: "Ja, es brennt richtig beim Pinkeln.", relevance: key}
-  a_miktionsfrequenz: {answer: "Ständig, und dann kommt nur ganz wenig.", relevance: key}
+  a_wasserlassen: {answer: "Ja, es brennt richtig beim Pinkeln.", relevance: key, inRecord: true}
+  a_miktionsfrequenz: {answer: "Ständig, und dann kommt nur ganz wenig.", relevance: key, inRecord: true}
   a_urin_aussehen: {answer: "Er riecht etwas streng, heute Morgen war er vielleicht ein bisschen rötlich.", relevance: helpful, explanation: "Eine Makrohämaturie ist bei Zystitis häufig und kein Kriterium für 'kompliziert'."}
   a_lokalisation: {answer: "Unten über dem Schambein zieht es.", relevance: helpful}
   a_fieber: {answer: "Nein, kein Fieber, kein Schüttelfrost.", relevance: key, explanation: "Fieber spräche für eine Pyelonephritis."}

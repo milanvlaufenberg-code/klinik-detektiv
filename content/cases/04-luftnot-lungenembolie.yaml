@@ -40,10 +40,10 @@ rules:
 
 anamnesis:
   a_beginn: {answer: "Heute Morgen beim Aufstehen, ganz plötzlich.", relevance: key, explanation: "Plötzlicher Beginn von Dyspnoe und Thoraxschmerz: klassisch für LE."}
-  a_dyspnoe: {answer: "Ja, schon auf dem Weg zur Toilette musste ich stehen bleiben.", relevance: key}
+  a_dyspnoe: {answer: "Ja, schon auf dem Weg zur Toilette musste ich stehen bleiben.", relevance: key, inRecord: true}
   a_charakter: {answer: "Stechend.", relevance: helpful}
   a_lokalisation: {answer: "Rechts, seitlich am Brustkorb.", relevance: helpful}
-  a_atemabh: {answer: "Ja, beim tiefen Einatmen sticht es richtig.", relevance: key, explanation: "Pleuritischer Schmerz bei peripherer LE (Lungeninfarkt), DD Pleuritis, Pneumonie, Pneumothorax."}
+  a_atemabh: {answer: "Ja, beim tiefen Einatmen sticht es richtig.", relevance: key, explanation: "Pleuritischer Schmerz bei peripherer LE (Lungeninfarkt), DD Pleuritis, Pneumonie, Pneumothorax.", inRecord: true}
   a_husten: {answer: "Ein bisschen, trocken.", relevance: neutral}
   a_haemoptyse: {answer: "Nein.", relevance: helpful}
   a_palpitationen: {answer: "Ja, mein Herz rast.", relevance: helpful}

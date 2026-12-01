@@ -93,7 +93,7 @@ describe("Unit: Zeitmodell & Regeln", () => {
     expect(a.level).toBe("indicated");
     expect(a.note).toMatch(/Abgewertet/);
   });
-  it("harmful deckelt auf 50, fehlendes essential auf 60", () => {
+  it("harmful deckelt auf 50, kritischer Fehler zieht ab und deckelt auf 74", () => {
     const g = playGolden(ctx);
     let s = applyAction(initialState(), { type: "hypotheses", ids: goldenHypotheses(ctx) }, ctx);
     for (const o of g.ordered) s = ek(s, o.id);
@@ -106,7 +106,7 @@ describe("Unit: Zeitmodell & Regeln", () => {
     m = applyAction(m, { type: "finish", diagnosis: "dx_nstemi", therapies: ["t_disp_monitor"] }, ctx);
     const r = score(m, ctx);
     expect(r.caps.map((c) => c.kind)).toEqual(["critical"]);
-    expect(r.total).toBeLessThanOrEqual(60);
+    expect(r.total).toBeLessThanOrEqual(74);
   });
   it("Schrotschuss-Malus max. 20", () => {
     expect(score(playGolden(ctx), ctx).malus).toBe(0);
@@ -155,5 +155,35 @@ describe("Regression Leitlinien-Review (Fall 04, Fall 01)", () => {
     const c = ctxOf("01-brustschmerz-nstemi").case;
     expect(c.solution.therapy.t_aufklaerung_diagnose?.level).toBe("indicated");
     expect(c.solution.acceptedDiagnoses.dx_instabile_ap).toBeUndefined();
+  });
+});
+
+describe("Bewertung 2026-12-01: inRecord & weicher Deckel", () => {
+  it("inRecord-Items zählen weder als Pflicht noch als 'verpasst'", () => {
+    for (const c of cases) {
+      const ctx = ctxOf(c.id);
+      const inRec = Object.entries(c.anamnesis).filter(([, e]) => e.inRecord).map(([id]) => id);
+      expect(inRec.length).toBeGreaterThan(0);
+      const r = score(applyAction(applyAction(initialState(), { type: "hypotheses", ids: goldenHypotheses(ctx) }, ctx), {
+        type: "finish", diagnosis: c.solution.diagnosis, therapies: goldenTherapies(ctx),
+      }, ctx), ctx);
+      const texts = r.missed.filter((m) => m.kind === "anamnese").map((m) => m.label);
+      for (const id of inRec) expect(texts).not.toContain(catalogs.anamnesis.find((a) => a.id === id)!.text);
+    }
+  });
+  it("ein kritischer Fehler ergibt nicht mehr pauschal 60, sondern streut (Abzug statt fester Wert)", () => {
+    const ctx = ctxOf("01-brustschmerz-nstemi");
+    const g = playGolden(ctx);
+    const totals = ["t_ass", "t_heparin"].concat(["d_ekg", "d_trop_0h"]).map((miss) => {
+      let s = applyAction(initialState(), { type: "hypotheses", ids: goldenHypotheses(ctx) }, ctx);
+      for (const o of g.ordered) if (o.id !== miss) s = applyAction(s, { type: "order", id: o.id }, ctx);
+      s = applyAction(s, { type: "finish", diagnosis: ctx.case.solution.diagnosis, therapies: goldenTherapies(ctx).filter((t) => t !== miss) }, ctx);
+      const r = score(s, ctx);
+      expect(r.caps.map((c) => c.kind)).toEqual(["critical"]);
+      expect(r.total).toBeLessThan(75);
+      return r.total;
+    });
+    expect(new Set(totals).size).toBeGreaterThan(1);
+    expect(totals.every((t) => t !== 60)).toBe(true);
   });
 });

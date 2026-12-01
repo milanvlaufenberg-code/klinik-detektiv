@@ -24,7 +24,7 @@ export const CONFIG = {
     budgetPenalty: 10,
   },
   /** §4.6 */
-  caps: { critical: 60, harmful: 50 },
+  caps: { critical: 74, criticalPenalty: 25, harmful: 50 },
   /** §4.8 */
   shotgun: { perItem: 2, max: 20 },
   /** §4.9 */

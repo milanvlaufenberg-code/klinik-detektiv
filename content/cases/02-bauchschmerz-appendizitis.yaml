@@ -39,9 +39,9 @@ rules:
   maxHypotheses: 3
 
 anamnesis:
-  a_beginn: {answer: "Gestern Abend gegen acht. Erst so diffus um den Bauchnabel herum.", relevance: key}
+  a_beginn: {answer: "Gestern Abend gegen acht. Erst so diffus um den Bauchnabel herum.", relevance: key, inRecord: true}
   a_verlauf: {answer: "Über Nacht ist es immer stärker geworden, und heute Morgen ist es nach rechts unten gewandert.", relevance: key, explanation: "Schmerzwanderung von periumbilikal in den rechten Unterbauch: viszeraler, dann somatischer (peritonealer) Schmerz."}
-  a_lokalisation: {answer: "Jetzt rechts unten, ungefähr hier.", relevance: key}
+  a_lokalisation: {answer: "Jetzt rechts unten, ungefähr hier.", relevance: key, inRecord: true}
   a_charakter: {answer: "Dumpf und dauerhaft, nicht in Wellen.", relevance: helpful, explanation: "Kolikartiger, wellenförmiger Schmerz spräche eher für Urolithiasis oder Gallenkolik."}
   a_intensitaet: {answer: "Eine 7.", relevance: neutral}
   a_bewegungsabh: {answer: "Jede Erschütterung tut weh. Die Autofahrt hierher war schlimm, und beim Husten sticht es.", relevance: key, explanation: "Erschütterungs- und Hustenschmerz: Zeichen peritonealer Reizung."}

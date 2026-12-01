@@ -36,10 +36,10 @@ rules:
   maxHypotheses: 3
 
 anamnesis:
-  a_beginn: {answer: "Heute früh gegen sieben, als ich die Getränkekisten in den dritten Stock getragen habe. Seitdem ist es nicht mehr ganz weggegangen.", relevance: key}
+  a_beginn: {answer: "Heute früh gegen sieben, als ich die Getränkekisten in den dritten Stock getragen habe. Seitdem ist es nicht mehr ganz weggegangen.", relevance: key, inRecord: true}
   a_verlauf: {answer: "Es kam innerhalb von ein paar Minuten und wurde dann stärker. Jetzt im Sitzen ist es etwas besser.", relevance: key, explanation: "Ein schlagartig maximaler, 'reißender' Schmerzbeginn wäre ein Warnzeichen für eine Aortendissektion."}
-  a_lokalisation: {answer: "Hier, hinter dem Brustbein.", relevance: key, explanation: "Die geballte Faust auf dem Sternum (Levine-Zeichen) ist ein klassischer, wenn auch unspezifischer Hinweis auf ischämischen Schmerz."}
-  a_charakter: {answer: "Wie ein Druck, als würde jemand auf meiner Brust sitzen. Eng. Nicht stechend und auch nicht reißend.", relevance: key}
+  a_lokalisation: {answer: "Hier, hinter dem Brustbein.", relevance: key, explanation: "Die geballte Faust auf dem Sternum (Levine-Zeichen) ist ein klassischer, wenn auch unspezifischer Hinweis auf ischämischen Schmerz.", inRecord: true}
+  a_charakter: {answer: "Wie ein Druck, als würde jemand auf meiner Brust sitzen. Eng. Nicht stechend und auch nicht reißend.", relevance: key, inRecord: true}
   a_ausstrahlung: {answer: "In den linken Arm und manchmal in den Unterkiefer.", relevance: key}
   a_intensitaet: {answer: "Vorhin eine 7, jetzt vielleicht eine 3 bis 4.", relevance: helpful}
   a_verstaerkung: {answer: "Beim Treppensteigen war es am schlimmsten.", relevance: helpful}

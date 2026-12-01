@@ -84,8 +84,9 @@ export function score(state: GameState, ctx: Ctx, reference: Reference = referen
   let criticalErrors = 0;
 
   // ---- 4.1 Anamnese & Untersuchung
-  const keyA = Object.entries(c.anamnesis).filter(([, e]) => e.relevance === "key");
-  const keyU = Object.entries(c.exam).filter(([, e]) => e.relevance === "key");
+  // Was schon in der Akte steht (inRecord), muss nicht erfragt werden und zählt weder als Pflicht noch als "verpasst".
+  const keyA = Object.entries(c.anamnesis).filter(([, e]) => e.relevance === "key" && !e.inRecord);
+  const keyU = Object.entries(c.exam).filter(([, e]) => e.relevance === "key" && !e.inRecord);
   const keyDone = keyA.filter(([id]) => state.asked.includes(id)).length + keyU.filter(([id]) => state.examined.includes(id)).length;
   const A = pct(keyDone, keyA.length + keyU.length);
   for (const [id] of keyA) if (!state.asked.includes(id)) {
@@ -206,15 +207,20 @@ export function score(state: GameState, ctx: Ctx, reference: Reference = referen
   const f = CONFIG.effizienz.floors;
   const eMean = (ratioScore(cost, reference.cost, f.cost) + ratioScore(time, reference.time, f.time) + ratioScore(radiation, reference.radiation, f.radiation)) / 3;
   const overBudget = c.rules.timeBudgetMin !== undefined && state.clock > c.rules.timeBudgetMin;
-  const E = clamp(eMean * factor - (overBudget ? CONFIG.effizienz.budgetPenalty : 0));
+  // Effizienz gibt es nur für Vollständigkeit: wer effizient ist, weil er Kritisches ausgelassen hat, bekommt sie anteilig nicht.
+  const E = clamp(eMean * factor * (K / 100) - (overBudget ? CONFIG.effizienz.budgetPenalty : 0));
 
   // ---- 4.9 Gesamt + 4.6 Deckel
   const w = CONFIG.weights;
   const raw = w.anamnese * A + w.diagnose * D + w.kritisch * K + w.therapie * T + w.effizienz * E - malus;
   let total = Math.max(0, raw);
   if (criticalErrors > 0) {
-    caps.push({ kind: "critical", limit: CONFIG.caps.critical, reason: "Mindestens eine kritische Maßnahme fehlt (Diagnostik oder Therapie)." });
-    total = Math.min(total, CONFIG.caps.critical);
+    const penalty = CONFIG.caps.criticalPenalty * criticalErrors;
+    caps.push({
+      kind: "critical", limit: CONFIG.caps.critical,
+      reason: `${criticalErrors} kritische Maßnahme${criticalErrors > 1 ? "n fehlen" : " fehlt"} (Diagnostik oder Therapie): −${penalty} Punkte, höchstens ${CONFIG.caps.critical}.`,
+    });
+    total = Math.min(Math.max(0, total - penalty), CONFIG.caps.critical);
   }
   if (harmful > 0) {
     caps.push({ kind: "harmful", limit: CONFIG.caps.harmful, reason: "Mindestens eine schädliche Maßnahme wurde gewählt." });

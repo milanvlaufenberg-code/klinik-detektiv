@@ -38,7 +38,7 @@ rules:
   maxHypotheses: 3
 
 anamnesis:
-  a_beginn: {answer: "Vorgestern, Samstag, beim Anheben einer schweren Kiste im Lager. Da hat es plötzlich im Kreuz gezogen.", relevance: key}
+  a_beginn: {answer: "Vorgestern, Samstag, beim Anheben einer schweren Kiste im Lager. Da hat es plötzlich im Kreuz gezogen.", relevance: key, inRecord: true}
   a_ausloeser: {answer: "Nur das Heben. Kein Sturz, kein Unfall.", relevance: key, explanation: "Kein relevantes Trauma: Red Flag Fraktur verneint."}
   a_lokalisation: {answer: "Unten im Kreuz, eher links.", relevance: helpful}
   a_ausstrahlung: {answer: "Nein, bleibt im Rücken. Ins Bein zieht nichts.", relevance: key, explanation: "Keine Ausstrahlung unterhalb des Knies: kein Hinweis auf Radikulopathie."}

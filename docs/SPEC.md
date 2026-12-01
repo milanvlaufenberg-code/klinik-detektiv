@@ -39,7 +39,7 @@ Die Zahlenwerte unten sind **Startwerte**. Sie liegen zentral in `src/engine/con
 ## 4. Bewertung: fünf Dimensionen (je 0–100)
 
 ### 4.1 Anamnese & Untersuchung (Gewicht 15 %)
-`= 100 × (erledigte key-Items) / (alle key-Items in anamnesis + exam)`. Irrelevante Fragen kosten nur Zeit.
+`= 100 × (erledigte key-Items) / (alle key-Items in anamnesis + exam)`. Irrelevante Fragen kosten nur Zeit. **Ausnahme `inRecord: true`:** Informationen, die schon in der Akte stehen (Beschwerde, Intro, Vitalwerte), zählen weder als Pflicht noch als „verpasst“.
 
 ### 4.2 Diagnose & Differentialdiagnosen (Gewicht 30 %)
 - **Enddiagnose (70 % der Dimension):** = `solution.diagnosis` → 1,0 · in `acceptedDiagnoses` → deren Gewicht · sonst 0.
@@ -60,7 +60,7 @@ Keine Einheiten → Dimension = 100.
 - **Abzug:** −10 je gewählter `unnecessary`-Therapie (Untergrenze 0).
 
 ### 4.5 Effizienz (Gewicht 20 %)
-Mittelwert aus drei Teil-Scores, danach **× Enddiagnose-Faktor** aus §4.2 (effizient falsch liegen ist kein Verdienst). Referenzwerte = Simulation des Golden Path (§7.3):
+Mittelwert aus drei Teil-Scores, danach **× Enddiagnose-Faktor** aus §4.2 (effizient falsch liegen ist kein Verdienst) und **× K/100** aus §4.3 (effizient, weil Kritisches fehlt, ist kein Verdienst). Referenzwerte = Simulation des Golden Path (§7.3):
 
 `ratio = ist / max(referenz, floor)` → Score 100 bei ratio ≤ 1,2 · 0 bei ratio ≥ 3,0 · linear dazwischen.
 
@@ -72,10 +72,10 @@ Mittelwert aus drei Teil-Scores, danach **× Enddiagnose-Faktor** aus §4.2 (eff
 
 Dazu −10, falls `timeBudgetMin` überschritten (Untergrenze 0).
 
-### 4.6 Sicherheits-Deckel (nach Gewichtung)
-- Mindestens ein **kritischer Fehler** (fehlendes essential/Gruppe in Diagnostik oder Therapie) → Gesamt ≤ **60**
-- Mindestens eine **`harmful`**-Aktion (Diagnostik oder Therapie) → Gesamt ≤ **50**
-- Beides gleichzeitig → ≤ 50. Jeder Deckel wird in der Auswertung **rot mit Begründung** angezeigt.
+### 4.6 Sicherheit: kritische Fehler und schädliche Maßnahmen (nach Gewichtung)
+- **Kritischer Fehler** = fehlendes essential/Gruppe in Diagnostik oder Therapie. Je Fehler **−25 Punkte** (`caps.criticalPenalty`), danach Gesamt ≤ **74** (`caps.critical`, nie „Solide“ mit kritischem Fehler). Der Wert streut so mit der übrigen Leistung statt immer bei einer festen Zahl zu landen.
+- Mindestens eine **`harmful`**-Aktion (Diagnostik oder Therapie) → Gesamt ≤ **50**.
+- Beides gleichzeitig: erst Abzug, dann beide Deckel (also ≤ 50). Jeder Deckel/Abzug wird in der Auswertung **rot mit Begründung** angezeigt.
 
 ### 4.7 Abwertung durch `requires`
 Wird eine Diagnostik **vor** ihrer Voraussetzung angefordert, gilt sie als eine Stufe niedriger (essential→indicated, indicated→acceptable, acceptable→unnecessary). Die Erklärung erwähnt die Voraussetzung.

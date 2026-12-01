@@ -108,9 +108,13 @@ export const TherapyCatalogItem = z.object({
 }).strict();
 
 // ---------- Fall ----------
+/** Steht die Information bereits in der Akte (chiefComplaint/intro/Vitalwerte)? Dann zählt sie nicht als "verpasstes" key-Item. */
+const InRecord = z.boolean().default(false);
+
 const AnamnesisEntry = z.object({
   answer: z.string().min(1),
   relevance: Relevance.default("neutral"),
+  inRecord: InRecord,
   explanation: z.string().optional(),
   source: SourceRef.optional(),
 }).strict();
@@ -118,6 +122,7 @@ const AnamnesisEntry = z.object({
 const ExamEntry = z.object({
   finding: z.string().min(1),
   relevance: Relevance.default("neutral"),
+  inRecord: InRecord,
   explanation: z.string().optional(),
   source: SourceRef.optional(),
 }).strict();
