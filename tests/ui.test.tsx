@@ -24,7 +24,7 @@ describe.each(loadCases())("UI-Smoke $id", (c) => {
     const r = score(playGolden(ctx), ctx);
     expect(r.total).toBeGreaterThanOrEqual(90);
     const html = renderToString(<Report ctx={ctx} report={r} onAgain={() => {}} onList={() => {}} />);
-    for (const t of ["Bewertung", "Schrotschuss-Index", "Musterweg", "Fallbesprechung", "Fälle sind fiktiv"]) expect(html).toContain(t);
+    for (const t of ["Bewertung", "Schrotschuss-Index", "Musterweg", "Fallbesprechung", "Musterlösung", "Therapie nach Leitlinie", "Fälle sind fiktiv"]) expect(html).toContain(t);
   });
 });
 
@@ -36,5 +36,18 @@ describe("Finish: Mischen", () => {
     expect([...shuffled(l, 0.3)].sort((a, b) => a - b)).toEqual(l);
     expect(shuffled(l, 0.3)).not.toEqual(l);
     expect(shuffled(l, 0.3)).not.toEqual(shuffled(l, 0.7));
+  });
+});
+
+describe("Musterlösung (Report)", () => {
+  it.each(loadCases())("$id: enthält Pflicht-Therapie, Disposition und Medikamentennamen", (c) => {
+    const ctx: Ctx = { case: c, catalogs };
+    const m = score(playGolden(ctx), ctx).modelSolution;
+    const all = [...m.essential, ...m.indicated, ...m.groups.flatMap((g) => g.options)];
+    expect(m.essential.length + m.groups.length).toBeGreaterThan(0);
+    expect(all.some((t) => t.category === "disposition")).toBe(true);
+    expect(all.every((t) => t.name.length > 2)).toBe(true);
+    // Golden-Path-Therapie ist als "von dir gewählt" markiert
+    expect(all.some((t) => t.chosen)).toBe(true);
   });
 });

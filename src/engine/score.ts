@@ -30,6 +30,21 @@ export interface DDReview {
   id: string; name: string; mustConsider: boolean; considered: boolean;
   via: "hypothese" | "abgrenzung" | null; ruledOutBy: string[];
 }
+export interface ModelTherapyItem {
+  id: string; name: string; category: string; level: LevelT; explanation?: string; source?: string; chosen: boolean;
+}
+export interface ModelSolution {
+  diagnosis: string;
+  accepted: string[];
+  /** "Eins davon"-Gruppen (z. B. Heparin ODER DOAK). */
+  groups: { label: string; explanation: string; source?: string; options: ModelTherapyItem[] }[];
+  essential: ModelTherapyItem[];
+  indicated: ModelTherapyItem[];
+  acceptable: ModelTherapyItem[];
+  /** Im Fall ausdrücklich als unnötig oder schädlich bewertet. */
+  avoid: ModelTherapyItem[];
+}
+
 export interface Report {
   total: number;
   rawTotal: number;
@@ -47,6 +62,7 @@ export interface Report {
     radiationMonths: number;
   };
   referencePath: string[];
+  modelSolution: ModelSolution;
   debrief: string;
 }
 
@@ -198,6 +214,21 @@ export function score(state: GameState, ctx: Ctx, reference: Reference = referen
     if (t.level === "harmful") harmful++;
     actions.push({ kind: "therapie", id, name: therapyItem(ctx, id)?.name ?? id, level: t.level, baseLevel: t.level, explanation: t.explanation, source: t.source });
   }
+  const chosenSet = new Set(state.therapies);
+  const item = (id: string): ModelTherapyItem => {
+    const t = therapyFor(ctx, id);
+    return { id, name: therapyItem(ctx, id)?.name ?? id, category: therapyItem(ctx, id)?.category ?? "", level: t.level, explanation: t.explanation, source: t.source, chosen: chosenSet.has(id) };
+  };
+  const loose = Object.keys(sol.therapy).filter((id) => !thGroupMembers.has(id)).map(item);
+  const modelSolution: ModelSolution = {
+    diagnosis: sol.diagnosis,
+    accepted: Object.keys(sol.acceptedDiagnoses),
+    groups: sol.therapyGroups.map((g) => ({ label: g.label, explanation: g.explanation, source: g.source, options: g.anyOf.map(item) })),
+    essential: loose.filter((t) => t.level === "essential"),
+    indicated: loose.filter((t) => t.level === "indicated"),
+    acceptable: loose.filter((t) => t.level === "acceptable"),
+    avoid: loose.filter((t) => t.level === "unnecessary" || t.level === "harmful"),
+  };
   const malus = Math.min(CONFIG.shotgun.max, CONFIG.shotgun.perItem * nUnnecDiag);
 
   // ---- 4.5 Effizienz
@@ -240,6 +271,7 @@ export function score(state: GameState, ctx: Ctx, reference: Reference = referen
       radiationMonths: (radiation / CONFIG.naturalMSvPerYear) * 12,
     },
     referencePath: sol.referencePath,
+    modelSolution,
     debrief: sol.debrief,
   };
 }

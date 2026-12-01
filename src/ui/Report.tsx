@@ -1,8 +1,8 @@
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { diagnosisItem, type Ctx, type Report as R } from "../engine";
 import { diagnosticItem, examItem, anamnesisItem, therapyItem } from "../engine";
 import { Markdown } from "./Markdown";
-import { LEVEL_LABELS, fmtMin } from "./labels";
+import { LEVEL_LABELS, THERAPY_LABELS, fmtMin } from "./labels";
 
 const DIMS: [keyof R["dims"], string, number][] = [
   ["anamnese", "Anamnese & Untersuchung", 15], ["diagnose", "Diagnose & DD", 30], ["kritisch", "Kritische Maßnahmen", 20],
@@ -115,11 +115,61 @@ export function Report({
 
       <section><h3>Fallbesprechung</h3><Markdown text={r.debrief} /></section>
 
+      <ModelSolutionView ctx={ctx} r={r} src={src} />
+
       <p className="muted small">Lernspiel. Keine Behandlungsempfehlung. Fälle sind fiktiv.</p>
       <div className="actions">
         <button className="btn" onClick={onList}>Fallauswahl</button>
         <button className="btn primary" onClick={onAgain}>Nochmal spielen</button>
       </div>
     </main>
+  );
+}
+
+type Item = R["modelSolution"]["essential"][number];
+
+function TherapyRow({ t, src }: { t: Item; src: (id?: string) => ReactNode }) {
+  return (
+    <li className={`lvl-${t.level}`}>
+      <div>
+        <strong>{t.name}</strong> <span className="tag">{THERAPY_LABELS[t.category]?.replace(" (genau eine)", "") ?? t.category}</span>
+        {t.chosen && <span className="tag lvl-indicated">von dir gewählt</span>}
+      </div>
+      {t.explanation && <p>{t.explanation}{src(t.source)}</p>}
+    </li>
+  );
+}
+
+/** Vollständige Musterlösung am Ende der Auswertung: Diagnose, Therapie mit Medikamenten, Disposition. */
+function ModelSolutionView({ ctx, r, src }: { ctx: Ctx; r: R; src: (id?: string) => ReactNode }) {
+  const m = r.modelSolution;
+  const tier = (title: string, items: Item[], hint?: string) =>
+    items.length === 0 ? null : (
+      <>
+        <h4>{title}</h4>
+        {hint && <p className="muted small">{hint}</p>}
+        <ul className="ampel">{items.map((t) => <TherapyRow key={t.id} t={t} src={src} />)}</ul>
+      </>
+    );
+  return (
+    <section className="model">
+      <h3>Musterlösung</h3>
+      <p>
+        <strong>Diagnose:</strong> {diagnosisItem(ctx, m.diagnosis)?.name}
+        {m.accepted.length > 0 && <span className="muted"> (teilweise akzeptiert: {m.accepted.map((id) => diagnosisItem(ctx, id)?.name).join(", ")})</span>}
+      </p>
+      <h4>Therapie nach Leitlinie</h4>
+      {tier("Unverzichtbar", m.essential)}
+      {m.groups.map((g) => (
+        <div key={g.label}>
+          <h4>{g.label} <span className="muted small">(mindestens eine Option)</span></h4>
+          <p className="small">{g.explanation}{src(g.source)}</p>
+          <ul className="ampel">{g.options.map((t) => <TherapyRow key={t.id} t={t} src={src} />)}</ul>
+        </div>
+      ))}
+      {tier("Zusätzlich indiziert", m.indicated)}
+      {tier("Vertretbar", m.acceptable)}
+      {tier("Nicht sinnvoll oder schädlich", m.avoid, "Diese Maßnahmen sind in dieser Situation nicht angezeigt oder gefährlich.")}
+    </section>
   );
 }
